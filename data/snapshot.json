@@ -1,5 +1,5 @@
 {
- "scannedAt": "2026-12-07T15:59:02.332Z",
+ "scannedAt": "2026-12-07T16:05:54.661Z",
  "zones": {
   "kz.ci": {
    "lengths": [
@@ -142,7 +142,6 @@
     "hj",
     "hk",
     "hl",
-    "hm",
     "ho",
     "hq",
     "hr",
@@ -461,7 +460,7 @@
     "zy",
     "zz"
    ],
-   "taken2Count": 224,
+   "taken2Count": 225,
    "total2": 676,
    "free3": [
     "aaa",
@@ -500,7 +499,6 @@
     "boy",
     "brl",
     "btw",
-    "bus",
     "buy",
     "cab",
     "cad",
@@ -1101,7 +1099,7 @@
     "zun",
     "zuo"
    ],
-   "taken3Count": 105,
+   "taken3Count": 106,
    "total3": 741
   },
   "pvf.cc": {
@@ -1725,7 +1723,6 @@
     "cao",
     "cap",
     "car",
-    "cat",
     "ceo",
     "cfo",
     "cha",
@@ -2375,7 +2372,7 @@
     "zun",
     "zuo"
    ],
-   "taken3Count": 41,
+   "taken3Count": 42,
    "total3": 741
   },
   "xyz.ci": {
@@ -3537,7 +3534,6 @@
     "she",
     "shi",
     "smo",
-    "sol",
     "sou",
     "spa",
     "sui",
@@ -3596,7 +3592,7 @@
     "zun",
     "zuo"
    ],
-   "taken3Count": 80,
+   "taken3Count": 81,
    "total3": 741
   },
   "fs.kg": {
@@ -11507,11 +11503,11 @@
  "changes": {
   "kz.ci": {
    "newlyTaken2": [
-    "zd"
+    "hm"
    ],
    "newlyFreed2": [],
    "newlyTaken3": [
-    "dev"
+    "bus"
    ],
    "newlyFreed3": [],
    "newlyTaken4": [],
@@ -11520,7 +11516,9 @@
   "pvf.cc": {
    "newlyTaken2": [],
    "newlyFreed2": [],
-   "newlyTaken3": [],
+   "newlyTaken3": [
+    "cat"
+   ],
    "newlyFreed3": [],
    "newlyTaken4": [],
    "newlyFreed4": []
@@ -11528,7 +11526,9 @@
   "xyz.ci": {
    "newlyTaken2": [],
    "newlyFreed2": [],
-   "newlyTaken3": [],
+   "newlyTaken3": [
+    "sol"
+   ],
    "newlyFreed3": [],
    "newlyTaken4": [],
    "newlyFreed4": []
@@ -11568,9 +11568,7 @@
   "xwx.me": {
    "newlyTaken2": [],
    "newlyFreed2": [],
-   "newlyTaken3": [
-    "bat"
-   ],
+   "newlyTaken3": [],
    "newlyFreed3": [],
    "newlyTaken4": [],
    "newlyFreed4": []
