@@ -19,7 +19,7 @@ DNS 查询（DoH，Cloudflare 优先、Google 兜底）：NXDOMAIN = 未注册�
 
 注意：只有 freedns.my 有注册局公开名单可交叉核对；其余 5 个区是纯 DNS 判断，保留词 / 系统占用标签可能出现假空闲，注册前请以注册页面为准。
 
-关于位数：官方只要求“后缀下一个标签”，未公布各区的最小 / 最大位数。所谓“fs.kg 只限 4 位、is-a.si 只限 3 位”没有官方依据（fs.kg 官方文章明确提到三字母名），本站 8 个区统一按二字母全量 + 流行三字母（741 词，`scanner/words3.txt`）扫描，不扫 4 字母。
+关于位数：PublicFreeSuffix（s.eus）三个区规则不同——`fs.kg` 只允许 4 位（仅扫描流行四字母词表 `scanner/words4.txt`）、`bg5.net` 允许 2 位和 3 位（二字母全量 + 流行三字母）、`is-a.si` 只允许 3 位（仅扫描流行三字母）。其余 5 个区统一按二字母全量 + 流行三字母（741 词，`scanner/words3.txt`）扫描。
 
 ## 目录
 
@@ -37,6 +37,7 @@ data/pfs-reserved-words.txt  PFS 官方保留词表（抓取）
 scanner/scan.mjs            扫描器（Node，无依赖）
 scanner/zones.json          区配置 + 标准保留词
 scanner/words3.txt          流行三字母词表（741 词）
+scanner/words4.txt          流行四字母词表（fs.kg 专用）
 scanner/fetch_freedns.py    重抓 freedns.my 公开名单
 scanner/update.sh           一键重扫
 wrangler.toml               Cloudflare Pages 项目配置

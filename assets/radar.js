@@ -6,6 +6,9 @@
 
   var FEATURED2 = ['ai', 'go', 'tv', 'ok', 'me', 'my', 'hi', 'yo', 'dj', 'mc', 'io'];
   var FEATURED3 = ['app', 'web', 'dev', 'vip', 'pro', 'max', 'top', 'fun', 'hub', 'lab', 'sky', 'sun', 'neo', 'ace', 'zen'];
+  var FEATURED4 = ['blog', 'chat', 'code', 'data', 'docs', 'game', 'home', 'info', 'link', 'mail', 'news', 'note', 'open', 'play', 'shop', 'site', 'tech', 'tool', 'wiki', 'work', 'zone'];
+  var LEN_NAMES = { 2: '二字母', 3: '三字母', 4: '四字母' };
+  var LEN_DESC = { 2: '可注册二字母', 3: '可注册流行三字母', 4: '可注册流行四字母' };
 
   var PROVIDERS = {
     freedns: { name: 'freedns.my', page: 'providers/freedns.html', zones: ['kz.ci', 'pvf.cc', 'xyz.ci'] },
@@ -63,8 +66,10 @@
     var z = (snapshot.zones || {})[zone];
     if (!z) return null;
     return {
-      free2: z.free2 || [], free3: z.free3 || [],
-      taken2: z.taken2Count || 0, taken3: z.taken3Count || 0,
+      lengths: z.lengths || [2, 3],
+      free2: z.free2 || [], free3: z.free3 || [], free4: z.free4 || [],
+      taken2: z.taken2Count || 0, taken3: z.taken3Count || 0, taken4: z.taken4Count || 0,
+      total2: z.total2 || 676, total3: z.total3 || 741, total4: z.total4 || 0,
       unknowns: z.unknowns || [],
     };
   }
@@ -91,7 +96,9 @@
         zn.textContent = zone;
         var ct = document.createElement('b');
         var st = zoneStats(zone);
-        ct.textContent = st ? ('二字母 ' + st.free2.length + ' · 三字母 ' + st.free3.length) : '暂无数据';
+        ct.textContent = st
+          ? st.lengths.map(function (len) { return LEN_NAMES[len] + ' ' + st['free' + len].length; }).join(' · ')
+          : '暂无数据';
         row.appendChild(zn); row.appendChild(ct);
         zones.appendChild(row);
       });
@@ -123,15 +130,24 @@
       var num = document.createElement('div');
       num.className = 'bignum';
       num.innerHTML = '';
+      var primary = st ? st.lengths[0] : 2;
       var big = document.createElement('span');
-      big.textContent = st ? st.free2.length : '—';
+      big.textContent = st ? st['free' + primary].length : '—';
       var small = document.createElement('small');
-      small.textContent = ' / 676 可注册二字母';
+      small.textContent = st ? (' / ' + st['total' + primary] + ' ' + LEN_DESC[primary]) : '';
       num.appendChild(big); num.appendChild(small);
       b.appendChild(num);
       var line = document.createElement('div');
       line.className = 'countline';
-      line.textContent = st ? ('可注册流行三字母 ' + st.free3.length + ' / 741') : '暂无数据';
+      if (!st) {
+        line.textContent = '暂无数据';
+      } else if (st.lengths.length > 1) {
+        line.textContent = st.lengths.slice(1).map(function (len) {
+          return LEN_DESC[len] + ' ' + st['free' + len].length + ' / ' + st['total' + len];
+        }).join(' · ');
+      } else {
+        line.textContent = '仅支持' + LEN_NAMES[primary];
+      }
       b.appendChild(line);
       b.addEventListener('click', function () { setZone(zone); });
       wrap.appendChild(b);
@@ -149,14 +165,18 @@
       return;
     }
     var c = changes[currentZone];
-    if (!c || (!c.newlyTaken2.length && !c.newlyFreed2.length && !c.newlyTaken3.length && !c.newlyFreed3.length)) {
+    var hasAny = c && [2, 3, 4].some(function (len) {
+      return (c['newlyTaken' + len] && c['newlyTaken' + len].length) ||
+             (c['newlyFreed' + len] && c['newlyFreed' + len].length);
+    });
+    if (!hasAny) {
       box.textContent = '本周无变化。';
       box.className = 'empty';
       return;
     }
     box.className = '';
     function group(title, labels, cls) {
-      if (!labels.length) return;
+      if (!labels || !labels.length) return;
       var h = document.createElement('h3');
       h.textContent = title + '（' + labels.length + '）';
       box.appendChild(h);
@@ -169,6 +189,8 @@
     group('新释放的二字母', c.newlyFreed2, 'freed');
     group('新被注册的三字母', c.newlyTaken3, 'taken');
     group('新释放的三字母', c.newlyFreed3, 'freed');
+    group('新被注册的四字母', c.newlyTaken4, 'taken');
+    group('新释放的四字母', c.newlyFreed4, 'freed');
   }
 
   function renderFeatured() {
@@ -178,8 +200,8 @@
     var st = zoneStats(currentZone);
     if (!st) { box.textContent = '暂无数据。'; box.className = 'empty'; return; }
     box.className = '';
-    var set2 = new Set(st.free2), set3 = new Set(st.free3);
-    function group(title, list, set) {
+    function group(title, list, freeArr) {
+      var set = new Set(freeArr);
       var hits = list.filter(function (w) { return set.has(w) && matchQuery(w); });
       if (!hits.length) return;
       var h = document.createElement('h3');
@@ -190,8 +212,9 @@
       hits.forEach(function (w) { chips.appendChild(chip(w, currentZone)); });
       box.appendChild(chips);
     }
-    group('精选二字母', FEATURED2, set2);
-    group('精选三字母', FEATURED3, set3);
+    if (st.lengths.indexOf(2) !== -1) group('精选二字母', FEATURED2, st.free2);
+    if (st.lengths.indexOf(3) !== -1) group('精选三字母', FEATURED3, st.free3);
+    if (st.lengths.indexOf(4) !== -1) group('精选四字母', FEATURED4, st.free4);
     if (!box.children.length) {
       box.textContent = query ? '没有匹配 "' + query + '" 的精选域名。' : '精选名单在当前区均已被注册。';
       box.className = 'empty';
@@ -200,7 +223,11 @@
 
   function renderLists() {
     var st = zoneStats(currentZone);
-    function fill(id, labels) {
+    function fill(len, id, labels) {
+      var card = el('card' + len);
+      var enabled = !st || st.lengths.indexOf(len) !== -1;
+      if (card) card.style.display = enabled ? '' : 'none';
+      if (!enabled) return;
       var box = el(id);
       if (!box) return;
       box.textContent = '';
@@ -213,11 +240,13 @@
       box.className = 'chips';
       hits.forEach(function (w) { box.appendChild(chip(w, currentZone)); });
     }
-    fill('list2', st ? st.free2 : []);
-    fill('list3', st ? st.free3 : []);
-    var c2 = el('count2'), c3 = el('count3');
+    fill(2, 'list2', st ? st.free2 : []);
+    fill(3, 'list3', st ? st.free3 : []);
+    fill(4, 'list4', st ? st.free4 : []);
+    var c2 = el('count2'), c3 = el('count3'), c4 = el('count4');
     if (c2) c2.textContent = st ? '（' + st.free2.length + ' 个）' : '';
     if (c3) c3.textContent = st ? '（' + st.free3.length + ' 个）' : '';
+    if (c4) c4.textContent = st ? '（' + st.free4.length + ' 个）' : '';
   }
 
   function renderUnknowns() {

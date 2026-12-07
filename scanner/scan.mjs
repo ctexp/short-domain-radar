@@ -48,8 +48,13 @@ const cfg = JSON.parse(readFileSync(path.join(SCANNER_DIR, 'zones.json'), 'utf8'
 const RESERVED = new Set(cfg.reserved.map((w) => w.toLowerCase()));
 const WORDS3 = readFileSync(path.join(SCANNER_DIR, cfg.words3), 'utf8')
   .split('\n').map((w) => w.trim()).filter(Boolean);
+const WORDS4 = cfg.words4
+  ? readFileSync(path.join(SCANNER_DIR, cfg.words4), 'utf8')
+    .split('\n').map((w) => w.trim()).filter(Boolean)
+  : [];
 const TWO = [];
 for (let a = 97; a <= 122; a++) for (let b = 97; b <= 122; b++) TWO.push(String.fromCharCode(a) + String.fromCharCode(b));
+const WORDLISTS = { 2: TWO, 3: WORDS3, 4: WORDS4 };
 
 const DOH_CF = 'https://cloudflare-dns.com/dns-query?name=%s&type=A';
 const DOH_GOOGLE = 'https://dns.google/resolve?name=%s&type=A';
@@ -130,8 +135,9 @@ async function scanNames(names, workers) {
   return results;
 }
 
-function buildZoneResult(zoneCfg, r2, r3) {
+function buildZoneResult(zoneCfg, byLen) {
   const ex = loadExclusions(zoneCfg);
+  const lengths = zoneCfg.lengths || [2, 3];
   const free = (res) => Object.keys(res)
     .filter((n) => res[n] === 'free')
     .map((n) => n.split('.')[0])
@@ -141,17 +147,20 @@ function buildZoneResult(zoneCfg, r2, r3) {
     .filter((n) => res[n] !== 'free' && res[n] !== 'taken')
     .map((n) => n.split('.')[0])
     .sort();
-  const free2 = free(r2);
-  const free3 = free(r3);
-  const unk2 = unknowns(r2);
-  const unk3 = unknowns(r3);
-  return {
-    free2,
-    free3,
-    taken2Count: 676 - free2.length - unk2.length,
-    taken3Count: WORDS3.length - free3.length - unk3.length,
-    unknowns: [...unk2, ...unk3],
-  };
+
+  const zr = { lengths, unknowns: [] };
+  for (const len of [2, 3, 4]) {
+    if (!lengths.includes(len)) continue;
+    const res = byLen[len] || {};
+    const f = free(res);
+    const u = unknowns(res);
+    const total = WORDLISTS[len].length;
+    zr[`free${len}`] = f;
+    zr[`taken${len}Count`] = total - f.length - u.length;
+    zr[`total${len}`] = total;
+    zr.unknowns.push(...u);
+  }
+  return zr;
 }
 
 function diffChanges(prev, next) {
@@ -160,45 +169,70 @@ function diffChanges(prev, next) {
   let any = false;
   for (const [zone, cur] of Object.entries(next)) {
     const old = prev.zones[zone];
-    const c = { newlyTaken2: [], newlyFreed2: [], newlyTaken3: [], newlyFreed3: [] };
+    const c = {
+      newlyTaken2: [], newlyFreed2: [],
+      newlyTaken3: [], newlyFreed3: [],
+      newlyTaken4: [], newlyFreed4: [],
+    };
     if (old) {
-      const o2 = new Set(old.free2 || []), o3 = new Set(old.free3 || []);
-      const n2 = new Set(cur.free2), n3 = new Set(cur.free3);
-      c.newlyTaken2 = [...o2].filter((w) => !n2.has(w)).sort();
-      c.newlyFreed2 = [...n2].filter((w) => !o2.has(w)).sort();
-      c.newlyTaken3 = [...o3].filter((w) => !n3.has(w)).sort();
-      c.newlyFreed3 = [...n3].filter((w) => !o3.has(w)).sort();
+      const oldLens = old.lengths || [2, 3];
+      const curLens = cur.lengths || [2, 3];
+      for (const len of [2, 3, 4]) {
+        const key = `free${len}`;
+        if (!oldLens.includes(len) || !curLens.includes(len) || !old[key] || !cur[key]) continue;
+        const oSet = new Set(old[key]);
+        const nSet = new Set(cur[key]);
+        c[`newlyTaken${len}`] = [...oSet].filter((w) => !nSet.has(w)).sort();
+        c[`newlyFreed${len}`] = [...nSet].filter((w) => !oSet.has(w)).sort();
+      }
     }
-    if (c.newlyTaken2.length || c.newlyFreed2.length || c.newlyTaken3.length || c.newlyFreed3.length) any = true;
+    if (
+      c.newlyTaken2.length || c.newlyFreed2.length ||
+      c.newlyTaken3.length || c.newlyFreed3.length ||
+      c.newlyTaken4.length || c.newlyFreed4.length
+    ) any = true;
     changes[zone] = c;
   }
-  return any ? changes : Object.fromEntries(Object.keys(next).map((z) => [z, { newlyTaken2: [], newlyFreed2: [], newlyTaken3: [], newlyFreed3: [] }]));
+  const emptyChange = () => ({
+    newlyTaken2: [], newlyFreed2: [],
+    newlyTaken3: [], newlyFreed3: [],
+    newlyTaken4: [], newlyFreed4: [],
+  });
+  return any ? changes : Object.fromEntries(Object.keys(next).map((z) => [z, emptyChange()]));
 }
 
 async function main() {
   const wanted = process.argv.slice(2);
   const zones = cfg.zones.filter((z) => !wanted.length || wanted.includes(z.zone));
   if (!zones.length) { console.error('no matching zones:', wanted.join(' ')); process.exit(1); }
-  console.log(`words3: ${WORDS3.length}, workers: ${cfg.workers}, zones: ${zones.map((z) => z.zone).join(', ')}`);
+  console.log(`words3: ${WORDS3.length}, words4: ${WORDS4.length}, workers: ${cfg.workers}, zones: ${zones.map((z) => z.zone).join(', ')}`);
   mkdirSync(OUT_DIR, { recursive: true });
 
   const snapshotZones = {};
   const summary = {};
   for (const zc of zones) {
-    console.log(`scanning ${zc.zone} (2-letter, ${TWO.length})...`);
-    const r2 = await scanNames(TWO.map((w) => `${w}.${zc.zone}`), cfg.workers);
-    console.log(`scanning ${zc.zone} (3-letter words, ${WORDS3.length})...`);
-    const r3 = await scanNames(WORDS3.map((w) => `${w}.${zc.zone}`), cfg.workers);
-    const all = { ...r2, ...r3 };
+    const lengths = zc.lengths || [2, 3];
+    const byLen = {};
+    const all = {};
+    for (const len of lengths) {
+      const list = WORDLISTS[len] || [];
+      console.log(`scanning ${zc.zone} (${len}-letter, ${list.length})...`);
+      const res = await scanNames(list.map((w) => `${w}.${zc.zone}`), cfg.workers);
+      byLen[len] = res;
+      Object.assign(all, res);
+    }
     writeFileSync(path.join(OUT_DIR, `results-${zc.zone}.json`), JSON.stringify(all, null, 0));
-    const zr = buildZoneResult(zc, r2, r3);
+    const zr = buildZoneResult(zc, byLen);
     snapshotZones[zc.zone] = zr;
-    summary[zc.zone] = {
-      free2: zr.free2.length, taken2: zr.taken2Count,
-      free3: zr.free3.length, taken3: zr.taken3Count,
-      unknown: zr.unknowns.length, unknowns: zr.unknowns,
-    };
-    console.log(`  ${zc.zone}:`, JSON.stringify(summary[zc.zone]));
+    const s = { lengths };
+    for (const len of lengths) {
+      s[`free${len}`] = zr[`free${len}`].length;
+      s[`taken${len}`] = zr[`taken${len}Count`];
+    }
+    s.unknown = zr.unknowns.length;
+    s.unknowns = zr.unknowns;
+    summary[zc.zone] = s;
+    console.log(`  ${zc.zone}:`, JSON.stringify(s));
   }
 
   // Merge with previous snapshot when scanning a subset; full run replaces.
