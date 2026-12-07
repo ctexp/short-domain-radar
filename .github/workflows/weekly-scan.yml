@@ -23,7 +23,8 @@ jobs:
           node-version: "22"
       - name: Refresh exclusion data
         run: |
-          curl -sL "https://raw.githubusercontent.com/PublicFreeSuffix/PublicFreeSuffix/main/reserved_words.txt" -o data/pfs-reserved-words.txt
+          curl -fsSL "https://raw.githubusercontent.com/PublicFreeSuffix/PublicFreeSuffix/main/reserved_words.txt" -o data/pfs-reserved-words.txt.tmp
+          test -s data/pfs-reserved-words.txt.tmp && mv data/pfs-reserved-words.txt.tmp data/pfs-reserved-words.txt
           python3 scanner/fetch_freedns.py
       - name: Run scan
         run: bash scanner/update.sh

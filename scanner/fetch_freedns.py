@@ -11,6 +11,8 @@ they are NOT free (e.g. club.kz.ci). The scanner excludes every short
 """
 import json
 import re
+import sys
+import time
 import urllib.request
 from pathlib import Path
 
@@ -19,10 +21,18 @@ OUT = ROOT / "data" / "freedns-domains.json"
 BASE = "https://freedns.my/domains.php?q=&zone=&letter=ALL&page=%d"
 
 
-def fetch(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "cf-radar/1.0"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return r.read().decode("utf-8", "replace")
+def fetch(url, attempts=3):
+    last_err = None
+    for attempt in range(attempts):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "cf-radar/1.0"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.read().decode("utf-8", "replace")
+        except Exception as e:
+            last_err = e
+            if attempt < attempts - 1:
+                time.sleep(1.5 * (attempt + 1))
+    raise last_err
 
 
 def main():
@@ -43,6 +53,10 @@ def main():
         if page >= total:
             break
         page += 1
+
+    if not names:
+        print("ERROR: fetched 0 names; keeping existing output untouched", file=sys.stderr)
+        sys.exit(1)
 
     per_zone = {}
     for n in sorted(names):

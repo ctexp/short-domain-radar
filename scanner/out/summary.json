@@ -1,4 +1,40 @@
 {
+  "kz.ci": {
+    "lengths": [
+      2,
+      3
+    ],
+    "free2": 463,
+    "taken2": 213,
+    "free3": 646,
+    "taken3": 95,
+    "unknown": 0,
+    "unknowns": []
+  },
+  "pvf.cc": {
+    "lengths": [
+      2,
+      3
+    ],
+    "free2": 569,
+    "taken2": 107,
+    "free3": 700,
+    "taken3": 41,
+    "unknown": 0,
+    "unknowns": []
+  },
+  "xyz.ci": {
+    "lengths": [
+      2,
+      3
+    ],
+    "free2": 554,
+    "taken2": 122,
+    "free3": 665,
+    "taken3": 76,
+    "unknown": 0,
+    "unknowns": []
+  },
   "fs.kg": {
     "lengths": [
       4
@@ -26,6 +62,34 @@
     ],
     "free3": 723,
     "taken3": 18,
+    "unknown": 0,
+    "unknowns": []
+  },
+  "fj.kg": {
+    "lengths": [
+      2,
+      3
+    ],
+    "free2": 351,
+    "taken2": 322,
+    "free3": 648,
+    "taken3": 93,
+    "unknown": 3,
+    "unknowns": [
+      "si",
+      "sp",
+      "ye"
+    ]
+  },
+  "xwx.me": {
+    "lengths": [
+      2,
+      3
+    ],
+    "free2": 485,
+    "taken2": 191,
+    "free3": 650,
+    "taken3": 91,
     "unknown": 0,
     "unknowns": []
   }

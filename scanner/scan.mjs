@@ -83,35 +83,55 @@ async function dohOnce(url, name) {
       signal: ctl.signal,
     });
     if (!r.ok) throw new Error('HTTP ' + r.status);
-    const j = await r.json();
-    return j.Status;
+    return await r.json();
   } finally {
     clearTimeout(t);
   }
 }
 
-// One name: Cloudflare first, Google on failure; up to 3 attempts.
-async function check(name) {
-  for (let attempt = 0; attempt < 3; attempt++) {
-    try {
-      const st = await dohOnce(DOH_CF, name);
-      return classify(name, st);
-    } catch (e1) {
-      try {
-        const st = await dohOnce(DOH_GOOGLE, name);
-        return classify(name, st);
-      } catch (e2) {
-        await sleep(300 * (attempt + 1));
-      }
-    }
-  }
-  return [name, 'error'];
+function isDelegationServfail(name, j) {
+  const comments = Array.isArray(j.Comment) ? j.Comment : (j.Comment ? [j.Comment] : []);
+  const target = name.toLowerCase();
+  return comments.some((c) => {
+    const m = String(c).match(/at delegation\s+([^\s.]+(?:\.[^\s.]+)*)\.?/i);
+    return m && m[1].toLowerCase() === target;
+  });
 }
 
-function classify(name, st) {
-  if (st === 3) return [name, 'free'];
+// Returns [name, status] or null when SERVFAIL looks transient and should be retried.
+function classify(name, j) {
+  const st = j.Status;
+  if (st === 3) {
+    const auth = Array.isArray(j.Authority) ? j.Authority : [];
+    const target = name.toLowerCase();
+    const selfSoa = auth.some((a) => a.type === 6 && String(a.name || '').replace(/\.$/, '').toLowerCase() === target);
+    return [name, selfSoa ? 'taken' : 'free'];
+  }
   if (st === 0) return [name, 'taken'];
+  if (st === 2) {
+    if (isDelegationServfail(name, j)) return [name, 'taken'];
+    return null;
+  }
   return [name, 'unknown-' + st];
+}
+
+// One name: Cloudflare first, Google on error or transient SERVFAIL; up to 3 attempts.
+async function check(name) {
+  let sawServfail = false;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    for (const url of [DOH_CF, DOH_GOOGLE]) {
+      try {
+        const j = await dohOnce(url, name);
+        const res = classify(name, j);
+        if (res) return res;
+        sawServfail = true;
+      } catch {
+        // try fallback / retry
+      }
+    }
+    await sleep(300 * (attempt + 1) + Math.floor(Math.random() * 200));
+  }
+  return [name, sawServfail ? 'unknown-2' : 'error'];
 }
 
 function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
@@ -205,7 +225,8 @@ async function main() {
   const wanted = process.argv.slice(2);
   const zones = cfg.zones.filter((z) => !wanted.length || wanted.includes(z.zone));
   if (!zones.length) { console.error('no matching zones:', wanted.join(' ')); process.exit(1); }
-  console.log(`words3: ${WORDS3.length}, words4: ${WORDS4.length}, workers: ${cfg.workers}, zones: ${zones.map((z) => z.zone).join(', ')}`);
+  const workers = Number(process.env.RADAR_WORKERS) || cfg.workers;
+  console.log(`words3: ${WORDS3.length}, words4: ${WORDS4.length}, workers: ${workers}, zones: ${zones.map((z) => z.zone).join(', ')}`);
   mkdirSync(OUT_DIR, { recursive: true });
 
   const snapshotZones = {};
@@ -217,7 +238,7 @@ async function main() {
     for (const len of lengths) {
       const list = WORDLISTS[len] || [];
       console.log(`scanning ${zc.zone} (${len}-letter, ${list.length})...`);
-      const res = await scanNames(list.map((w) => `${w}.${zc.zone}`), cfg.workers);
+      const res = await scanNames(list.map((w) => `${w}.${zc.zone}`), workers);
       byLen[len] = res;
       Object.assign(all, res);
     }
