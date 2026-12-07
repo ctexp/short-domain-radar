@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PublicFreeSuffix — 短域名雷达</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="breadcrumb"><a href="../index.html">← 返回总览</a></nav>
+  <h1>PublicFreeSuffix（s.eus）</h1>
+  <p class="sub">fs.kg · bg5.net · is-a.si　上次扫描：<b id="scannedAt">加载中…</b></p>
+
+  <div id="zoneCards" class="cards" style="margin-bottom:16px"></div>
+
+  <div class="card">
+    <h2>服务商介绍</h2>
+    <dl class="kv">
+      <dt>运营方</dt><dd>PublicFreeSuffix（SEUS Community，非营利社区运营）</dd>
+      <dt>网站地址</dt><dd><a href="https://www.publicfreesuffix.org/" target="_blank" rel="noopener">https://www.publicfreesuffix.org/</a></dd>
+      <dt>申请地址</dt><dd><a href="https://s.eus/" target="_blank" rel="noopener">https://s.eus/</a>（SEUS 控制台；s.eus/domains 路径<span class="unverified">未核实</span>）</dd>
+      <dt>配额</dt><dd>未核实<span class="unverified">未核实</span>。官方说法 “Claim one label under any suffix” 在“每账号一个”还是“每个名字一个”之间有歧义。</dd>
+      <dt>CF 托管</dt><dd>CNAME 方式官方支持（Cloudflare Workers / Pages）；NS 委派做独立 Cloudflare zone<span class="unverified">未核实</span>（有用户报告称控制台不能改 NS）。</dd>
+      <dt>身份门槛</dt><dd>SEUS 账号 + 2 年以上 GitHub 账号（控制台验证）。</dd>
+      <dt>须部署内容</dt><dd>30 天内部署真实内容，连续 30 天无内容会被回收。</dd>
+      <dt>费用</dt><dd>官方称无续费、无到期；但有社区用户报告注册 / 续费要点数（100 SEC/年）<span class="unverified">未核实</span>，注册前请在控制台确认。</dd>
+      <dt>审核</dt><dd>即时，无人工审核。</dd>
+      <dt>保留词</dt><dd>官方公开保留词表（本次扫描使用的版本共 529 词）。</dd>
+    </dl>
+  </div>
+
+  <div class="card">
+    <h2>本周变化</h2>
+    <div id="changesBody" class="empty">加载中…</div>
+  </div>
+
+  <div class="card">
+    <h2>精选</h2>
+    <div id="featuredBody" class="empty">加载中…</div>
+  </div>
+
+  <input id="search" class="search" type="text" placeholder="输入字母，如 ai、ap、dev…" autocomplete="off">
+
+  <div class="card">
+    <h2 class="section-title">可注册的二字母 <span id="count2" class="muted"></span></h2>
+    <div id="list2" class="chips">加载中…</div>
+  </div>
+
+  <div class="card">
+    <h2 class="section-title">可注册的流行三字母 <span id="count3" class="muted"></span></h2>
+    <div id="list3" class="chips">加载中…</div>
+  </div>
+
+  <div class="card">
+    <h2>未核实</h2>
+    <p class="small">查询返回 SERVFAIL 或出错的名字，既不算空闲也不算已注册，需到注册页面确认。</p>
+    <div id="unknownsBody" class="empty">加载中…</div>
+  </div>
+
+  <div class="card">
+    <h2>判断方法</h2>
+    <p class="muted">DNS 查询（NXDOMAIN = 未注册）+ 官方保留词表交叉核对。本站没有这三个区的注册局公开名单可交叉核对（运营方只提供单个名字的 WHOIS 查询），因此是纯 DNS 判断，保留词 / 系统占用标签可能出现假空闲，请以注册页面为准。关于位数：官方只要求“后缀下一个标签”，未公布各区的最小 / 最大位数；本站按二字母全量 + 流行三字母扫描（所谓“fs.kg 只限 4 位、is-a.si 只限 3 位”没有官方依据）。点芯片复制完整域名。</p>
+  </div>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script>
+window.RADAR = { mode: 'provider', provider: 'pfs', zones: ['fs.kg', 'bg5.net', 'is-a.si'], snapshotPath: '../data/snapshot.json' };
+</script>
+<script src="../assets/radar.js"></script>
+</body>
+</html>

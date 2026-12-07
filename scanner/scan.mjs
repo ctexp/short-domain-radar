@@ -1,0 +1,221 @@
+#!/usr/bin/env node
+/**
+ * Short-domain availability scan for 8 zones (port of
+ * ~/workspace/freedns-scan/scan3.py, Node edition).
+ *
+ * Scope (per zone): 2-letter full enumeration (676) + popular 3-letter
+ * wordlist only (741 words, scanner/words3.txt). No 4-letter scan.
+ *
+ * Method: DNS via DoH (Cloudflare primary, Google fallback), keep-alive.
+ *   Status 3 (NXDOMAIN) -> free
+ *   Status 0 (NOERROR)  -> taken
+ *   anything else        -> unknown (never free)
+ *
+ * Exclusions (applied AFTER DNS, so a DNS-free name can still be excluded):
+ *   freedns zones (kz.ci, pvf.cc, xyz.ci): the registry's public list
+ *     (data/freedns-domains.json, short_labels) — some registered names
+ *     publish no DNS records and answer NXDOMAIN although NOT free.
+ *   PFS zones (fs.kg, bg5.net, is-a.si): the operator's published
+ *     reserved-words list (data/pfs-reserved-words.txt).
+ *   fj.kg, xwx.me: standard reserved set only (no public list exists).
+ *   All zones: the standard reserved set (zones.json `reserved`).
+ *
+ * Counts follow the FreeDNS radar Space convention:
+ *   taken2Count = 676 - free2 - unknowns2
+ *   taken3Count = 741 - free3 - unknowns3
+ * (i.e. "taken" = everything not free and not unknown, which includes
+ *  excluded/reserved names; unknowns are listed separately.)
+ *
+ * Output:
+ *   data/snapshot.json          — compact snapshot the site reads
+ *   scanner/out/results-<zone>.json — raw per-name status
+ *   scanner/out/summary.json    — per-zone counts
+ *
+ * Usage: node scanner/scan.mjs [zone ...]   (no args = all 8 zones)
+ * The scan takes ~20 min on this VM (egress caps DoH at ~10/s); run
+ * detached via scanner/update.sh and poll the logs.
+ */
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const SCANNER_DIR = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(SCANNER_DIR, '..');
+const OUT_DIR = path.join(SCANNER_DIR, 'out');
+const SNAPSHOT_PATH = path.join(ROOT, 'data', 'snapshot.json');
+
+const cfg = JSON.parse(readFileSync(path.join(SCANNER_DIR, 'zones.json'), 'utf8'));
+const RESERVED = new Set(cfg.reserved.map((w) => w.toLowerCase()));
+const WORDS3 = readFileSync(path.join(SCANNER_DIR, cfg.words3), 'utf8')
+  .split('\n').map((w) => w.trim()).filter(Boolean);
+const TWO = [];
+for (let a = 97; a <= 122; a++) for (let b = 97; b <= 122; b++) TWO.push(String.fromCharCode(a) + String.fromCharCode(b));
+
+const DOH_CF = 'https://cloudflare-dns.com/dns-query?name=%s&type=A';
+const DOH_GOOGLE = 'https://dns.google/resolve?name=%s&type=A';
+
+function loadExclusions(zoneCfg) {
+  const ex = new Set(RESERVED);
+  if (zoneCfg.exclusion === 'freedns') {
+    const data = JSON.parse(readFileSync(path.join(ROOT, 'data', 'freedns-domains.json'), 'utf8'));
+    for (const w of data.short_labels[zoneCfg.zone] || []) ex.add(w.toLowerCase());
+  } else if (zoneCfg.exclusion === 'pfs') {
+    const txt = readFileSync(path.join(ROOT, 'data', 'pfs-reserved-words.txt'), 'utf8');
+    for (const line of txt.split('\n')) {
+      const w = line.trim().toLowerCase();
+      if (w) ex.add(w);
+    }
+  }
+  return ex;
+}
+
+async function dohOnce(url, name) {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), 10000);
+  try {
+    const r = await fetch(url.replace('%s', encodeURIComponent(name)), {
+      headers: { Accept: 'application/dns-json' },
+      signal: ctl.signal,
+    });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json();
+    return j.Status;
+  } finally {
+    clearTimeout(t);
+  }
+}
+
+// One name: Cloudflare first, Google on failure; up to 3 attempts.
+async function check(name) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const st = await dohOnce(DOH_CF, name);
+      return classify(name, st);
+    } catch (e1) {
+      try {
+        const st = await dohOnce(DOH_GOOGLE, name);
+        return classify(name, st);
+      } catch (e2) {
+        await sleep(300 * (attempt + 1));
+      }
+    }
+  }
+  return [name, 'error'];
+}
+
+function classify(name, st) {
+  if (st === 3) return [name, 'free'];
+  if (st === 0) return [name, 'taken'];
+  return [name, 'unknown-' + st];
+}
+
+function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
+
+// Worker pool over a shared index.
+async function scanNames(names, workers) {
+  const results = {};
+  let idx = 0;
+  let done = 0;
+  async function worker() {
+    while (true) {
+      const i = idx++;
+      if (i >= names.length) return;
+      const [name, status] = await check(names[i]);
+      results[name] = status;
+      done++;
+      if (done % 1000 === 0) console.log(`  ... ${done}/${names.length}`, { flush: true });
+    }
+  }
+  await Promise.all(Array.from({ length: workers }, worker));
+  return results;
+}
+
+function buildZoneResult(zoneCfg, r2, r3) {
+  const ex = loadExclusions(zoneCfg);
+  const free = (res) => Object.keys(res)
+    .filter((n) => res[n] === 'free')
+    .map((n) => n.split('.')[0])
+    .filter((w) => !ex.has(w))
+    .sort();
+  const unknowns = (res) => Object.keys(res)
+    .filter((n) => res[n] !== 'free' && res[n] !== 'taken')
+    .map((n) => n.split('.')[0])
+    .sort();
+  const free2 = free(r2);
+  const free3 = free(r3);
+  const unk2 = unknowns(r2);
+  const unk3 = unknowns(r3);
+  return {
+    free2,
+    free3,
+    taken2Count: 676 - free2.length - unk2.length,
+    taken3Count: WORDS3.length - free3.length - unk3.length,
+    unknowns: [...unk2, ...unk3],
+  };
+}
+
+function diffChanges(prev, next) {
+  if (!prev || !prev.zones) return null;
+  const changes = {};
+  let any = false;
+  for (const [zone, cur] of Object.entries(next)) {
+    const old = prev.zones[zone];
+    const c = { newlyTaken2: [], newlyFreed2: [], newlyTaken3: [], newlyFreed3: [] };
+    if (old) {
+      const o2 = new Set(old.free2 || []), o3 = new Set(old.free3 || []);
+      const n2 = new Set(cur.free2), n3 = new Set(cur.free3);
+      c.newlyTaken2 = [...o2].filter((w) => !n2.has(w)).sort();
+      c.newlyFreed2 = [...n2].filter((w) => !o2.has(w)).sort();
+      c.newlyTaken3 = [...o3].filter((w) => !n3.has(w)).sort();
+      c.newlyFreed3 = [...n3].filter((w) => !o3.has(w)).sort();
+    }
+    if (c.newlyTaken2.length || c.newlyFreed2.length || c.newlyTaken3.length || c.newlyFreed3.length) any = true;
+    changes[zone] = c;
+  }
+  return any ? changes : Object.fromEntries(Object.keys(next).map((z) => [z, { newlyTaken2: [], newlyFreed2: [], newlyTaken3: [], newlyFreed3: [] }]));
+}
+
+async function main() {
+  const wanted = process.argv.slice(2);
+  const zones = cfg.zones.filter((z) => !wanted.length || wanted.includes(z.zone));
+  if (!zones.length) { console.error('no matching zones:', wanted.join(' ')); process.exit(1); }
+  console.log(`words3: ${WORDS3.length}, workers: ${cfg.workers}, zones: ${zones.map((z) => z.zone).join(', ')}`);
+  mkdirSync(OUT_DIR, { recursive: true });
+
+  const snapshotZones = {};
+  const summary = {};
+  for (const zc of zones) {
+    console.log(`scanning ${zc.zone} (2-letter, ${TWO.length})...`);
+    const r2 = await scanNames(TWO.map((w) => `${w}.${zc.zone}`), cfg.workers);
+    console.log(`scanning ${zc.zone} (3-letter words, ${WORDS3.length})...`);
+    const r3 = await scanNames(WORDS3.map((w) => `${w}.${zc.zone}`), cfg.workers);
+    const all = { ...r2, ...r3 };
+    writeFileSync(path.join(OUT_DIR, `results-${zc.zone}.json`), JSON.stringify(all, null, 0));
+    const zr = buildZoneResult(zc, r2, r3);
+    snapshotZones[zc.zone] = zr;
+    summary[zc.zone] = {
+      free2: zr.free2.length, taken2: zr.taken2Count,
+      free3: zr.free3.length, taken3: zr.taken3Count,
+      unknown: zr.unknowns.length, unknowns: zr.unknowns,
+    };
+    console.log(`  ${zc.zone}:`, JSON.stringify(summary[zc.zone]));
+  }
+
+  // Merge with previous snapshot when scanning a subset; full run replaces.
+  let prev = null;
+  if (existsSync(SNAPSHOT_PATH)) {
+    try { prev = JSON.parse(readFileSync(SNAPSHOT_PATH, 'utf8')); } catch { prev = null; }
+  }
+  const mergedZones = { ...(prev?.zones || {}), ...snapshotZones };
+  const changes = diffChanges(prev, mergedZones);
+  const snapshot = {
+    scannedAt: new Date().toISOString(),
+    zones: mergedZones,
+    changes,
+  };
+  writeFileSync(SNAPSHOT_PATH, JSON.stringify(snapshot, null, 1));
+  writeFileSync(path.join(OUT_DIR, 'summary.json'), JSON.stringify(summary, null, 2));
+  console.log('DONE', JSON.stringify(summary, null, 2));
+}
+
+main().catch((e) => { console.error('FATAL', e); process.exit(1); });

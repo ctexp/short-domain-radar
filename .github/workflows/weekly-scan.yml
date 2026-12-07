@@ -1,0 +1,42 @@
+name: Weekly short-domain scan
+
+# Runs the 8-zone scan every Monday ~09:26 ET (14:26 UTC), commits the new
+# snapshot, and redeploys the site to Cloudflare Pages.
+# Required repo secret: CLOUDFLARE_API_TOKEN (Pages:Edit + Account:Read).
+# Optional repo variable: CLOUDFLARE_ACCOUNT_ID (else wrangler resolves it
+# from the token; the project name is fixed in wrangler.toml).
+on:
+  schedule:
+    - cron: "26 14 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scan-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Refresh exclusion data
+        run: |
+          curl -sL "https://raw.githubusercontent.com/PublicFreeSuffix/PublicFreeSuffix/main/reserved_words.txt" -o data/pfs-reserved-words.txt
+          python3 scanner/fetch_freedns.py
+      - name: Run scan
+        run: bash scanner/update.sh
+      - name: Commit new snapshot
+        run: |
+          git config user.name "radar-bot"
+          git config user.email "radar-bot@users.noreply.github.com"
+          git add data/snapshot.json data/freedns-domains.json data/pfs-reserved-words.txt scanner/out/
+          git diff --cached --quiet || git commit -m "weekly scan $(date -u +%Y-%m-%d)"
+          git push
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy . --project-name short-domain-radar

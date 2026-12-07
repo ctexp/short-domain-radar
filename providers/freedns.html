@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>freedns.my — 短域名雷达</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="breadcrumb"><a href="../index.html">← 返回总览</a></nav>
+  <h1>freedns.my</h1>
+  <p class="sub">kz.ci · pvf.cc · xyz.ci　上次扫描：<b id="scannedAt">加载中…</b></p>
+
+  <div id="zoneCards" class="cards" style="margin-bottom:16px"></div>
+
+  <div class="card">
+    <h2>服务商介绍</h2>
+    <dl class="kv">
+      <dt>运营方</dt><dd>freedns.my（志愿者运营的免费注册局）</dd>
+      <dt>网站地址</dt><dd><a href="https://freedns.my/" target="_blank" rel="noopener">https://freedns.my/</a></dd>
+      <dt>申请地址</dt><dd><a href="https://freedns.my/request.php" target="_blank" rel="noopener">https://freedns.my/request.php</a>（登录后控制台 “New name” 流程；公开名单 <a href="https://freedns.my/domains.php" target="_blank" rel="noopener">domains.php</a>；规则 <a href="https://freedns.my/doc.php" target="_blank" rel="noopener">doc.php</a>）</dd>
+      <dt>配额</dt><dd>官网 FAQ 称无限额；政策留有限额口子。新账号待推行规则：须绑定 GitHub + NodeLoc 并 Star 仓库后无限，未绑定仅 2 个——该规则尚未正式推行，老账号不受影响。</dd>
+      <dt>CF 托管</dt><dd>可以。三个区都在 PSL 里，可 NS 委派到 Cloudflare（psl.pvf.cc 已实测 NS 为 Cloudflare；控制台 “My own name servers” 即时生效）。</dd>
+      <dt>审核</dt><dd>即时，无人工审核。</dd>
+      <dt>注册要求</dt><dd>至少 1 条 A / AAAA / CNAME 记录。</dd>
+      <dt>有效期</dt><dd>免费、无到期概念（须保持 DNS 解析、联系邮箱可达）。</dd>
+    </dl>
+  </div>
+
+  <div class="card">
+    <h2>本周变化</h2>
+    <div id="changesBody" class="empty">加载中…</div>
+  </div>
+
+  <div class="card">
+    <h2>精选</h2>
+    <div id="featuredBody" class="empty">加载中…</div>
+  </div>
+
+  <input id="search" class="search" type="text" placeholder="输入字母，如 ai、ap、dev…" autocomplete="off">
+
+  <div class="card">
+    <h2 class="section-title">可注册的二字母 <span id="count2" class="muted"></span></h2>
+    <div id="list2" class="chips">加载中…</div>
+  </div>
+
+  <div class="card">
+    <h2 class="section-title">可注册的流行三字母 <span id="count3" class="muted"></span></h2>
+    <div id="list3" class="chips">加载中…</div>
+  </div>
+
+  <div class="card">
+    <h2>未核实</h2>
+    <p class="small">查询返回 SERVFAIL 或出错的名字，既不算空闲也不算已注册，需到注册页面确认。</p>
+    <div id="unknownsBody" class="empty">加载中…</div>
+  </div>
+
+  <div class="card">
+    <h2>判断方法</h2>
+    <p class="muted">DNS 查询（NXDOMAIN = 未注册）+ 注册局公开名单交叉核对：freedns.my 公布了全部已注册名（domains.php），名单内但 DNS 查不到的名字（如 club.kz.ci）也会被排除，不会混进空闲名单。点芯片复制完整域名；注册前请以注册页面为准。</p>
+  </div>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script>
+window.RADAR = { mode: 'provider', provider: 'freedns', zones: ['kz.ci', 'pvf.cc', 'xyz.ci'], snapshotPath: '../data/snapshot.json' };
+</script>
+<script src="../assets/radar.js"></script>
+</body>
+</html>

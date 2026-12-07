@@ -1,0 +1,125 @@
+/* Short-domain radar — Cloudflare Pages static site.
+   Style matches the FreeDNS radar Space: light mint background,
+   white cards, green big numbers, green-bordered chips. */
+:root {
+  --bg: #eef4ee;
+  --card: #ffffff;
+  --ink: #1e2b1e;
+  --muted: #5f705f;
+  --green: #2e7d32;
+  --green-soft: #e8f3e8;
+  --green-border: #8fbf8f;
+  --chip-border: #7fb87f;
+  --danger: #b3261e;
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  line-height: 1.5;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 20px 16px 48px; }
+a { color: var(--green); }
+h1 { font-size: 26px; margin: 4px 0 2px; }
+h2 { font-size: 18px; margin: 0 0 10px; }
+h3 { font-size: 15px; margin: 0 0 8px; }
+.sub { color: var(--muted); font-size: 13px; margin: 0 0 18px; }
+.sub b { color: var(--ink); }
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 4px rgba(30, 60, 30, 0.08);
+}
+.card h2 { margin-top: 0; }
+.muted { color: var(--muted); font-size: 13px; }
+.small { font-size: 12.5px; color: var(--muted); }
+.unverified {
+  display: inline-block;
+  background: #fff4e0;
+  color: #8a5a00;
+  border: 1px solid #e8c87a;
+  border-radius: 6px;
+  padding: 0 6px;
+  font-size: 12px;
+  margin-left: 4px;
+  white-space: nowrap;
+}
+.kv { display: grid; grid-template-columns: 110px 1fr; gap: 4px 12px; font-size: 14px; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; overflow-wrap: anywhere; }
+.kv dd a { overflow-wrap: anywhere; }
+
+/* zone / provider cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.zonecard, .providercard {
+  background: var(--card);
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  padding: 16px;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(30, 60, 30, 0.08);
+  text-align: left;
+  font: inherit;
+  color: inherit;
+}
+.zonecard:hover, .providercard:hover { border-color: var(--green-border); }
+.zonecard.active, .providercard.active { border-color: var(--green); }
+.zonecard .zname, .providercard .pname { font-size: 17px; font-weight: 700; }
+.bignum { font-size: 34px; font-weight: 800; color: var(--green); line-height: 1.1; }
+.bignum small { font-size: 15px; color: var(--muted); font-weight: 600; }
+.countline { font-size: 14px; color: var(--muted); margin-top: 2px; }
+.providercard { display: block; text-decoration: none; cursor: pointer; }
+.providercard .zones { margin-top: 8px; font-size: 14px; }
+.providercard .zones div { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; }
+.providercard .zones b { color: var(--green); }
+
+/* search */
+.search {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 15px;
+  border: 1px solid var(--green-border);
+  border-radius: 10px;
+  background: #fff;
+  margin-bottom: 16px;
+  outline: none;
+}
+.search:focus { border-color: var(--green); box-shadow: 0 0 0 3px var(--green-soft); }
+
+/* chips */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  border: 1px solid var(--chip-border);
+  background: #fff;
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 3px 9px;
+  font-size: 13.5px;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  cursor: pointer;
+}
+.chip:hover { background: var(--green-soft); }
+.chip.taken { border-color: #d8b4b4; color: #8a4a4a; background: #fdf6f6; }
+.chip.freed { border-color: #8fbf8f; color: #1e5c22; background: #f2f9f2; }
+.empty { color: var(--muted); font-size: 14px; }
+.section-title { font-size: 16px; font-weight: 700; margin: 0 0 8px; }
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+  background: #234d25; color: #fff; padding: 8px 16px; border-radius: 8px;
+  font-size: 14px; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+  z-index: 99; max-width: 90vw; overflow-wrap: anywhere;
+}
+.toast.show { opacity: 1; }
+nav.breadcrumb { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+nav.breadcrumb a { color: var(--green); text-decoration: none; }
+footer { margin-top: 28px; }
+@media (max-width: 600px) {
+  .bignum { font-size: 28px; }
+  .kv { grid-template-columns: 92px 1fr; }
+}

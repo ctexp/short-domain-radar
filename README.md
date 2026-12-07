@@ -1,0 +1,83 @@
+# 短域名雷达（Cloudflare Pages 版）
+
+每周扫描一次，找出 8 个免费后缀下还没被注册的短域名（二字母全量 + 流行三字母），做成可直接部署到 Cloudflare Pages 的静态站。
+
+## 覆盖的区
+
+| 服务商 | 区 | 排除表 |
+| --- | --- | --- |
+| freedns.my | kz.ci、pvf.cc、xyz.ci | 注册局公开名单（`data/freedns-domains.json`，704 个名，2026-12-07 抓取）+ 标准保留词 |
+| PublicFreeSuffix（s.eus） | fs.kg、bg5.net、is-a.si | 官方保留词表（`data/pfs-reserved-words.txt`，529 词，2026-12-07 抓取）+ 标准保留词 |
+| nic.fj.kg（Zerexa） | fj.kg | 标准保留词（无公开名单） |
+| FurryDNS（TransFur.io） | xwx.me | 标准保留词（无公开名单） |
+
+8 个区都在 Public Suffix List 里。服务商事实来源见 `research/providers.md`；页面上标「未核实」的说法表示官方来源未能确认，不要当作事实。
+
+## 判断方法
+
+DNS 查询（DoH，Cloudflare 优先、Google 兜底）：NXDOMAIN = 未注册，NOERROR = 已注册，SERVFAIL/出错 = 未核实（既不算空闲也不算已注册）。DNS 说空闲但在排除表里的名字（已注册但不发 DNS 记录，如 `club.kz.ci`）也会被排除。
+
+注意：只有 freedns.my 有注册局公开名单可交叉核对；其余 5 个区是纯 DNS 判断，保留词 / 系统占用标签可能出现假空闲，注册前请以注册页面为准。
+
+关于位数：官方只要求“后缀下一个标签”，未公布各区的最小 / 最大位数。所谓“fs.kg 只限 4 位、is-a.si 只限 3 位”没有官方依据（fs.kg 官方文章明确提到三字母名），本站 8 个区统一按二字母全量 + 流行三字母（741 词，`scanner/words3.txt`）扫描，不扫 4 字母。
+
+## 目录
+
+```
+index.html                  总览：4 家服务商卡片 + 各区空闲数
+providers/freedns.html      freedns.my 三区
+providers/pfs.html          PublicFreeSuffix 三区
+providers/fjkg.html         fj.kg
+providers/furrydns.html     xwx.me
+assets/style.css            样式（仿 FreeDNS 雷达 Space：浅绿底、白卡、绿大数字、绿描边芯片）
+assets/radar.js             前端逻辑（读 data/snapshot.json 渲染）
+data/snapshot.json           当前快照（扫描生成）
+data/freedns-domains.json    freedns.my 公开名单（抓取生成）
+data/pfs-reserved-words.txt  PFS 官方保留词表（抓取）
+scanner/scan.mjs            扫描器（Node，无依赖）
+scanner/zones.json          区配置 + 标准保留词
+scanner/words3.txt          流行三字母词表（741 词）
+scanner/fetch_freedns.py    重抓 freedns.my 公开名单
+scanner/update.sh           一键重扫
+wrangler.toml               Cloudflare Pages 项目配置
+.github/workflows/weekly-scan.yml  每周一 09:26 ET 自动扫描 + 部署
+```
+
+## 本地重扫
+
+```bash
+bash scanner/update.sh        # 全量 8 区，约 20 分钟（本机出口限速约 10 次/秒）
+node scanner/scan.mjs fj.kg   # 只扫一个区
+```
+
+重抓排除数据（每周扫描前建议先跑）：
+
+```bash
+python3 scanner/fetch_freedns.py
+curl -sL "https://raw.githubusercontent.com/PublicFreeSuffix/PublicFreeSuffix/main/reserved_words.txt" -o data/pfs-reserved-words.txt
+```
+
+## 部署到 Cloudflare Pages
+
+### 方式一：Wrangler（命令行）
+
+```bash
+npx wrangler login
+npx wrangler pages deploy . --project-name short-domain-radar
+```
+
+首次部署会创建 `short-domain-radar` 项目，得到 `https://short-domain-radar.pages.dev`。之后每次更新快照后重新跑同一条命令即可。
+
+### 方式二：GitHub 连接（推荐，可自动更新）
+
+1. 把本目录推到一个 GitHub 仓库。
+2. Cloudflare 控制台 → Workers & Pages → Create → Pages → Connect to Git，选这个仓库。
+3. Framework preset 选 None，Build command 留空，Build output directory 填 `.`（项目根目录）。
+4. 部署后得到 `https://short-domain-radar.pages.dev`。
+5. 每周自动更新：仓库里已带 `.github/workflows/weekly-scan.yml`（每周一 09:26 ET 扫描 → 提交新快照 → 部署）。只需在仓库 Secrets 里加一个 `CLOUDFLARE_API_TOKEN`（Pages:Edit + Account:Read 权限），可选加 `CLOUDFLARE_ACCOUNT_ID` 变量。
+
+## 已知注意点
+
+- PFS 保留词表行数：研究记录（2026-12-07）称上游文件 1,059 行，但两次抓取（Content-Length 4195 字节核对一致）均为 529 行——上游文件可能已更新。本站以实际抓取到的 529 词为准。
+- 本机扫描约 10 次/秒是出口代理限速；在 GitHub Actions Runner 上跑会快得多（直连出口）。
+- `wrangler pages deploy .` 会把整个目录（含 `scanner/`、`research/`、`data/` 原始抓取文件）一并发布，这些都是公开数据、无密钥，可以放心。
