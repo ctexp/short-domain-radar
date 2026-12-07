@@ -77,9 +77,15 @@ npx wrangler pages deploy . --project-name short-domain-radar
 2. Cloudflare 控制台 → Workers & Pages → Create → Pages → Connect to Git，选这个仓库。
 3. Framework preset 选 None，Build command 留空，Build output directory 填 `.`（项目根目录）。
 4. 部署后得到 `https://short-domain-radar.pages.dev`。
-5. 每周自动更新：仓库里已带 `.github/workflows/weekly-scan.yml`（每周一 09:26 ET 扫描 → 提交新快照 → 部署）。只需在仓库 Secrets 里加一个 `CLOUDFLARE_API_TOKEN`（Pages:Edit + Account:Read 权限），可选加 `CLOUDFLARE_ACCOUNT_ID` 变量。
+5. 每周自动更新：仓库里已带 `.github/workflows/weekly-scan.yml`（每周一 14:26 UTC / 北京时间 22:26 扫描 → 提交新快照 → 部署）：
+   - 在 Cloudflare 控制台 **My Profile → API Tokens → Create Token**，选 **"Edit Cloudflare Workers"** 模板，确认包含 `Account → Cloudflare Pages → Edit` 与 `Account → Account Settings → Read` 权限。
+   - 在 GitHub 仓库 **Settings → Secrets and variables → Actions** 中：
+     - **Secrets** 添加 `CLOUDFLARE_API_TOKEN`（填入生成的 Token）。
+     - **Variables** 添加 `CLOUDFLARE_ACCOUNT_ID`（填入 32 位 Cloudflare Account ID，**强烈建议必填**，见下方注意点）。
 
 ## 已知注意点
+
+- **Cloudflare Token 与 `CLOUDFLARE_ACCOUNT_ID` 报错（`code: 9106`）**：若未在 GitHub Actions Variables 中配置 `CLOUDFLARE_ACCOUNT_ID`，`wrangler` 会尝试请求 `/memberships` 接口自动探测账号 ID；而 "Edit Cloudflare Workers" 模板默认不含 `User → Memberships → Read` 权限，会导致 `Authentication failed (status: 400) [code: 9106]`。配置好 `CLOUDFLARE_ACCOUNT_ID` 变量（或在 Token 中额外加上 `User → Memberships → Read`）即可解决。
 
 - PFS 保留词表行数：研究记录（2026-12-07）称上游文件 1,059 行，但两次抓取（Content-Length 4195 字节核对一致）均为 529 行——上游文件可能已更新。本站以实际抓取到的 529 词为准。
 - 本机扫描约 10 次/秒是出口代理限速；在 GitHub Actions Runner 上跑会快得多（直连出口）。
