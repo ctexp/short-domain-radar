@@ -479,6 +479,9 @@ h3:first-child {
   left: 50%;
   bottom: 24px;
   transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   background: var(--text-primary);
   color: #fafaf9;
   padding: 9px 18px;
@@ -496,6 +499,14 @@ h3:first-child {
 
 .toast.show {
   opacity: 1;
+  pointer-events: auto;
+}
+
+.toast-link {
+  color: #5eead4;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: underline;
 }
 
 nav.breadcrumb {

@@ -18,7 +18,7 @@
 
 DNS 查询（DoH，Cloudflare 优先、Google 兜底）：NXDOMAIN = 未注册，NOERROR = 已注册，SERVFAIL/出错 = 未核实（既不算空闲也不算已注册）。DNS 说空闲但在排除表里的名字（已注册但不发 DNS 记录，如 `club.kz.ci`）也会被排除。
 
-注意：只有 freedns.my 有注册局公开名单可交叉核对；其余 5 个区是纯 DNS 判断，保留词 / 系统占用标签可能出现假空闲，注册前请以注册页面为准。
+注意：freedns.my 的 `domains.php` 仅包含 FreeDNS 本身已注册名单，不包含共用同一后缀的第三方平台 DNSHE（`dnshe.com`）上未发布 DNS 记录的域名（如 `ok.kz.ci`），也不包含未公开的内部保留词（如 `ai`），而 `freedns.my/whois.php` 限流每小时 20 次无法批量核对；其余 6 个区同样以 DNS 为主。注册前请以各服务商 WHOIS / 注册页面为准。
 
 关于位数：PublicFreeSuffix（s.eus）三个区规则不同——`fs.kg` 只允许 4 位（仅扫描流行四字母词表 `scanner/words4.txt`）、`bg5.net` 允许 2 位和 3 位（二字母全量 + 流行三字母）、`is-a.si` 只允许 3 位（仅扫描流行三字母）。Yunamo（`loc.cc`）支持 3 位及以上，推荐并扫描流行三字母 + 流行四字母。其余 5 个区统一按二字母全量 + 流行三字母（741 词，`scanner/words3.txt`）扫描。
 

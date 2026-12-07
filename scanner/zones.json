@@ -10,9 +10,9 @@
   "words4": "words4.txt",
   "workers": 30,
   "zones": [
-    { "exclusion": "freedns", "provider": "freedns", "zone": "kz.ci", "lengths": [2, 3] },
-    { "exclusion": "freedns", "provider": "freedns", "zone": "pvf.cc", "lengths": [2, 3] },
-    { "exclusion": "freedns", "provider": "freedns", "zone": "xyz.ci", "lengths": [2, 3] },
+    { "exclusion": "freedns", "provider": "freedns", "zone": "kz.ci", "lengths": [2, 3], "excluded": ["ai", "ok", "xz"] },
+    { "exclusion": "freedns", "provider": "freedns", "zone": "pvf.cc", "lengths": [2, 3], "excluded": ["ai"] },
+    { "exclusion": "freedns", "provider": "freedns", "zone": "xyz.ci", "lengths": [2, 3], "excluded": ["ai"] },
     { "exclusion": "pfs", "provider": "pfs", "zone": "fs.kg", "lengths": [4] },
     { "exclusion": "pfs", "provider": "pfs", "zone": "bg5.net", "lengths": [2, 3] },
     { "exclusion": "pfs", "provider": "pfs", "zone": "is-a.si", "lengths": [3] },

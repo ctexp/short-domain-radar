@@ -30,16 +30,28 @@
       return new Date(iso).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false }) + '（北京时间）';
     } catch (e) { return iso; }
   }
-  function toast(msg) {
+  function toast(msg, whoisDomain) {
     var t = el('toast');
     if (!t) return;
-    t.textContent = msg;
+    t.textContent = '';
+    var span = document.createElement('span');
+    span.textContent = msg;
+    t.appendChild(span);
+    if (whoisDomain && cfg.whoisUrl) {
+      var a = document.createElement('a');
+      a.href = cfg.whoisUrl + encodeURIComponent(whoisDomain);
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.className = 'toast-link';
+      a.textContent = 'WHOIS 核验 ↗';
+      t.appendChild(a);
+    }
     t.classList.add('show');
     clearTimeout(t._timer);
-    t._timer = setTimeout(function () { t.classList.remove('show'); }, 1600);
+    t._timer = setTimeout(function () { t.classList.remove('show'); }, whoisDomain && cfg.whoisUrl ? 3800 : 1600);
   }
   function copyDomain(domain) {
-    function done() { toast('已复制 ' + domain); }
+    function done() { toast('已复制 ' + domain, domain); }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(domain).then(done, function () { fallbackCopy(domain, done); });
     } else { fallbackCopy(domain, done); }

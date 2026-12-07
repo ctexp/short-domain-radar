@@ -4,8 +4,8 @@
       2,
       3
     ],
-    "free2": 451,
-    "taken2": 225,
+    "free2": 444,
+    "taken2": 232,
     "free3": 635,
     "taken3": 106,
     "unknown": 0,
@@ -16,10 +16,10 @@
       2,
       3
     ],
-    "free2": 559,
-    "taken2": 117,
-    "free3": 699,
-    "taken3": 42,
+    "free2": 557,
+    "taken2": 119,
+    "free3": 696,
+    "taken3": 45,
     "unknown": 0,
     "unknowns": []
   },
@@ -28,76 +28,10 @@
       2,
       3
     ],
-    "free2": 545,
-    "taken2": 131,
-    "free3": 660,
-    "taken3": 81,
-    "unknown": 0,
-    "unknowns": []
-  },
-  "fs.kg": {
-    "lengths": [
-      4
-    ],
-    "free4": 1811,
-    "taken4": 62,
-    "unknown": 0,
-    "unknowns": []
-  },
-  "bg5.net": {
-    "lengths": [
-      2,
-      3
-    ],
-    "free2": 669,
-    "taken2": 7,
-    "free3": 722,
-    "taken3": 19,
-    "unknown": 0,
-    "unknowns": []
-  },
-  "is-a.si": {
-    "lengths": [
-      3
-    ],
-    "free3": 723,
-    "taken3": 18,
-    "unknown": 0,
-    "unknowns": []
-  },
-  "fj.kg": {
-    "lengths": [
-      2,
-      3
-    ],
-    "free2": 351,
-    "taken2": 325,
-    "free3": 648,
-    "taken3": 93,
-    "unknown": 0,
-    "unknowns": []
-  },
-  "xwx.me": {
-    "lengths": [
-      2,
-      3
-    ],
-    "free2": 485,
-    "taken2": 191,
-    "free3": 650,
-    "taken3": 91,
-    "unknown": 0,
-    "unknowns": []
-  },
-  "loc.cc": {
-    "lengths": [
-      3,
-      4
-    ],
-    "free3": 300,
-    "taken3": 441,
-    "free4": 1465,
-    "taken4": 408,
+    "free2": 539,
+    "taken2": 137,
+    "free3": 657,
+    "taken3": 84,
     "unknown": 0,
     "unknowns": []
   }

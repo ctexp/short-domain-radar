@@ -61,6 +61,7 @@ const DOH_GOOGLE = 'https://dns.google/resolve?name=%s&type=A';
 
 function loadExclusions(zoneCfg) {
   const ex = new Set(RESERVED);
+  for (const w of zoneCfg.excluded || []) ex.add(w.toLowerCase());
   if (zoneCfg.exclusion === 'freedns') {
     const data = JSON.parse(readFileSync(path.join(ROOT, 'data', 'freedns-domains.json'), 'utf8'));
     for (const w of data.short_labels[zoneCfg.zone] || []) ex.add(w.toLowerCase());

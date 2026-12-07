@@ -77,12 +77,12 @@
 
   <div class="card">
     <h2>判断方法</h2>
-    <p class="muted">DNS 查询（NXDOMAIN = 未注册）+ 注册局公开名单交叉核对：freedns.my 公布了全部已注册名（domains.php），名单内但 DNS 查不到的名字（如 club.kz.ci）也会被排除，不会混进空闲名单。点芯片复制完整域名；注册前请以注册页面为准。</p>
+    <p class="muted">DNS 查询（NXDOMAIN = 未注册）+ freedns.my 公开名单（domains.php）交叉核对。注意：这三个后缀同时与 DNSHE（dnshe.com）共用，仅在 DNSHE 注册且未发布 DNS 记录的域名（如 ok.kz.ci）不会出现在 domains.php 中，且 freedns.my 内部保留词表（如 ai）未公开，而官方 whois.php 限制每 IP 每小时 20 次查询无法批量扫描。点击域名芯片复制后，可直接在底部提示点击「WHOIS 核验 ↗」确认，注册前请以官方页面为准。</p>
   </div>
 </div>
 <div id="toast" class="toast" role="status"></div>
 <script>
-window.RADAR = { mode: 'provider', provider: 'freedns', zones: ['kz.ci', 'pvf.cc', 'xyz.ci'], snapshotPath: '../data/snapshot.json' };
+window.RADAR = { mode: 'provider', provider: 'freedns', zones: ['kz.ci', 'pvf.cc', 'xyz.ci'], snapshotPath: '../data/snapshot.json', whoisUrl: 'https://freedns.my/whois.php?domain=' };
 </script>
 <script src="../assets/radar.js"></script>
 </body>

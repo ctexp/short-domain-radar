@@ -1,5 +1,5 @@
 {
- "scannedAt": "2026-12-07T16:05:54.661Z",
+ "scannedAt": "2026-12-07T16:37:18.892Z",
  "zones": {
   "kz.ci": {
    "lengths": [
@@ -16,12 +16,10 @@
     "af",
     "ag",
     "ah",
-    "ai",
     "aj",
     "am",
     "an",
     "aq",
-    "ar",
     "as",
     "at",
     "av",
@@ -30,7 +28,6 @@
     "ay",
     "ba",
     "bb",
-    "bd",
     "be",
     "bf",
     "bg",
@@ -240,7 +237,6 @@
     "np",
     "nq",
     "nr",
-    "nt",
     "nv",
     "nw",
     "nx",
@@ -250,7 +246,6 @@
     "og",
     "oi",
     "oj",
-    "ok",
     "oq",
     "or",
     "os",
@@ -422,7 +417,6 @@
     "xu",
     "xv",
     "xx",
-    "xz",
     "ya",
     "yb",
     "yc",
@@ -452,7 +446,6 @@
     "zp",
     "zq",
     "zr",
-    "zs",
     "zt",
     "zu",
     "zv",
@@ -460,7 +453,7 @@
     "zy",
     "zz"
    ],
-   "taken2Count": 225,
+   "taken2Count": 232,
    "total2": 676,
    "free3": [
     "aaa",
@@ -1113,7 +1106,6 @@
     "ad",
     "af",
     "ag",
-    "ai",
     "aj",
     "ak",
     "al",
@@ -1547,7 +1539,6 @@
     "uf",
     "ug",
     "uh",
-    "ui",
     "uj",
     "ul",
     "um",
@@ -1669,7 +1660,7 @@
     "zw",
     "zy"
    ],
-   "taken2Count": 117,
+   "taken2Count": 119,
    "total2": 676,
    "free3": [
     "act",
@@ -1807,7 +1798,6 @@
     "fog",
     "for",
     "fou",
-    "fox",
     "fry",
     "fun",
     "fyi",
@@ -1941,7 +1931,6 @@
     "lei",
     "lek",
     "len",
-    "leo",
     "les",
     "let",
     "leu",
@@ -1977,7 +1966,6 @@
     "mas",
     "mat",
     "maw",
-    "max",
     "may",
     "mba",
     "med",
@@ -2372,7 +2360,7 @@
     "zun",
     "zuo"
    ],
-   "taken3Count": 42,
+   "taken3Count": 45,
    "total3": 741
   },
   "xyz.ci": {
@@ -2388,7 +2376,6 @@
     "ae",
     "af",
     "ah",
-    "ai",
     "aj",
     "ak",
     "al",
@@ -2396,14 +2383,12 @@
     "ar",
     "as",
     "au",
-    "av",
     "aw",
     "ax",
     "ay",
     "ba",
     "bb",
     "bc",
-    "bd",
     "bf",
     "bg",
     "bh",
@@ -2421,8 +2406,6 @@
     "bv",
     "bw",
     "bx",
-    "by",
-    "bz",
     "cb",
     "cc",
     "ce",
@@ -2782,7 +2765,6 @@
     "sv",
     "sw",
     "sx",
-    "sz",
     "tb",
     "tc",
     "td",
@@ -2928,7 +2910,7 @@
     "zw",
     "zz"
    ],
-   "taken2Count": 131,
+   "taken2Count": 137,
    "total2": 676,
    "free3": [
     "aaa",
@@ -3146,7 +3128,6 @@
     "joe",
     "jog",
     "jot",
-    "joy",
     "jpy",
     "jue",
     "jug",
@@ -3235,7 +3216,6 @@
     "mig",
     "mil",
     "mim",
-    "min",
     "mir",
     "mis",
     "mit",
@@ -3585,14 +3565,13 @@
     "zhe",
     "zhi",
     "zip",
-    "zoe",
     "zoo",
     "zou",
     "zui",
     "zun",
     "zuo"
    ],
-   "taken3Count": 81,
+   "taken3Count": 84,
    "total3": 741
   },
   "fs.kg": {
@@ -11503,31 +11482,49 @@
  "changes": {
   "kz.ci": {
    "newlyTaken2": [
-    "hm"
+    "ai",
+    "ar",
+    "bd",
+    "nt",
+    "ok",
+    "xz",
+    "zs"
    ],
    "newlyFreed2": [],
-   "newlyTaken3": [
-    "bus"
-   ],
+   "newlyTaken3": [],
    "newlyFreed3": [],
    "newlyTaken4": [],
    "newlyFreed4": []
   },
   "pvf.cc": {
-   "newlyTaken2": [],
+   "newlyTaken2": [
+    "ai",
+    "ui"
+   ],
    "newlyFreed2": [],
    "newlyTaken3": [
-    "cat"
+    "fox",
+    "leo",
+    "max"
    ],
    "newlyFreed3": [],
    "newlyTaken4": [],
    "newlyFreed4": []
   },
   "xyz.ci": {
-   "newlyTaken2": [],
+   "newlyTaken2": [
+    "ai",
+    "av",
+    "bd",
+    "by",
+    "bz",
+    "sz"
+   ],
    "newlyFreed2": [],
    "newlyTaken3": [
-    "sol"
+    "joy",
+    "min",
+    "zoe"
    ],
    "newlyFreed3": [],
    "newlyTaken4": [],
