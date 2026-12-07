@@ -15,6 +15,7 @@
     pfs: { name: 'PublicFreeSuffix（s.eus）', page: 'providers/pfs.html', zones: ['fs.kg', 'bg5.net', 'is-a.si'] },
     fjkg: { name: 'nic.fj.kg（Zerexa）', page: 'providers/fjkg.html', zones: ['fj.kg'] },
     furrydns: { name: 'FurryDNS（TransFur.io）', page: 'providers/furrydns.html', zones: ['xwx.me'] },
+    yunamo: { name: 'Yunamo（NodeLoc）', page: 'providers/yunamo.html', zones: ['loc.cc'] },
   };
 
   var cfg = window.RADAR || {};

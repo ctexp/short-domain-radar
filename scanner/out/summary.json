@@ -1,95 +1,13 @@
 {
-  "kz.ci": {
+  "loc.cc": {
     "lengths": [
-      2,
-      3
-    ],
-    "free2": 463,
-    "taken2": 213,
-    "free3": 646,
-    "taken3": 95,
-    "unknown": 0,
-    "unknowns": []
-  },
-  "pvf.cc": {
-    "lengths": [
-      2,
-      3
-    ],
-    "free2": 569,
-    "taken2": 107,
-    "free3": 700,
-    "taken3": 41,
-    "unknown": 0,
-    "unknowns": []
-  },
-  "xyz.ci": {
-    "lengths": [
-      2,
-      3
-    ],
-    "free2": 554,
-    "taken2": 122,
-    "free3": 665,
-    "taken3": 76,
-    "unknown": 0,
-    "unknowns": []
-  },
-  "fs.kg": {
-    "lengths": [
+      3,
       4
     ],
-    "free4": 1811,
-    "taken4": 62,
-    "unknown": 0,
-    "unknowns": []
-  },
-  "bg5.net": {
-    "lengths": [
-      2,
-      3
-    ],
-    "free2": 669,
-    "taken2": 7,
-    "free3": 722,
-    "taken3": 19,
-    "unknown": 0,
-    "unknowns": []
-  },
-  "is-a.si": {
-    "lengths": [
-      3
-    ],
-    "free3": 723,
-    "taken3": 18,
-    "unknown": 0,
-    "unknowns": []
-  },
-  "fj.kg": {
-    "lengths": [
-      2,
-      3
-    ],
-    "free2": 351,
-    "taken2": 322,
-    "free3": 648,
-    "taken3": 93,
-    "unknown": 3,
-    "unknowns": [
-      "si",
-      "sp",
-      "ye"
-    ]
-  },
-  "xwx.me": {
-    "lengths": [
-      2,
-      3
-    ],
-    "free2": 485,
-    "taken2": 191,
-    "free3": 650,
-    "taken3": 91,
+    "free3": 300,
+    "taken3": 441,
+    "free4": 1465,
+    "taken4": 408,
     "unknown": 0,
     "unknowns": []
   }

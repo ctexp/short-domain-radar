@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yunamo（NodeLoc） — 短域名雷达</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="breadcrumb"><a href="../index.html">← 返回总览</a></nav>
+  <h1>Yunamo（NodeLoc）</h1>
+  <p class="sub">loc.cc　上次扫描：<b id="scannedAt">加载中…</b></p>
+
+  <div id="zoneCards" class="cards" style="margin-bottom:16px"></div>
+
+  <div class="card">
+    <h2>服务商介绍</h2>
+    <dl class="kv">
+      <dt>运营方</dt><dd>Yunamo（NodeLoc 社区免费域名平台）</dd>
+      <dt>网站地址</dt><dd><a href="https://yunamo.com/" target="_blank" rel="noopener">https://yunamo.com/</a></dd>
+      <dt>申请地址</dt><dd><a href="https://yunamo.com/" target="_blank" rel="noopener">https://yunamo.com/</a></dd>
+      <dt>位数要求</dt><dd>支持 3 位及以上（本站推荐并扫描流行三字母 + 流行四字母）。</dd>
+      <dt>CF 托管</dt><dd>loc.cc 已进入 Public Suffix List，可接入 Cloudflare。<span class="unverified">未核实</span>具体 NS 委派 / CNAME 方式请以控制台为准。</dd>
+      <dt>配额与有效期</dt><dd>未核实<span class="unverified">未核实</span>（请在 Yunamo 控制台及 NodeLoc 公告中确认）。</dd>
+      <dt>保留词</dt><dd>未核实<span class="unverified">未核实</span>（无公开保留名单，仅做标准保留词排除）。</dd>
+    </dl>
+  </div>
+
+  <div class="card">
+    <h2>本周变化</h2>
+    <div id="changesBody" class="empty">加载中…</div>
+  </div>
+
+  <div class="card">
+    <h2>精选</h2>
+    <div id="featuredBody" class="empty">加载中…</div>
+  </div>
+
+  <input id="search" class="search" type="text" placeholder="输入字母，如 dev、app、blog…" autocomplete="off">
+
+  <div class="card" id="card3">
+    <h2 class="section-title">可注册的流行三字母 <span id="count3" class="muted"></span></h2>
+    <div id="list3" class="chips">加载中…</div>
+  </div>
+
+  <div class="card" id="card4">
+    <h2 class="section-title">可注册的流行四字母 <span id="count4" class="muted"></span></h2>
+    <div id="list4" class="chips">加载中…</div>
+  </div>
+
+  <div class="card">
+    <h2>未核实</h2>
+    <p class="small">查询返回 SERVFAIL 或出错的名字，既不算空闲也不算已注册，需到注册页面确认。</p>
+    <div id="unknownsBody" class="empty">加载中…</div>
+  </div>
+
+  <div class="card">
+    <h2>判断方法</h2>
+    <p class="muted">DNS 查询（NXDOMAIN = 未注册）+ 标准保留词排除。loc.cc 支持 3 位及以上，本站按流行三字母 + 流行四字母扫描；由于没有注册局公开名单可交叉核对，保留词 / 系统占用标签可能出现假空闲，请以注册页面为准。点芯片复制完整域名。</p>
+  </div>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script>
+window.RADAR = { mode: 'provider', provider: 'yunamo', zones: ['loc.cc'], snapshotPath: '../data/snapshot.json' };
+</script>
+<script src="../assets/radar.js"></script>
+</body>
+</html>

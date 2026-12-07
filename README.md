@@ -1,6 +1,6 @@
 # 短域名雷达（Cloudflare Pages 版）
 
-每周扫描一次，找出 8 个免费后缀下还没被注册的短域名（二字母全量 + 流行三字母），做成可直接部署到 Cloudflare Pages 的静态站。
+每周扫描一次，找出 9 个免费后缀下还没被注册的短域名（按各区规则扫描二至四字母），做成可直接部署到 Cloudflare Pages 的静态站。
 
 ## 覆盖的区
 
@@ -10,8 +10,9 @@
 | PublicFreeSuffix（s.eus） | fs.kg、bg5.net、is-a.si | 官方保留词表（`data/pfs-reserved-words.txt`，529 词，2026-12-07 抓取）+ 标准保留词 |
 | nic.fj.kg（Zerexa） | fj.kg | 标准保留词（无公开名单） |
 | FurryDNS（TransFur.io） | xwx.me | 标准保留词（无公开名单） |
+| Yunamo（NodeLoc） | loc.cc | 标准保留词（无公开名单） |
 
-8 个区都在 Public Suffix List 里。服务商事实来源见 `research/providers.md`；页面上标「未核实」的说法表示官方来源未能确认，不要当作事实。
+9 个区都在 Public Suffix List 里。服务商事实来源见 `research/providers.md`；页面上标「未核实」的说法表示官方来源未能确认，不要当作事实。
 
 ## 判断方法
 
@@ -19,7 +20,7 @@ DNS 查询（DoH，Cloudflare 优先、Google 兜底）：NXDOMAIN = 未注册�
 
 注意：只有 freedns.my 有注册局公开名单可交叉核对；其余 5 个区是纯 DNS 判断，保留词 / 系统占用标签可能出现假空闲，注册前请以注册页面为准。
 
-关于位数：PublicFreeSuffix（s.eus）三个区规则不同——`fs.kg` 只允许 4 位（仅扫描流行四字母词表 `scanner/words4.txt`）、`bg5.net` 允许 2 位和 3 位（二字母全量 + 流行三字母）、`is-a.si` 只允许 3 位（仅扫描流行三字母）。其余 5 个区统一按二字母全量 + 流行三字母（741 词，`scanner/words3.txt`）扫描。
+关于位数：PublicFreeSuffix（s.eus）三个区规则不同——`fs.kg` 只允许 4 位（仅扫描流行四字母词表 `scanner/words4.txt`）、`bg5.net` 允许 2 位和 3 位（二字母全量 + 流行三字母）、`is-a.si` 只允许 3 位（仅扫描流行三字母）。Yunamo（`loc.cc`）支持 3 位及以上，推荐并扫描流行三字母 + 流行四字母。其余 5 个区统一按二字母全量 + 流行三字母（741 词，`scanner/words3.txt`）扫描。
 
 ## 目录
 
@@ -29,6 +30,7 @@ providers/freedns.html      freedns.my 三区
 providers/pfs.html          PublicFreeSuffix 三区
 providers/fjkg.html         fj.kg
 providers/furrydns.html     xwx.me
+providers/yunamo.html       loc.cc
 assets/style.css            样式（仿 FreeDNS 雷达 Space：浅绿底、白卡、绿大数字、绿描边芯片）
 assets/radar.js             前端逻辑（读 data/snapshot.json 渲染）
 data/snapshot.json           当前快照（扫描生成）

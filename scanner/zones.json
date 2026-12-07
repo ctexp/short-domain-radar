@@ -17,6 +17,7 @@
     { "exclusion": "pfs", "provider": "pfs", "zone": "bg5.net", "lengths": [2, 3] },
     { "exclusion": "pfs", "provider": "pfs", "zone": "is-a.si", "lengths": [3] },
     { "exclusion": "reserved", "provider": "fjkg", "zone": "fj.kg", "lengths": [2, 3] },
-    { "exclusion": "reserved", "provider": "furrydns", "zone": "xwx.me", "lengths": [2, 3] }
+    { "exclusion": "reserved", "provider": "furrydns", "zone": "xwx.me", "lengths": [2, 3] },
+    { "exclusion": "reserved", "provider": "yunamo", "zone": "loc.cc", "lengths": [3, 4] }
   ]
 }

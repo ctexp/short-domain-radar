@@ -9,13 +9,13 @@
 <body>
 <div class="wrap">
   <h1>短域名雷达</h1>
-  <p class="sub">每周扫描一次，找出 8 个免费后缀下还没被注册的短域名（按各区规则扫描二至四字母）。上次扫描：<b id="scannedAt">加载中…</b></p>
+  <p class="sub">每周扫描一次，找出 9 个免费后缀下还没被注册的短域名（按各区规则扫描二至四字母）。上次扫描：<b id="scannedAt">加载中…</b></p>
 
   <div id="providerCards" class="cards"></div>
 
   <div class="card">
     <h2>这是什么</h2>
-    <p class="muted">覆盖 4 家免费后缀服务商、8 个区：freedns.my（kz.ci、pvf.cc、xyz.ci）、PublicFreeSuffix（fs.kg、bg5.net、is-a.si）、nic.fj.kg（fj.kg）、FurryDNS（xwx.me）。8 个区都在 Public Suffix List 里，理论上都可以接 Cloudflare 托管。</p>
+    <p class="muted">覆盖 5 家免费后缀服务商、9 个区：freedns.my（kz.ci、pvf.cc、xyz.ci）、PublicFreeSuffix（fs.kg、bg5.net、is-a.si）、nic.fj.kg（fj.kg）、FurryDNS（xwx.me）、Yunamo（loc.cc）。9 个区都在 Public Suffix List 里，理论上都可以接 Cloudflare 托管。</p>
     <p class="muted">判断方法：DNS 查询（NXDOMAIN = 未注册）+ 排除表交叉核对。freedns.my 三区有注册局公开名单可交叉核对（已排除名单内但 DNS 查不到的已注册名）；其余区没有公开名单，仅凭 DNS 判断，保留词 / 系统占用标签可能出现假空闲，请以注册页面为准。</p>
     <p class="muted">点一个域名芯片即可复制完整域名。每个子页面有该服务商的介绍（申请地址、配额、能否 CF 托管、网站地址），带「未核实」标记的说法表示官方来源未能确认。</p>
   </div>
