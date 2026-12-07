@@ -1,10 +1,23 @@
 {
   "reserved": [
-    "www", "mail", "ftp", "ns", "ns1", "ns2", "dns", "admin", "administrator",
-    "root", "webmail", "smtp", "pop", "pop3", "imap", "mx", "api", "cdn",
-    "static", "support", "help", "abuse", "postmaster", "hostmaster",
-    "webmaster", "nic", "whois", "registry", "registrar", "freedns",
-    "cpanel", "panel", "console", "login", "secure", "ssl", "vpn", "proxy"
+    "www", "mail", "ftp", "ns", "ns1", "ns2", "ns3", "ns4", "dns",
+    "admin", "administrator", "root", "webmail", "smtp", "pop", "pop3",
+    "imap", "mx", "mx1", "mx2", "relay", "api", "cdn", "cdn1", "cdn2",
+    "static", "assets", "media", "img", "images", "files", "download", "upload",
+    "support", "help", "faq", "about", "contact", "abuse", "postmaster",
+    "hostmaster", "webmaster", "nic", "whois", "registry", "registrar",
+    "cpanel", "panel", "console", "dash", "dashboard", "portal", "manage",
+    "login", "auth", "oauth", "sso", "secure", "security", "ssl", "vpn", "proxy",
+    "dev", "devops", "docs", "doc", "app", "apps", "web", "blog", "wiki",
+    "forum", "shop", "store", "home", "info", "news", "git", "repo",
+    "beta", "alpha", "test", "stage", "staging", "prod", "demo", "status",
+    "billing", "pay", "account", "accounts", "user", "users", "profile",
+    "settings", "setup", "install", "update", "internal", "local", "localhost",
+    "sys", "system", "ops", "cloud", "server", "node", "nodes", "bot", "bots",
+    "webhook", "webhooks", "callback", "health", "ping", "metrics", "monitor",
+    "logs", "log", "search", "terms", "privacy", "legal", "dmca", "tos",
+    "acme", "spf", "dkim", "dmarc", "autodiscover", "autoconfig",
+    "freedns", "nodeloc", "yunamo", "seus", "zerexa", "furrydns"
   ],
   "words3": "words3.txt",
   "words4": "words4.txt",

@@ -4,9 +4,9 @@
 (function () {
   'use strict';
 
-  var FEATURED2 = ['ai', 'go', 'tv', 'ok', 'me', 'my', 'hi', 'yo', 'dj', 'mc', 'io'];
-  var FEATURED3 = ['app', 'web', 'dev', 'vip', 'pro', 'max', 'top', 'fun', 'hub', 'lab', 'sky', 'sun', 'neo', 'ace', 'zen'];
-  var FEATURED4 = ['blog', 'chat', 'code', 'data', 'docs', 'game', 'home', 'info', 'link', 'mail', 'news', 'note', 'open', 'play', 'shop', 'site', 'tech', 'tool', 'wiki', 'work', 'zone'];
+  var FEATURED2 = ['go', 'tv', 'me', 'my', 'hi', 'yo', 'dj', 'mc'];
+  var FEATURED3 = ['vip', 'pro', 'max', 'top', 'fun', 'hub', 'lab', 'sky', 'sun', 'neo', 'ace', 'zen', 'art', 'fox', 'lux', 'one', 'ray', 'rex'];
+  var FEATURED4 = ['aura', 'byte', 'cafe', 'code', 'cool', 'cube', 'dawn', 'echo', 'edge', 'film', 'flow', 'flux', 'fork', 'game', 'glow', 'halo', 'hero', 'icon', 'idea', 'jade', 'jazz', 'kiwi', 'leaf', 'life', 'link', 'lofi', 'luna', 'mint', 'mode', 'moon', 'muse', 'neon', 'nest', 'nova', 'peak', 'play', 'pure', 'rain', 'rise', 'ruby', 'sage', 'salt', 'sand', 'seed', 'snow', 'solo', 'soul', 'star', 'sync', 'tech', 'tide', 'time', 'tone', 'tree', 'tune', 'vibe', 'view', 'void', 'wave', 'wind', 'wish', 'work', 'zero', 'zone'];
   var LEN_NAMES = { 2: '二字母', 3: '三字母', 4: '四字母' };
   var LEN_DESC = { 2: '可注册二字母', 3: '可注册流行三字母', 4: '可注册流行四字母' };
 

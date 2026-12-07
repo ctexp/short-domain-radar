@@ -1,5 +1,5 @@
 {
- "scannedAt": "2026-12-07T16:37:18.892Z",
+ "scannedAt": "2026-12-07T17:14:34.768Z",
  "zones": {
   "kz.ci": {
    "lengths": [
@@ -404,7 +404,6 @@
     "xd",
     "xf",
     "xg",
-    "xh",
     "xj",
     "xk",
     "xl",
@@ -453,7 +452,7 @@
     "zy",
     "zz"
    ],
-   "taken2Count": 232,
+   "taken2Count": 233,
    "total2": 676,
    "free3": [
     "aaa",
@@ -487,7 +486,6 @@
     "big",
     "bin",
     "bob",
-    "bot",
     "box",
     "boy",
     "brl",
@@ -708,7 +706,6 @@
     "lit",
     "liu",
     "lob",
-    "log",
     "loo",
     "lop",
     "lot",
@@ -745,7 +742,6 @@
     "mir",
     "mit",
     "miu",
-    "mix",
     "mob",
     "moc",
     "mod",
@@ -891,7 +887,6 @@
     "pat",
     "paw",
     "pax",
-    "pay",
     "pea",
     "pec",
     "ped",
@@ -1063,7 +1058,6 @@
     "war",
     "was",
     "way",
-    "web",
     "wei",
     "wen",
     "win",
@@ -1092,7 +1086,7 @@
     "zun",
     "zuo"
    ],
-   "taken3Count": 106,
+   "taken3Count": 111,
    "total3": 741
   },
   "pvf.cc": {
@@ -1678,7 +1672,6 @@
     "and",
     "ann",
     "ant",
-    "app",
     "art",
     "ask",
     "ate",
@@ -1700,7 +1693,6 @@
     "bin",
     "bit",
     "bob",
-    "bot",
     "box",
     "boy",
     "brl",
@@ -1747,7 +1739,6 @@
     "day",
     "dei",
     "den",
-    "dev",
     "dew",
     "dia",
     "did",
@@ -1816,7 +1807,6 @@
     "get",
     "gig",
     "gin",
-    "git",
     "gnu",
     "god",
     "got",
@@ -1946,7 +1936,6 @@
     "lit",
     "liu",
     "lob",
-    "log",
     "loo",
     "lop",
     "lot",
@@ -2141,7 +2130,6 @@
     "pat",
     "paw",
     "pax",
-    "pay",
     "pea",
     "pec",
     "ped",
@@ -2321,7 +2309,6 @@
     "war",
     "was",
     "way",
-    "web",
     "wei",
     "wen",
     "who",
@@ -2360,7 +2347,7 @@
     "zun",
     "zuo"
    ],
-   "taken3Count": 45,
+   "taken3Count": 52,
    "total3": 741
   },
   "xyz.ci": {
@@ -2786,7 +2773,6 @@
     "tx",
     "ty",
     "tz",
-    "ua",
     "ub",
     "ud",
     "ue",
@@ -2910,7 +2896,7 @@
     "zw",
     "zz"
    ],
-   "taken2Count": 137,
+   "taken2Count": 138,
    "total2": 676,
    "free3": [
     "aaa",
@@ -2928,7 +2914,6 @@
     "amy",
     "and",
     "ann",
-    "app",
     "ask",
     "ate",
     "aud",
@@ -2948,7 +2933,6 @@
     "bin",
     "bit",
     "bob",
-    "bot",
     "box",
     "boy",
     "brl",
@@ -3058,7 +3042,6 @@
     "get",
     "gig",
     "gin",
-    "git",
     "gnu",
     "god",
     "got",
@@ -3182,7 +3165,6 @@
     "lit",
     "liu",
     "lob",
-    "log",
     "loo",
     "lop",
     "lot",
@@ -3368,7 +3350,6 @@
     "pas",
     "pat",
     "paw",
-    "pay",
     "pea",
     "pec",
     "ped",
@@ -3535,7 +3516,6 @@
     "wan",
     "war",
     "was",
-    "web",
     "wei",
     "wen",
     "who",
@@ -3571,7 +3551,7 @@
     "zun",
     "zuo"
    ],
-   "taken3Count": 84,
+   "taken3Count": 90,
    "total3": 741
   },
   "fs.kg": {
@@ -3841,7 +3821,6 @@
     "dish",
     "disk",
     "dive",
-    "docs",
     "does",
     "dogs",
     "dole",
@@ -4168,7 +4147,6 @@
     "idol",
     "iglu",
     "inch",
-    "info",
     "init",
     "inks",
     "inky",
@@ -4330,7 +4308,6 @@
     "loft",
     "loge",
     "logo",
-    "logs",
     "loin",
     "lone",
     "long",
@@ -4492,7 +4469,6 @@
     "nerd",
     "nest",
     "nets",
-    "news",
     "newt",
     "next",
     "nice",
@@ -4628,7 +4604,6 @@
     "pill",
     "pimp",
     "pine",
-    "ping",
     "pink",
     "pins",
     "pint",
@@ -4684,7 +4659,6 @@
     "prig",
     "prim",
     "proc",
-    "prod",
     "prof",
     "prom",
     "prop",
@@ -4760,7 +4734,6 @@
     "rend",
     "reng",
     "rent",
-    "repo",
     "reps",
     "rest",
     "rice",
@@ -5073,7 +5046,6 @@
     "tent",
     "term",
     "tern",
-    "test",
     "text",
     "than",
     "that",
@@ -5183,7 +5155,6 @@
     "uric",
     "urns",
     "used",
-    "user",
     "uses",
     "uuid",
     "vacs",
@@ -5392,7 +5363,7 @@
     "zouk",
     "zuan"
    ],
-   "taken4Count": 62,
+   "taken4Count": 71,
    "total4": 1873
   },
   "bg5.net": {
@@ -6092,7 +6063,6 @@
     "and",
     "ann",
     "ant",
-    "app",
     "art",
     "ask",
     "ate",
@@ -6113,7 +6083,6 @@
     "bin",
     "bit",
     "bob",
-    "bot",
     "box",
     "boy",
     "brl",
@@ -6160,7 +6129,6 @@
     "day",
     "dei",
     "den",
-    "dev",
     "dew",
     "dia",
     "did",
@@ -6368,7 +6336,6 @@
     "lit",
     "liu",
     "lob",
-    "log",
     "lol",
     "loo",
     "lop",
@@ -6571,7 +6538,6 @@
     "pat",
     "paw",
     "pax",
-    "pay",
     "pea",
     "pec",
     "ped",
@@ -6758,7 +6724,6 @@
     "war",
     "was",
     "way",
-    "web",
     "wei",
     "wen",
     "win",
@@ -6798,7 +6763,7 @@
     "zun",
     "zuo"
    ],
-   "taken3Count": 19,
+   "taken3Count": 25,
    "total3": 741
   },
   "is-a.si": {
@@ -6824,7 +6789,6 @@
     "and",
     "ann",
     "ant",
-    "app",
     "art",
     "ask",
     "ate",
@@ -6845,7 +6809,6 @@
     "bin",
     "bit",
     "bob",
-    "bot",
     "box",
     "boy",
     "brl",
@@ -6892,7 +6855,6 @@
     "day",
     "dei",
     "den",
-    "dev",
     "dew",
     "dia",
     "did",
@@ -7101,7 +7063,6 @@
     "lit",
     "liu",
     "lob",
-    "log",
     "lol",
     "loo",
     "lop",
@@ -7304,7 +7265,6 @@
     "pat",
     "paw",
     "pax",
-    "pay",
     "pea",
     "pec",
     "ped",
@@ -7491,7 +7451,6 @@
     "war",
     "was",
     "way",
-    "web",
     "wei",
     "wen",
     "win",
@@ -7531,7 +7490,7 @@
     "zun",
     "zuo"
    ],
-   "taken3Count": 18,
+   "taken3Count": 24,
    "total3": 741
   },
   "fj.kg": {
@@ -9115,7 +9074,6 @@
     "day",
     "dei",
     "den",
-    "dev",
     "dew",
     "dia",
     "did",
@@ -9308,7 +9266,6 @@
     "lit",
     "liu",
     "lob",
-    "log",
     "loo",
     "lop",
     "lot",
@@ -9490,7 +9447,6 @@
     "pat",
     "paw",
     "pax",
-    "pay",
     "pea",
     "pec",
     "ped",
@@ -9695,7 +9651,7 @@
     "zun",
     "zuo"
    ],
-   "taken3Count": 91,
+   "taken3Count": 94,
    "total3": 741
   },
   "loc.cc": {
@@ -9723,7 +9679,6 @@
     "cui",
     "dam",
     "dei",
-    "dev",
     "dew",
     "dia",
     "did",
@@ -10006,7 +9961,7 @@
     "zui",
     "zun"
    ],
-   "taken3Count": 441,
+   "taken3Count": 442,
    "total3": 741,
    "free4": [
     "acid",
@@ -10198,7 +10153,6 @@
     "defy",
     "deli",
     "dell",
-    "demo",
     "dent",
     "deny",
     "dial",
@@ -10213,7 +10167,6 @@
     "disc",
     "dish",
     "dive",
-    "docs",
     "does",
     "dogs",
     "dole",
@@ -10558,6 +10511,7 @@
     "lame",
     "lamp",
     "lane",
+    "lang",
     "laps",
     "lard",
     "lark",
@@ -10885,7 +10839,6 @@
     "prig",
     "prim",
     "proc",
-    "prod",
     "prof",
     "prom",
     "prop",
@@ -10949,7 +10902,6 @@
     "rend",
     "reng",
     "rent",
-    "repo",
     "reps",
     "rest",
     "rice",
@@ -11217,7 +11169,6 @@
     "tent",
     "term",
     "tern",
-    "test",
     "than",
     "that",
     "thaw",
@@ -11475,37 +11426,38 @@
     "zouk",
     "zuan"
    ],
-   "taken4Count": 408,
+   "taken4Count": 412,
    "total4": 1873
   }
  },
  "changes": {
   "kz.ci": {
    "newlyTaken2": [
-    "ai",
-    "ar",
-    "bd",
-    "nt",
-    "ok",
-    "xz",
-    "zs"
+    "xh"
    ],
    "newlyFreed2": [],
-   "newlyTaken3": [],
+   "newlyTaken3": [
+    "bot",
+    "log",
+    "mix",
+    "pay",
+    "web"
+   ],
    "newlyFreed3": [],
    "newlyTaken4": [],
    "newlyFreed4": []
   },
   "pvf.cc": {
-   "newlyTaken2": [
-    "ai",
-    "ui"
-   ],
+   "newlyTaken2": [],
    "newlyFreed2": [],
    "newlyTaken3": [
-    "fox",
-    "leo",
-    "max"
+    "app",
+    "bot",
+    "dev",
+    "git",
+    "log",
+    "pay",
+    "web"
    ],
    "newlyFreed3": [],
    "newlyTaken4": [],
@@ -11513,18 +11465,16 @@
   },
   "xyz.ci": {
    "newlyTaken2": [
-    "ai",
-    "av",
-    "bd",
-    "by",
-    "bz",
-    "sz"
+    "ua"
    ],
    "newlyFreed2": [],
    "newlyTaken3": [
-    "joy",
-    "min",
-    "zoe"
+    "app",
+    "bot",
+    "git",
+    "log",
+    "pay",
+    "web"
    ],
    "newlyFreed3": [],
    "newlyTaken4": [],
@@ -11535,13 +11485,30 @@
    "newlyFreed2": [],
    "newlyTaken3": [],
    "newlyFreed3": [],
-   "newlyTaken4": [],
+   "newlyTaken4": [
+    "docs",
+    "info",
+    "logs",
+    "news",
+    "ping",
+    "prod",
+    "repo",
+    "test",
+    "user"
+   ],
    "newlyFreed4": []
   },
   "bg5.net": {
    "newlyTaken2": [],
    "newlyFreed2": [],
-   "newlyTaken3": [],
+   "newlyTaken3": [
+    "app",
+    "bot",
+    "dev",
+    "log",
+    "pay",
+    "web"
+   ],
    "newlyFreed3": [],
    "newlyTaken4": [],
    "newlyFreed4": []
@@ -11549,7 +11516,14 @@
   "is-a.si": {
    "newlyTaken2": [],
    "newlyFreed2": [],
-   "newlyTaken3": [],
+   "newlyTaken3": [
+    "app",
+    "bot",
+    "dev",
+    "log",
+    "pay",
+    "web"
+   ],
    "newlyFreed3": [],
    "newlyTaken4": [],
    "newlyFreed4": []
@@ -11565,7 +11539,11 @@
   "xwx.me": {
    "newlyTaken2": [],
    "newlyFreed2": [],
-   "newlyTaken3": [],
+   "newlyTaken3": [
+    "dev",
+    "log",
+    "pay"
+   ],
    "newlyFreed3": [],
    "newlyTaken4": [],
    "newlyFreed4": []
@@ -11573,10 +11551,20 @@
   "loc.cc": {
    "newlyTaken2": [],
    "newlyFreed2": [],
-   "newlyTaken3": [],
+   "newlyTaken3": [
+    "dev"
+   ],
    "newlyFreed3": [],
-   "newlyTaken4": [],
-   "newlyFreed4": []
+   "newlyTaken4": [
+    "demo",
+    "docs",
+    "prod",
+    "repo",
+    "test"
+   ],
+   "newlyFreed4": [
+    "lang"
+   ]
   }
  }
 }
