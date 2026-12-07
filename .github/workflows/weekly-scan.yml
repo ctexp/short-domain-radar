@@ -14,7 +14,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: weekly-scan
+  group: daily-scan
   cancel-in-progress: false
 
 jobs:

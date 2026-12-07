@@ -17,6 +17,7 @@
     furrydns: { name: 'FurryDNS（TransFur.io）', page: 'providers/furrydns.html', zones: ['xwx.me'] },
     yunamo: { name: 'Yunamo（NodeLoc）', page: 'providers/yunamo.html', zones: ['loc.cc'] },
   };
+  var PROVIDER_ORDER = ['freedns', 'pfs', 'fjkg', 'furrydns', 'yunamo'];
 
   var cfg = window.RADAR || {};
   var snapshot = null;
@@ -84,6 +85,7 @@
       taken2: z.taken2Count || 0, taken3: z.taken3Count || 0, taken4: z.taken4Count || 0,
       total2: z.total2 || 676, total3: z.total3 || 741, total4: z.total4 || 0,
       unknowns: z.unknowns || [],
+      verification: z.verification || null,
     };
   }
 
@@ -92,7 +94,7 @@
     var wrap = el('providerCards');
     if (!wrap) return;
     wrap.textContent = '';
-    Object.keys(PROVIDERS).forEach(function (id) {
+    PROVIDER_ORDER.forEach(function (id) {
       var p = PROVIDERS[id];
       var a = document.createElement('a');
       a.className = 'providercard';
@@ -140,7 +142,8 @@
       return;
     }
     box.className = '';
-    Object.keys(PROVIDERS).forEach(function (id) {
+    // Keep all five providers / nine zones in the overview, including loc.cc.
+    PROVIDER_ORDER.forEach(function (id) {
       var p = PROVIDERS[id];
       p.zones.forEach(function (zone) {
         var st = zoneStats(zone);
@@ -246,11 +249,11 @@
       labels.forEach(function (w) { chips.appendChild(chip(w, currentZone, cls)); });
       box.appendChild(chips);
     }
-    group('新被注册的二字母', c.newlyTaken2, 'taken');
+    group('新变为不可用的二字母（已注册或被保留）', c.newlyTaken2, 'taken');
     group('新释放的二字母', c.newlyFreed2, 'freed');
-    group('新被注册的三字母', c.newlyTaken3, 'taken');
+    group('新变为不可用的三字母（已注册或被保留）', c.newlyTaken3, 'taken');
     group('新释放的三字母', c.newlyFreed3, 'freed');
-    group('新被注册的四字母', c.newlyTaken4, 'taken');
+    group('新变为不可用的四字母（已注册或被保留）', c.newlyTaken4, 'taken');
     group('新释放的四字母', c.newlyFreed4, 'freed');
   }
 
@@ -325,6 +328,41 @@
     unk.forEach(function (w) { box.appendChild(chip(w, currentZone)); });
   }
 
+  function renderVerification() {
+    var box = el('verificationBody');
+    if (!box) return;
+    var v = cfg.verification || {};
+    var st = zoneStats(currentZone);
+    box.textContent = '';
+    box.className = '';
+    var p = document.createElement('p');
+    p.className = 'muted';
+    if (v.mode === 'provider-api') {
+      if (!st || !st.verification) {
+        p.textContent = '当前页面已配置 ' + (v.method || '服务商接口') + ' 二次核验，但当前快照尚未包含该校验结果；请等待下一次扫描或重新扫描。';
+      } else {
+        var checked = st.verification.checked;
+        var registered = st.verification.registered;
+        var unknown = st.verification.unknown;
+        p.textContent = '当前区采用 ' + (v.method || '服务商接口') + ' 对 DNS 候选进行二次核验；通过核验的名单才显示为空闲。' +
+          '本次核验 ' + checked + ' 个候选，过滤已注册 ' + registered + ' 个，未核实 ' + unknown + ' 个。';
+      }
+    } else if (v.mode === 'public-list') {
+      p.textContent = '当前区采用 DNS + 服务商公开名单交叉核对；公开名单之外的注册但无 DNS 记录域名仍可能漏检，注册前建议使用官方 WHOIS 再确认。';
+    } else {
+      p.textContent = '当前区目前采用 DNS + 排除表判断，尚未接入可供定时任务使用的服务商注册库接口；页面上的空闲名单属于 DNS 候选，不等同于注册页面最终确认。';
+    }
+    box.appendChild(p);
+    if (v.url) {
+      var a = document.createElement('a');
+      a.href = v.url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = v.label || '打开官方核验入口 ↗';
+      box.appendChild(a);
+    }
+  }
+
   function renderProvider() {
     var scanned = el('scannedAt');
     if (scanned) scanned.textContent = fmtTime(snapshot.scannedAt);
@@ -333,6 +371,7 @@
     renderFeatured();
     renderLists();
     renderUnknowns();
+    renderVerification();
   }
 
   function setZone(zone) {

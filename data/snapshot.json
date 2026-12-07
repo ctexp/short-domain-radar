@@ -1,5 +1,5 @@
 {
- "scannedAt": "2026-12-07T17:14:34.768Z",
+ "scannedAt": "2026-12-07T18:34:59.742Z",
  "zones": {
   "kz.ci": {
    "lengths": [
@@ -66,7 +66,6 @@
     "dk",
     "dm",
     "do",
-    "dp",
     "dq",
     "dr",
     "ds",
@@ -200,7 +199,6 @@
     "kz",
     "la",
     "lb",
-    "le",
     "lf",
     "lg",
     "li",
@@ -452,7 +450,7 @@
     "zy",
     "zz"
    ],
-   "taken2Count": 233,
+   "taken2Count": 235,
    "total2": 676,
    "free3": [
     "aaa",
@@ -460,7 +458,6 @@
     "act",
     "ada",
     "add",
-    "ads",
     "aed",
     "age",
     "ago",
@@ -1079,14 +1076,13 @@
     "zhe",
     "zhi",
     "zip",
-    "zoe",
     "zoo",
     "zou",
     "zui",
     "zun",
     "zuo"
    ],
-   "taken3Count": 111,
+   "taken3Count": 113,
    "total3": 741
   },
   "pvf.cc": {
@@ -1402,7 +1398,6 @@
     "oh",
     "oi",
     "oj",
-    "ok",
     "ol",
     "op",
     "oq",
@@ -1654,7 +1649,7 @@
     "zw",
     "zy"
    ],
-   "taken2Count": 119,
+   "taken2Count": 120,
    "total2": 676,
    "free3": [
     "act",
@@ -1918,7 +1913,6 @@
     "led",
     "lee",
     "leg",
-    "lei",
     "lek",
     "len",
     "les",
@@ -2347,7 +2341,7 @@
     "zun",
     "zuo"
    ],
-   "taken3Count": 52,
+   "taken3Count": 53,
    "total3": 741
   },
   "xyz.ci": {
@@ -2903,7 +2897,6 @@
     "abc",
     "ada",
     "add",
-    "ads",
     "aed",
     "age",
     "ago",
@@ -3148,7 +3141,6 @@
     "lea",
     "led",
     "leg",
-    "lei",
     "lek",
     "len",
     "les",
@@ -3551,7 +3543,7 @@
     "zun",
     "zuo"
    ],
-   "taken3Count": 90,
+   "taken3Count": 92,
    "total3": 741
   },
   "fs.kg": {
@@ -7859,7 +7851,6 @@
     "act",
     "ada",
     "add",
-    "ads",
     "aed",
     "age",
     "ago",
@@ -8504,7 +8495,7 @@
     "zun",
     "zuo"
    ],
-   "taken3Count": 93,
+   "taken3Count": 94,
    "total3": 741
   },
   "xwx.me": {
@@ -8918,7 +8909,6 @@
     "vj",
     "vk",
     "vl",
-    "vm",
     "vn",
     "vp",
     "vq",
@@ -9000,7 +8990,7 @@
     "zv",
     "zw"
    ],
-   "taken2Count": 191,
+   "taken2Count": 192,
    "total2": 676,
    "free3": [
     "ace",
@@ -11433,48 +11423,36 @@
  "changes": {
   "kz.ci": {
    "newlyTaken2": [
-    "xh"
+    "dp",
+    "le"
    ],
    "newlyFreed2": [],
    "newlyTaken3": [
-    "bot",
-    "log",
-    "mix",
-    "pay",
-    "web"
+    "ads",
+    "zoe"
    ],
    "newlyFreed3": [],
    "newlyTaken4": [],
    "newlyFreed4": []
   },
   "pvf.cc": {
-   "newlyTaken2": [],
+   "newlyTaken2": [
+    "ok"
+   ],
    "newlyFreed2": [],
    "newlyTaken3": [
-    "app",
-    "bot",
-    "dev",
-    "git",
-    "log",
-    "pay",
-    "web"
+    "lei"
    ],
    "newlyFreed3": [],
    "newlyTaken4": [],
    "newlyFreed4": []
   },
   "xyz.ci": {
-   "newlyTaken2": [
-    "ua"
-   ],
+   "newlyTaken2": [],
    "newlyFreed2": [],
    "newlyTaken3": [
-    "app",
-    "bot",
-    "git",
-    "log",
-    "pay",
-    "web"
+    "ads",
+    "lei"
    ],
    "newlyFreed3": [],
    "newlyTaken4": [],
@@ -11485,50 +11463,10 @@
    "newlyFreed2": [],
    "newlyTaken3": [],
    "newlyFreed3": [],
-   "newlyTaken4": [
-    "docs",
-    "info",
-    "logs",
-    "news",
-    "ping",
-    "prod",
-    "repo",
-    "test",
-    "user"
-   ],
+   "newlyTaken4": [],
    "newlyFreed4": []
   },
   "bg5.net": {
-   "newlyTaken2": [],
-   "newlyFreed2": [],
-   "newlyTaken3": [
-    "app",
-    "bot",
-    "dev",
-    "log",
-    "pay",
-    "web"
-   ],
-   "newlyFreed3": [],
-   "newlyTaken4": [],
-   "newlyFreed4": []
-  },
-  "is-a.si": {
-   "newlyTaken2": [],
-   "newlyFreed2": [],
-   "newlyTaken3": [
-    "app",
-    "bot",
-    "dev",
-    "log",
-    "pay",
-    "web"
-   ],
-   "newlyFreed3": [],
-   "newlyTaken4": [],
-   "newlyFreed4": []
-  },
-  "fj.kg": {
    "newlyTaken2": [],
    "newlyFreed2": [],
    "newlyTaken3": [],
@@ -11536,14 +11474,30 @@
    "newlyTaken4": [],
    "newlyFreed4": []
   },
-  "xwx.me": {
+  "is-a.si": {
+   "newlyTaken2": [],
+   "newlyFreed2": [],
+   "newlyTaken3": [],
+   "newlyFreed3": [],
+   "newlyTaken4": [],
+   "newlyFreed4": []
+  },
+  "fj.kg": {
    "newlyTaken2": [],
    "newlyFreed2": [],
    "newlyTaken3": [
-    "dev",
-    "log",
-    "pay"
+    "ads"
    ],
+   "newlyFreed3": [],
+   "newlyTaken4": [],
+   "newlyFreed4": []
+  },
+  "xwx.me": {
+   "newlyTaken2": [
+    "vm"
+   ],
+   "newlyFreed2": [],
+   "newlyTaken3": [],
    "newlyFreed3": [],
    "newlyTaken4": [],
    "newlyFreed4": []
@@ -11551,20 +11505,10 @@
   "loc.cc": {
    "newlyTaken2": [],
    "newlyFreed2": [],
-   "newlyTaken3": [
-    "dev"
-   ],
+   "newlyTaken3": [],
    "newlyFreed3": [],
-   "newlyTaken4": [
-    "demo",
-    "docs",
-    "prod",
-    "repo",
-    "test"
-   ],
-   "newlyFreed4": [
-    "lang"
-   ]
+   "newlyTaken4": [],
+   "newlyFreed4": []
   }
  }
 }

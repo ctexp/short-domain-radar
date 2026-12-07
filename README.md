@@ -16,9 +16,23 @@
 
 ## 判断方法
 
-DNS 查询（DoH，Cloudflare 优先、Google 兜底）：NXDOMAIN = 未注册，NOERROR = 已注册，SERVFAIL/出错 = 未核实（既不算空闲也不算已注册）。DNS 说空闲但在排除表里的名字（已注册但不发 DNS 记录，如 `club.kz.ci`）也会被排除。
+DNS 查询（DoH，Cloudflare 与 Google 交叉验证）：只有两个解析器对 A 查询都返回 NXDOMAIN，并且对 NS 查询也都返回 NXDOMAIN，才标为空闲；NOERROR = 已注册，SERVFAIL/出错或解析器结果不一致 = 未核实（既不算空闲也不算已注册）。DNS 说空闲但在排除表里的名字（已注册但不发 DNS 记录，如 `club.kz.ci`）也会被排除。
 
-注意：freedns.my 的 `domains.php` 仅包含 FreeDNS 本身已注册名单，不包含共用同一后缀的第三方平台 DNSHE（`dnshe.com`）上未发布 DNS 记录的域名（如 `ok.kz.ci`），也不包含未公开的内部保留词（如 `ai`），而 `freedns.my/whois.php` 限流每小时 20 次无法批量核对；其余 6 个区同样以 DNS 为主。注册前请以各服务商 WHOIS / 注册页面为准。
+注意：freedns.my 的 `domains.php` 仅包含 FreeDNS 本身已注册名单，不包含共用同一后缀的第三方平台 DNSHE（`dnshe.com`）上未发布 DNS 记录的域名（如 `ok.kz.ci`），也不包含未公开的内部保留词（如 `ai`），而 `freedns.my/whois.php` 限流每小时 20 次无法批量核对；PFS 和 Yunamo 目前仍以 DNS 为主，Zerexa 与 FurryDNS 会再做服务商接口核验。注册前请以各服务商 WHOIS / 注册页面为准。
+
+## 注册状态二次核验
+
+DNS 只说明当前解析系统没有发现记录，不能证明服务商注册库中没有这个名字。扫描器现在只对 DNS 判为空闲的候选继续做服务商级核验：
+
+| 服务商 | 当前实现 | 页面人工核验入口 |
+| --- | --- | --- |
+| freedns.my | DNS + `domains.php` 公开号单；不批量调用受限 WHOIS | freedns.my WHOIS |
+| Zerexa | DNS + 官方 availability API；API 确认可用后才进入空闲名单 | nic.fj.kg 注册查询 |
+| FurryDNS | DNS + 官方 WHOIS API；可识别“已注册但没有 DNS 记录”的名字 | FurryDNS WHOIS |
+| PublicFreeSuffix | DNS + 官方保留词表；控制台 WHOIS 需要登录，暂不接入定时任务 | SEUS 控制台 |
+| Yunamo | DNS + 标准保留词；当前公开可用性查询需要登录，暂不接入定时任务 | Yunamo 注册查询 |
+
+服务商接口超时、限流、需要登录或返回无法识别的状态时，候选会进入“未核实”，不会算作空闲。没有接入自动核验的区，页面会明确标注当前名单只是 DNS 候选，注册前请使用页面提供的官方入口再次确认。
 
 关于位数：PublicFreeSuffix（s.eus）三个区规则不同——`fs.kg` 只允许 4 位（仅扫描流行四字母词表 `scanner/words4.txt`）、`bg5.net` 允许 2 位和 3 位（二字母全量 + 流行三字母）、`is-a.si` 只允许 3 位（仅扫描流行三字母）。Yunamo（`loc.cc`）支持 3 位及以上，推荐并扫描流行三字母 + 流行四字母。其余 5 个区统一按二字母全量 + 流行三字母（741 词，`scanner/words3.txt`）扫描。
 
@@ -49,7 +63,7 @@ wrangler.toml               Cloudflare Pages 项目配置
 ## 本地重扫
 
 ```bash
-bash scanner/update.sh        # 全量 8 区，约 20 分钟（本机出口限速约 10 次/秒）
+bash scanner/update.sh        # 全量 9 区；启用 A+NS 交叉验证后耗时更长（本机出口限速约 10 次/秒）
 node scanner/scan.mjs fj.kg   # 只扫一个区
 ```
 

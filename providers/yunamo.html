@@ -47,6 +47,11 @@
   </div>
 
   <div class="card">
+    <h2>注册状态核验</h2>
+    <div id="verificationBody" class="verification">加载中…</div>
+  </div>
+
+  <div class="card">
     <h2>最新变化</h2>
     <div id="changesBody" class="empty">加载中…</div>
   </div>
@@ -76,12 +81,12 @@
 
   <div class="card">
     <h2>判断方法</h2>
-    <p class="muted">DNS 查询（NXDOMAIN = 未注册）+ 标准保留词排除。loc.cc 支持 3 位及以上，本站按流行三字母 + 流行四字母扫描；由于没有注册局公开名单可交叉核对，保留词 / 系统占用标签可能出现假空闲，请以注册页面为准。点芯片复制完整域名。</p>
+    <p class="muted">Cloudflare 与 Google DoH 对 A、NS 记录交叉验证，只有一致返回 NXDOMAIN 才列为空闲，再叠加标准保留词排除。loc.cc 支持 3 位及以上，本站按流行三字母 + 流行四字母扫描；由于没有注册局公开名单可交叉核对，保留词 / 系统占用标签仍可能出现假空闲，请以注册页面为准。点芯片复制完整域名。</p>
   </div>
 </div>
 <div id="toast" class="toast" role="status"></div>
 <script>
-window.RADAR = { mode: 'provider', provider: 'yunamo', zones: ['loc.cc'], snapshotPath: '../data/snapshot.json' };
+window.RADAR = { mode: 'provider', provider: 'yunamo', zones: ['loc.cc'], snapshotPath: '../data/snapshot.json', verification: { mode: 'dns-only', url: 'https://yunamo.com/', label: '打开 Yunamo 注册查询 ↗' } };
 </script>
 <script src="../assets/radar.js"></script>
 </body>

@@ -1,15 +1,19 @@
 #!/usr/bin/env node
 /**
- * Short-domain availability scan for 8 zones (port of
+ * Short-domain availability scan for 9 zones (port of
  * ~/workspace/freedns-scan/scan3.py, Node edition).
  *
- * Scope (per zone): 2-letter full enumeration (676) + popular 3-letter
- * wordlist only (741 words, scanner/words3.txt). No 4-letter scan.
+ * Scope (per zone): 2-letter full enumeration (676), popular 3-letter
+ * wordlist (741 words), and popular 4-letter wordlist where the zone allows it.
  *
- * Method: DNS via DoH (Cloudflare primary, Google fallback), keep-alive.
- *   Status 3 (NXDOMAIN) -> free
+ * Method: conservative DNS validation via multiple DoH resolvers.
+ *   Status 3 (NXDOMAIN) -> candidate free
  *   Status 0 (NOERROR)  -> taken
  *   anything else        -> unknown (never free)
+ *   A candidate is marked free only when Cloudflare and Google agree on
+ *   NXDOMAIN and both resolvers also agree on NXDOMAIN for an NS query.
+ *   This still cannot detect every registry-reserved name with no DNS data;
+ *   registry/WHOIS evidence remains stronger when it is available.
  *
  * Exclusions (applied AFTER DNS, so a DNS-free name can still be excluded):
  *   freedns zones (kz.ci, pvf.cc, xyz.ci): the registry's public list
@@ -31,8 +35,8 @@
  *   scanner/out/results-<zone>.json — raw per-name status
  *   scanner/out/summary.json    — per-zone counts
  *
- * Usage: node scanner/scan.mjs [zone ...]   (no args = all 8 zones)
- * The scan takes ~20 min on this VM (egress caps DoH at ~10/s); run
+ * Usage: node scanner/scan.mjs [zone ...]   (no args = all 9 zones)
+ * The scan is network-bound and takes longer with A+NS validation; run
  * detached via scanner/update.sh and poll the logs.
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
@@ -56,8 +60,47 @@ const TWO = [];
 for (let a = 97; a <= 122; a++) for (let b = 97; b <= 122; b++) TWO.push(String.fromCharCode(a) + String.fromCharCode(b));
 const WORDLISTS = { 2: TWO, 3: WORDS3, 4: WORDS4 };
 
-const DOH_CF = 'https://cloudflare-dns.com/dns-query?name=%s&type=A';
-const DOH_GOOGLE = 'https://dns.google/resolve?name=%s&type=A';
+const DOH_RESOLVERS = [
+  'https://cloudflare-dns.com/dns-query?name=%s&type=%t',
+  'https://dns.google/resolve?name=%s&type=%t',
+];
+
+// Provider-level checks run only after DNS says a name is free. Providers
+// without an anonymous, documented check remain DNS-only and are labeled as
+// such in the site; an API failure is never treated as available.
+const PROVIDER_VERIFIERS = {
+  fjkg: {
+    method: 'Zerexa availability API',
+    async check(label, zone) {
+      const url = `https://nic.fj.kg/api/check-subdomain?subdomain=${encodeURIComponent(label)}&domain=${encodeURIComponent(zone)}`;
+      const r = await fetch(url, { signal: AbortSignal.timeout(10000) });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const j = await r.json();
+      if (j.success !== true || typeof j.available !== 'boolean') throw new Error('invalid availability response');
+      return j.available ? 'free' : 'taken';
+    },
+  },
+  furrydns: {
+    method: 'FurryDNS WHOIS API',
+    async check(label, zone) {
+      const r = await fetch('https://pwfcgdrorwpdzatxavdt.supabase.co/functions/v1/whois/lookup', {
+        method: 'POST',
+        headers: {
+          apikey: 'sb_publishable_KWmBOppH3DRoJf4-g9UCwQ_qLUZojRR',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ action: 'lookup', q: `${label}.${zone}` }),
+        signal: AbortSignal.timeout(10000),
+      });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const j = await r.json();
+      const result = j?.result;
+      if (result?.found === true) return 'taken';
+      if (result?.found === false && result?.reason === 'NOT_REGISTERED') return 'free';
+      throw new Error('unrecognized WHOIS response');
+    },
+  },
+};
 
 function loadExclusions(zoneCfg) {
   const ex = new Set(RESERVED);
@@ -75,11 +118,12 @@ function loadExclusions(zoneCfg) {
   return ex;
 }
 
-async function dohOnce(url, name) {
+async function dohOnce(url, name, type) {
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), 10000);
   try {
-    const r = await fetch(url.replace('%s', encodeURIComponent(name)), {
+    const target = url.replace('%s', encodeURIComponent(name)).replace('%t', type);
+    const r = await fetch(target, {
       headers: { Accept: 'application/dns-json' },
       signal: ctl.signal,
     });
@@ -116,23 +160,34 @@ function classify(name, j) {
   return [name, 'unknown-' + st];
 }
 
-// One name: Cloudflare first, Google on error or transient SERVFAIL; up to 3 attempts.
+async function queryAll(name, type) {
+  return Promise.all(DOH_RESOLVERS.map((url) =>
+    dohOnce(url, name, type).then((j) => classify(name, j)).catch(() => null)
+  ));
+}
+
+// One name: require resolver agreement and validate free candidates with NS.
+// A disagreement is deliberately treated as unknown rather than free.
 async function check(name) {
-  let sawServfail = false;
+  let sawUncertain = false;
   for (let attempt = 0; attempt < 3; attempt++) {
-    for (const url of [DOH_CF, DOH_GOOGLE]) {
-      try {
-        const j = await dohOnce(url, name);
-        const res = classify(name, j);
-        if (res) return res;
-        sawServfail = true;
-      } catch {
-        // try fallback / retry
+    const aResults = await queryAll(name, 'A');
+    const aStatuses = aResults.filter(Boolean).map((r) => r[1]);
+    if (aStatuses.includes('taken')) return [name, 'taken'];
+    if (aStatuses.length !== DOH_RESOLVERS.length || aStatuses.some((s) => s !== 'free')) {
+      sawUncertain = true;
+    } else {
+      const nsResults = await queryAll(name, 'NS');
+      const nsStatuses = nsResults.filter(Boolean).map((r) => r[1]);
+      if (nsStatuses.includes('taken')) return [name, 'taken'];
+      if (nsStatuses.length === DOH_RESOLVERS.length && nsStatuses.every((s) => s === 'free')) {
+        return [name, 'free'];
       }
+      sawUncertain = true;
     }
     await sleep(300 * (attempt + 1) + Math.floor(Math.random() * 200));
   }
-  return [name, sawServfail ? 'unknown-2' : 'error'];
+  return [name, sawUncertain ? 'unknown-2' : 'error'];
 }
 
 function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
@@ -182,6 +237,62 @@ function buildZoneResult(zoneCfg, byLen) {
     zr.unknowns.push(...u);
   }
   return zr;
+}
+
+async function verifyFreeCandidates(zoneCfg, zr) {
+  const verifier = PROVIDER_VERIFIERS[zoneCfg.provider];
+  if (!verifier) {
+    zr.verification = { mode: 'dns-only', method: 'DNS + exclusion lists', checked: 0, registered: 0, unknown: 0 };
+    return;
+  }
+
+  const candidates = [];
+  for (const len of zr.lengths) {
+    for (const label of zr[`free${len}`] || []) candidates.push({ len, label });
+  }
+  const statuses = new Map();
+  let index = 0;
+  let checked = 0;
+  let registered = 0;
+  let unknown = 0;
+  const workers = Math.min(4, Math.max(1, candidates.length));
+
+  async function worker() {
+    while (true) {
+      const candidate = candidates[index++];
+      if (!candidate) return;
+      const fqdn = `${candidate.label}.${zoneCfg.zone}`;
+      let status = 'unknown';
+      try {
+        await sleep(150);
+        status = await verifier.check(candidate.label, zoneCfg.zone);
+      } catch {
+        // Provider errors, throttling and malformed replies stay unknown.
+      }
+      statuses.set(fqdn, status);
+      checked++;
+      if (status === 'taken') registered++;
+      if (status === 'unknown') unknown++;
+    }
+  }
+  await Promise.all(Array.from({ length: workers }, worker));
+
+  for (const len of zr.lengths) {
+    const oldFree = zr[`free${len}`] || [];
+    const verifiedFree = [];
+    const providerUnknown = [];
+    for (const label of oldFree) {
+      const status = statuses.get(`${label}.${zoneCfg.zone}`);
+      if (status === 'free') verifiedFree.push(label);
+      else if (status === 'unknown') providerUnknown.push(label);
+    }
+    zr[`free${len}`] = verifiedFree;
+    zr.unknowns.push(...providerUnknown);
+    const dnsUnknown = zr.unknowns.filter((label) => label.length === len).length - providerUnknown.length;
+    zr[`taken${len}Count`] = WORDLISTS[len].length - verifiedFree.length - dnsUnknown - providerUnknown.length;
+  }
+  zr.unknowns.sort();
+  zr.verification = { mode: 'provider-api', method: verifier.method, checked, registered, unknown };
 }
 
 function diffChanges(prev, next) {
@@ -245,6 +356,7 @@ async function main() {
     }
     writeFileSync(path.join(OUT_DIR, `results-${zc.zone}.json`), JSON.stringify(all, null, 0));
     const zr = buildZoneResult(zc, byLen);
+    await verifyFreeCandidates(zc, zr);
     snapshotZones[zc.zone] = zr;
     const s = { lengths };
     for (const len of lengths) {

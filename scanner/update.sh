@@ -1,6 +1,6 @@
 #!/bin/bash
-# Run the full 8-zone scan and refresh data/snapshot.json.
-# Takes ~20 min on this VM (egress caps DoH at ~10/s). Run detached:
+# Run the full 9-zone scan and refresh data/snapshot.json.
+# Takes a while because each candidate uses A+NS validation. Run detached:
 #   nohup bash scanner/update.sh > scanner/update.log 2>&1 &
 # and poll the log. Do NOT run it twice at once.
 set -e
