@@ -1,6 +1,6 @@
 # 短域名雷达（Cloudflare Pages 版）
 
-每周扫描一次，找出 9 个免费后缀下还没被注册的短域名（按各区规则扫描二至四字母），做成可直接部署到 Cloudflare Pages 的静态站。
+每天扫描一次，找出 9 个免费后缀下还没被注册的短域名（按各区规则扫描二至四字母），做成可直接部署到 Cloudflare Pages 的静态站。
 
 ## 覆盖的区
 
@@ -43,7 +43,7 @@ scanner/words4.txt          流行四字母词表（fs.kg 专用）
 scanner/fetch_freedns.py    重抓 freedns.my 公开名单
 scanner/update.sh           一键重扫
 wrangler.toml               Cloudflare Pages 项目配置
-.github/workflows/weekly-scan.yml  每周一 09:26 ET 自动扫描 + 部署
+.github/workflows/weekly-scan.yml  每天 16:05 UTC（北京时间 00:05）自动扫描 + 部署
 ```
 
 ## 本地重扫
@@ -53,7 +53,7 @@ bash scanner/update.sh        # 全量 8 区，约 20 分钟（本机出口限�
 node scanner/scan.mjs fj.kg   # 只扫一个区
 ```
 
-重抓排除数据（每周扫描前建议先跑）：
+重抓排除数据（每次扫描前建议先跑）：
 
 ```bash
 python3 scanner/fetch_freedns.py
@@ -77,7 +77,7 @@ npx wrangler pages deploy . --project-name short-domain-radar
 2. Cloudflare 控制台 → Workers & Pages → Create → Pages → Connect to Git，选这个仓库。
 3. Framework preset 选 None，Build command 留空，Build output directory 填 `.`（项目根目录）。
 4. 部署后得到 `https://short-domain-radar.pages.dev`。
-5. 每周自动更新：仓库里已带 `.github/workflows/weekly-scan.yml`（每周一 14:26 UTC / 北京时间 22:26 扫描 → 提交新快照 → 部署）：
+5. 每日自动更新：仓库里已带 `.github/workflows/weekly-scan.yml`（每天 16:05 UTC / 北京时间 00:05 扫描 → 提交新快照 → 部署）：
    - 在 Cloudflare 控制台 **My Profile → API Tokens → Create Token**，选 **"Edit Cloudflare Workers"** 模板，确认包含 `Account → Cloudflare Pages → Edit` 与 `Account → Account Settings → Read` 权限。
    - 在 GitHub 仓库 **Settings → Secrets and variables → Actions** 中：
      - **Secrets** 添加 `CLOUDFLARE_API_TOKEN`（填入生成的 Token）。

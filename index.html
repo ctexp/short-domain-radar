@@ -24,7 +24,7 @@
       <a href="index.html" class="nav-pill active">总览</a>
       <a href="providers/freedns.html" class="nav-pill">freedns.my</a>
       <a href="providers/pfs.html" class="nav-pill">PublicFreeSuffix</a>
-      <a href="providers/fjkg.html" class="nav-pill">fj.kg</a>
+      <a href="providers/fjkg.html" class="nav-pill">Zerexa</a>
       <a href="providers/furrydns.html" class="nav-pill">FurryDNS</a>
       <a href="providers/yunamo.html" class="nav-pill">Yunamo</a>
     </nav>
@@ -33,9 +33,9 @@
 
 <main class="wrap">
   <section class="hero">
-    <div class="hero-eyebrow"><span class="hero-dot"></span><span>WEEKLY RADAR · 9 PSL ZONES</span></div>
+    <div class="hero-eyebrow"><span class="hero-dot"></span><span>DAILY RADAR · 9 PSL ZONES</span></div>
     <h1>短域名雷达</h1>
-    <p class="sub">每周扫描一次，找出 9 个免费后缀下还没被注册的短域名（按各区规则扫描二至四字母）。上次扫描：<b id="scannedAt">加载中…</b></p>
+    <p class="sub">每天扫描一次，找出 9 个免费后缀下还没被注册的短域名（按各区规则扫描二至四字母）。上次扫描：<b id="scannedAt">加载中…</b></p>
   </section>
 
   <div id="providerCards" class="cards"></div>
@@ -50,10 +50,10 @@
     <h2>这是什么</h2>
     <p class="muted">覆盖 5 家免费后缀服务商、9 个区：freedns.my（kz.ci、pvf.cc、xyz.ci）、PublicFreeSuffix（fs.kg、bg5.net、is-a.si）、nic.fj.kg（fj.kg）、FurryDNS（xwx.me）、Yunamo（loc.cc）。9 个区都在 Public Suffix List 里，理论上都可以接 Cloudflare 托管。</p>
     <p class="muted">判断方法：DNS 查询（NXDOMAIN = 未注册，并识别已委派但权威 NS 不可达的域名）+ 排除表交叉核对。freedns.my 三区有注册局公开名单可交叉核对；其余区无公开名单，保留词 / 系统占用标签可能出现假空闲，请以注册页面为准。</p>
-    <p class="muted">点一个域名芯片即可复制完整域名。点击上方导航或服务商卡片进入详情页，可查看全部可用词表、本周变化与搜索过滤，带「未核实」标记的说法表示官方来源未能确认。</p>
+    <p class="muted">点一个域名芯片即可复制完整域名。点击上方导航或服务商卡片进入详情页，可查看全部可用词表、最新变化与搜索过滤，带「未核实」标记的说法表示官方来源未能确认。</p>
   </section>
 
-  <footer class="small">数据来源：DNS（DoH）+ 各注册局公开名单 / 保留词表。每周一重新扫描。注册前请以各服务商注册页面为准。</footer>
+  <footer class="small">数据来源：DNS（DoH）+ 各注册局公开名单 / 保留词表。每天定时重新扫描。注册前请以各服务商注册页面为准。</footer>
 </main>
 <div id="toast" class="toast" role="status"></div>
 <script>

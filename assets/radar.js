@@ -219,7 +219,7 @@
              (c['newlyFreed' + len] && c['newlyFreed' + len].length);
     });
     if (!hasAny) {
-      box.textContent = '本周无变化。';
+      box.textContent = '本次无变化。';
       box.className = 'empty';
       return;
     }

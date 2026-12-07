@@ -1,6 +1,6 @@
-name: Weekly short-domain scan
+name: Daily short-domain scan
 
-# Runs the 8-zone scan every Monday ~09:26 ET (14:26 UTC), commits the new
+# Runs the 9-zone scan daily at 16:05 UTC (00:05 Beijing Time), commits the new
 # snapshot, and redeploys the site to Cloudflare Pages.
 # Required repo secret: CLOUDFLARE_API_TOKEN (Pages:Edit + Account:Read).
 # Optional repo variable: CLOUDFLARE_ACCOUNT_ID (else wrangler resolves it
@@ -38,7 +38,7 @@ jobs:
           git config user.email "radar-bot@users.noreply.github.com"
           git add data/snapshot.json data/freedns-domains.json data/pfs-reserved-words.txt scanner/out/
           if ! git diff --cached --quiet; then
-            git commit -m "weekly scan $(date -u +%Y-%m-%d)"
+            git commit -m "daily scan $(date -u +%Y-%m-%d)"
             git pull --rebase origin main
             git push
           fi
