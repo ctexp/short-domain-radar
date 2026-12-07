@@ -105,13 +105,61 @@
       });
       a.appendChild(zones);
       var go = document.createElement('div');
-      go.className = 'small';
+      go.className = 'card-go';
       go.textContent = '查看详情 →';
       a.appendChild(go);
       wrap.appendChild(a);
     });
     var scanned = el('scannedAt');
     if (scanned) scanned.textContent = fmtTime(snapshot.scannedAt);
+    renderOverviewFeatured();
+  }
+
+  function renderOverviewFeatured() {
+    var box = el('overviewFeatured');
+    if (!box) return;
+    box.textContent = '';
+    var zones = Object.keys(snapshot.zones || {});
+    if (!zones.length) {
+      box.textContent = window.location.protocol === 'file:'
+        ? '请通过本地 HTTP 服务或已部署站点访问（file:// 协议无法加载 snapshot.json）。'
+        : '暂无数据。';
+      box.className = 'empty';
+      return;
+    }
+    box.className = '';
+    Object.keys(PROVIDERS).forEach(function (id) {
+      var p = PROVIDERS[id];
+      p.zones.forEach(function (zone) {
+        var st = zoneStats(zone);
+        if (!st) return;
+        var hits = [];
+        if (st.lengths.indexOf(2) !== -1) {
+          var s2 = new Set(st.free2);
+          FEATURED2.forEach(function (w) { if (s2.has(w)) hits.push(w); });
+        }
+        if (st.lengths.indexOf(3) !== -1) {
+          var s3 = new Set(st.free3);
+          FEATURED3.forEach(function (w) { if (s3.has(w)) hits.push(w); });
+        }
+        if (st.lengths.indexOf(4) !== -1) {
+          var s4 = new Set(st.free4);
+          FEATURED4.forEach(function (w) { if (s4.has(w)) hits.push(w); });
+        }
+        if (!hits.length) return;
+        var h = document.createElement('h3');
+        h.textContent = zone + '（' + p.name + '）';
+        box.appendChild(h);
+        var chips = document.createElement('div');
+        chips.className = 'chips';
+        hits.forEach(function (w) { chips.appendChild(chip(w, zone)); });
+        box.appendChild(chips);
+      });
+    });
+    if (!box.children.length) {
+      box.textContent = '精选名单在所有区均已被注册。';
+      box.className = 'empty';
+    }
   }
 
   /* ---------- provider page ---------- */
@@ -302,7 +350,11 @@
       .catch(function () {
         snapshot = { scannedAt: null, zones: {}, changes: null };
         var scanned = el('scannedAt');
-        if (scanned) scanned.textContent = '等待首次扫描同步';
+        if (scanned) {
+          scanned.textContent = window.location.protocol === 'file:'
+            ? '请通过 HTTP 服务访问（file:// 无法读取 JSON）'
+            : '等待首次扫描同步';
+        }
         if (cfg.mode === 'overview') renderOverview();
         else { currentZone = (cfg.zones || [])[0]; renderProvider(); }
       });
