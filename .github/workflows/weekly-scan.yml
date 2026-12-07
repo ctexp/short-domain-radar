@@ -7,7 +7,7 @@ name: Weekly short-domain scan
 # from the token; the project name is fixed in wrangler.toml).
 on:
   schedule:
-    - cron: "26 14 * * 1"
+    - cron: "5 16 * * *"
   workflow_dispatch:
 
 permissions:
