@@ -1,5 +1,5 @@
 {
- "scannedAt": "2026-12-07T15:44:52.102Z",
+ "scannedAt": "2026-12-07T15:59:02.332Z",
  "zones": {
   "kz.ci": {
    "lengths": [
@@ -443,7 +443,6 @@
     "yy",
     "yz",
     "za",
-    "zd",
     "ze",
     "zg",
     "zh",
@@ -462,7 +461,7 @@
     "zy",
     "zz"
    ],
-   "taken2Count": 223,
+   "taken2Count": 224,
    "total2": 676,
    "free3": [
     "aaa",
@@ -539,7 +538,6 @@
     "dao",
     "dei",
     "den",
-    "dev",
     "dew",
     "dia",
     "did",
@@ -1103,7 +1101,7 @@
     "zun",
     "zuo"
    ],
-   "taken3Count": 104,
+   "taken3Count": 105,
    "total3": 741
   },
   "pvf.cc": {
@@ -9089,7 +9087,6 @@
     "bag",
     "bao",
     "bar",
-    "bat",
     "bay",
     "bed",
     "beg",
@@ -9723,7 +9720,7 @@
     "zun",
     "zuo"
    ],
-   "taken3Count": 90,
+   "taken3Count": 91,
    "total3": 741
   },
   "loc.cc": {
@@ -11510,89 +11507,28 @@
  "changes": {
   "kz.ci": {
    "newlyTaken2": [
-    "ap",
-    "bc",
-    "bp",
-    "ec",
-    "gf",
-    "hp",
-    "jb",
-    "mf",
-    "mu",
-    "ne",
-    "ol",
-    "zj"
+    "zd"
    ],
-   "newlyFreed2": [
-    "il",
-    "wx"
-   ],
+   "newlyFreed2": [],
    "newlyTaken3": [
-    "day",
-    "era",
-    "gap",
-    "joy",
-    "lee",
-    "oak",
-    "old",
-    "qiu",
-    "wou",
-    "yun"
+    "dev"
    ],
-   "newlyFreed3": [
-    "run"
-   ],
+   "newlyFreed3": [],
    "newlyTaken4": [],
    "newlyFreed4": []
   },
   "pvf.cc": {
-   "newlyTaken2": [
-    "ap",
-    "ec",
-    "ha",
-    "is",
-    "kw",
-    "mt",
-    "nb",
-    "pk",
-    "tv",
-    "wc",
-    "xu"
-   ],
-   "newlyFreed2": [
-    "pi"
-   ],
-   "newlyTaken3": [
-    "kai"
-   ],
-   "newlyFreed3": [
-    "btw"
-   ],
+   "newlyTaken2": [],
+   "newlyFreed2": [],
+   "newlyTaken3": [],
+   "newlyFreed3": [],
    "newlyTaken4": [],
    "newlyFreed4": []
   },
   "xyz.ci": {
-   "newlyTaken2": [
-    "ap",
-    "ec",
-    "gf",
-    "hx",
-    "iv",
-    "lm",
-    "mt",
-    "sb",
-    "wm",
-    "xm"
-   ],
-   "newlyFreed2": [
-    "wx"
-   ],
-   "newlyTaken3": [
-    "btc",
-    "diy",
-    "fox",
-    "wow"
-   ],
+   "newlyTaken2": [],
+   "newlyFreed2": [],
+   "newlyTaken3": [],
    "newlyFreed3": [],
    "newlyTaken4": [],
    "newlyFreed4": []
@@ -11632,10 +11568,10 @@
   "xwx.me": {
    "newlyTaken2": [],
    "newlyFreed2": [],
-   "newlyTaken3": [],
-   "newlyFreed3": [
+   "newlyTaken3": [
     "bat"
    ],
+   "newlyFreed3": [],
    "newlyTaken4": [],
    "newlyFreed4": []
   },
