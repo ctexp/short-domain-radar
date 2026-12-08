@@ -83,12 +83,12 @@
 
   <div class="card">
     <h2>判断方法</h2>
-    <p class="muted">Cloudflare 与 Google DoH 对 A、NS 记录交叉验证，只有一致返回 NXDOMAIN 才进入 FurryDNS WHOIS API 二次核验；通过 WHOIS 确认未注册后才列为空闲，再叠加标准保留词排除。接口错误或限流的候选会列入「未核实」，请以注册页面为准。点芯片复制完整域名。</p>
+    <p class="muted">Cloudflare 与 Google DoH 对 A、NS 记录交叉验证，再叠加标准保留词排除。FurryDNS 目前没有接入自动注册库核验，因此当前名单属于 DNS 候选，可能包含已注册但没有 DNS 记录的名字；请使用官方 WHOIS 入口确认后再注册。点芯片复制完整域名。</p>
   </div>
 </div>
 <div id="toast" class="toast" role="status"></div>
 <script>
-window.RADAR = { mode: 'provider', provider: 'furrydns', zones: ['xwx.me'], snapshotPath: '../data/snapshot.json', verification: { mode: 'provider-api', method: 'FurryDNS WHOIS API', url: 'https://www.furrydns.com/whois/', label: '打开 FurryDNS WHOIS ↗' } };
+window.RADAR = { mode: 'provider', provider: 'furrydns', zones: ['xwx.me'], snapshotPath: '../data/snapshot.json', verification: { mode: 'dns-only', url: 'https://www.furrydns.com/whois/', label: '打开 FurryDNS WHOIS ↗' } };
 </script>
 <script src="../assets/radar.js"></script>
 </body>

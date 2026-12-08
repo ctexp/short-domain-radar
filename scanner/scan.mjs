@@ -13,7 +13,7 @@
  *   A candidate is marked free only when Cloudflare and Google agree on
  *   NXDOMAIN and both resolvers also agree on NXDOMAIN for an NS query.
  *   This still cannot detect every registry-reserved name with no DNS data;
- *   registry/WHOIS evidence remains stronger when it is available.
+ *   provider registration data is stronger when it is available.
  *
  * Exclusions (applied AFTER DNS, so a DNS-free name can still be excluded):
  *   freedns zones (kz.ci, pvf.cc, xyz.ci): the registry's public list
@@ -78,26 +78,6 @@ const PROVIDER_VERIFIERS = {
       const j = await r.json();
       if (j.success !== true || typeof j.available !== 'boolean') throw new Error('invalid availability response');
       return j.available ? 'free' : 'taken';
-    },
-  },
-  furrydns: {
-    method: 'FurryDNS WHOIS API',
-    async check(label, zone) {
-      const r = await fetch('https://pwfcgdrorwpdzatxavdt.supabase.co/functions/v1/whois/lookup', {
-        method: 'POST',
-        headers: {
-          apikey: 'sb_publishable_KWmBOppH3DRoJf4-g9UCwQ_qLUZojRR',
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ action: 'lookup', q: `${label}.${zone}` }),
-        signal: AbortSignal.timeout(10000),
-      });
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      const j = await r.json();
-      const result = j?.result;
-      if (result?.found === true) return 'taken';
-      if (result?.found === false && result?.reason === 'NOT_REGISTERED') return 'free';
-      throw new Error('unrecognized WHOIS response');
     },
   },
 };

@@ -44,7 +44,7 @@
       a.target = '_blank';
       a.rel = 'noopener';
       a.className = 'toast-link';
-      a.textContent = 'WHOIS 核验 ↗';
+      a.textContent = '官方核验 ↗';
       t.appendChild(a);
     }
     t.classList.add('show');
