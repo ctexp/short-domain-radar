@@ -23,6 +23,7 @@
     <nav class="header-nav" aria-label="主导航">
       <a href="index.html" class="nav-pill active">总览</a>
       <a href="providers/freedns.html" class="nav-pill">freedns.my</a>
+      <a href="providers/dnshe.html" class="nav-pill">DNSHE</a>
       <a href="providers/pfs.html" class="nav-pill">PublicFreeSuffix</a>
       <a href="providers/fjkg.html" class="nav-pill">Zerexa</a>
       <a href="providers/furrydns.html" class="nav-pill">FurryDNS</a>
@@ -33,9 +34,9 @@
 
 <main class="wrap">
   <section class="hero">
-    <div class="hero-eyebrow"><span class="hero-dot"></span><span>DAILY RADAR · 9 PSL ZONES</span></div>
+    <div class="hero-eyebrow"><span class="hero-dot"></span><span>DAILY RADAR · 12 PSL ZONES</span></div>
     <h1>短域名雷达</h1>
-    <p class="sub">每天扫描一次，找出 9 个免费后缀下还没被注册的短域名（按各区规则扫描二至四字母）。上次扫描：<b id="scannedAt">加载中…</b></p>
+    <p class="sub">每天扫描一次，找出 12 个免费后缀下还没被注册的短域名（按各区规则扫描二至四字母）。上次扫描：<b id="scannedAt">加载中…</b></p>
   </section>
 
   <div id="providerCards" class="cards"></div>
@@ -48,8 +49,8 @@
 
   <section class="card">
     <h2>这是什么</h2>
-    <p class="muted">覆盖 5 家免费后缀服务商、9 个区：freedns.my（kz.ci、pvf.cc、xyz.ci）、PublicFreeSuffix（fs.kg、bg5.net、is-a.si）、nic.fj.kg（fj.kg）、FurryDNS（xwx.me）、Yunamo（loc.cc）。9 个区都在 Public Suffix List 里，理论上都可以接 Cloudflare 托管。</p>
-    <p class="muted">判断方法：Cloudflare 与 Google DoH 对 A、NS 记录交叉验证，只有一致返回 NXDOMAIN 才列为空闲，再叠加排除表；只有 Zerexa 的 DNS 候选会继续调用服务商 availability API。freedns.my 三区会叠加公开名单；PFS、FurryDNS 与 Yunamo 仍以 DNS 和各自排除规则为主，仍可能出现假空闲，请以注册页面为准。</p>
+    <p class="muted">覆盖 6 家免费后缀服务商、12 个区：freedns.my（kz.ci、pvf.cc、xyz.ci）、DNSHE（bbroot.com、l.cd、bot.cd）、PublicFreeSuffix（fs.kg、bg5.net、is-a.si）、nic.fj.kg（fj.kg）、FurryDNS（xwx.me）、Yunamo（loc.cc）。12 个区都在 Public Suffix List 里，理论上都可以接 Cloudflare 托管。</p>
+    <p class="muted">判断方法：Cloudflare 与 Google DoH 对 A、NS 记录交叉验证，只有一致返回 NXDOMAIN 才列为空闲，再叠加排除表；只有 Zerexa 的 DNS 候选会继续调用服务商 availability API。freedns.my 三区会叠加公开名单；DNSHE、PFS、FurryDNS 与 Yunamo 仍以 DNS 和各自排除规则为主，仍可能出现假空闲，请以注册页面为准。</p>
     <p class="muted">点一个域名芯片即可复制完整域名。点击上方导航或服务商卡片进入详情页，可查看全部可用词表、最新变化与搜索过滤，带「未核实」标记的说法表示官方来源未能确认。</p>
   </section>
 

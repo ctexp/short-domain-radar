@@ -12,12 +12,13 @@
 
   var PROVIDERS = {
     freedns: { name: 'freedns.my', page: 'providers/freedns.html', zones: ['kz.ci', 'pvf.cc', 'xyz.ci'] },
+    dnshe: { name: 'DNSHE', page: 'providers/dnshe.html', zones: ['bbroot.com', 'l.cd', 'bot.cd'] },
     pfs: { name: 'PublicFreeSuffix（s.eus）', page: 'providers/pfs.html', zones: ['fs.kg', 'bg5.net', 'is-a.si'] },
     fjkg: { name: 'nic.fj.kg（Zerexa）', page: 'providers/fjkg.html', zones: ['fj.kg'] },
     furrydns: { name: 'FurryDNS（TransFur.io）', page: 'providers/furrydns.html', zones: ['xwx.me'] },
     yunamo: { name: 'Yunamo（NodeLoc）', page: 'providers/yunamo.html', zones: ['loc.cc'] },
   };
-  var PROVIDER_ORDER = ['freedns', 'pfs', 'fjkg', 'furrydns', 'yunamo'];
+  var PROVIDER_ORDER = ['freedns', 'dnshe', 'pfs', 'fjkg', 'furrydns', 'yunamo'];
 
   var cfg = window.RADAR || {};
   var snapshot = null;

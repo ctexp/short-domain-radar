@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNSHE — 短域名雷达</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="brand-link">
+      <svg class="brand-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/><circle cx="12" cy="12" r="2"/></svg>
+      <span>短域名<span class="brand-suffix"> · Radar</span></span>
+    </a>
+    <nav class="header-nav" aria-label="主导航">
+      <a href="../index.html" class="nav-pill">总览</a>
+      <a href="freedns.html" class="nav-pill">freedns.my</a>
+      <a href="dnshe.html" class="nav-pill active">DNSHE</a>
+      <a href="pfs.html" class="nav-pill">PublicFreeSuffix</a>
+      <a href="fjkg.html" class="nav-pill">Zerexa</a>
+      <a href="furrydns.html" class="nav-pill">FurryDNS</a>
+      <a href="yunamo.html" class="nav-pill">Yunamo</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap">
+  <nav class="breadcrumb"><a href="../index.html">← 返回总览</a></nav>
+  <h1>DNSHE</h1>
+  <p class="sub">bbroot.com · l.cd · bot.cd　上次扫描：<b id="scannedAt">加载中…</b></p>
+
+  <div id="zoneCards" class="cards" style="margin-bottom:16px"></div>
+
+  <div class="card">
+    <h2>服务商介绍</h2>
+    <dl class="kv">
+      <dt>运营方</dt><dd>DNSHE</dd>
+      <dt>网站地址</dt><dd><a href="https://dnshe.com/" target="_blank" rel="noopener">https://dnshe.com/</a></dd>
+      <dt>覆盖区</dt><dd>bbroot.com、l.cd、bot.cd，均已纳入 Public Suffix List。</dd>
+      <dt>当前实现</dt><dd>DNS-only：Cloudflare 与 Google DoH 对 A、NS 记录交叉验证，再叠加标准保留词；不接入 WHOIS 或账户 API 自动复核。</dd>
+      <dt>可用性说明</dt><dd>DNS 没有记录不等于注册库中一定没有名字；页面名单属于 DNS 候选，注册前请在 DNSHE 官方入口再次确认。</dd>
+    </dl>
+  </div>
+
+  <div class="card">
+    <h2>注册状态核验</h2>
+    <div id="verificationBody" class="verification">加载中…</div>
+  </div>
+
+  <div class="card">
+    <h2>最新变化</h2>
+    <div id="changesBody" class="empty">加载中…</div>
+  </div>
+
+  <div class="card">
+    <h2>精选</h2>
+    <div id="featuredBody" class="empty">加载中…</div>
+  </div>
+
+  <input id="search" class="search" type="text" placeholder="输入字母，如 ai、ap、dev…" autocomplete="off">
+
+  <div class="card" id="card2">
+    <h2 class="section-title">可注册的二字母 <span id="count2" class="muted"></span></h2>
+    <div id="list2" class="chips">加载中…</div>
+  </div>
+
+  <div class="card" id="card3">
+    <h2 class="section-title">可注册的流行三字母 <span id="count3" class="muted"></span></h2>
+    <div id="list3" class="chips">加载中…</div>
+  </div>
+
+  <div class="card">
+    <h2>未核实</h2>
+    <p class="small">查询返回 SERVFAIL 或出错的名字，既不算空闲也不算已注册，需到 DNSHE 注册入口确认。</p>
+    <div id="unknownsBody" class="empty">加载中…</div>
+  </div>
+
+  <div class="card">
+    <h2>判断方法</h2>
+    <p class="muted">Cloudflare 与 Google DoH 对 A、NS 记录交叉验证，只有一致返回 NXDOMAIN 才列为空闲，再叠加标准保留词。DNSHE 注册但未配置 DNS 记录的名字可能被列为候选，请以官方注册入口为准。点芯片复制完整域名。</p>
+  </div>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script>
+window.RADAR = { mode: 'provider', provider: 'dnshe', zones: ['bbroot.com', 'l.cd', 'bot.cd'], snapshotPath: '../data/snapshot.json', verification: { mode: 'dns-only', url: 'https://dnshe.com/', label: '打开 DNSHE 官方入口 ↗' } };
+</script>
+<script src="../assets/radar.js"></script>
+</body>
+</html>

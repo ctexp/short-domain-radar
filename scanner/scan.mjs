@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Short-domain availability scan for 9 zones (port of
+ * Short-domain availability scan for 12 zones (port of
  * ~/workspace/freedns-scan/scan3.py, Node edition).
  *
  * Scope (per zone): 2-letter full enumeration (676), popular 3-letter
@@ -21,7 +21,7 @@
  *     publish no DNS records and answer NXDOMAIN although NOT free.
  *   PFS zones (fs.kg, bg5.net, is-a.si): the operator's published
  *     reserved-words list (data/pfs-reserved-words.txt).
- *   fj.kg, xwx.me: standard reserved set only (no public list exists).
+ *   fj.kg, xwx.me, and DNSHE zones: standard reserved set only (no public list exists).
  *   All zones: the standard reserved set (zones.json `reserved`).
  *
  * Counts follow the FreeDNS radar Space convention:
@@ -35,7 +35,7 @@
  *   scanner/out/results-<zone>.json — raw per-name status
  *   scanner/out/summary.json    — per-zone counts
  *
- * Usage: node scanner/scan.mjs [zone ...]   (no args = all 9 zones)
+ * Usage: node scanner/scan.mjs [zone ...]   (no args = all 12 zones)
  * The scan is network-bound and takes longer with A+NS validation; run
  * detached via scanner/update.sh and poll the logs.
  */

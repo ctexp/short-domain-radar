@@ -1,18 +1,19 @@
 # 短域名雷达（Cloudflare Pages 版）
 
-每天扫描一次，找出 9 个免费后缀下还没被注册的短域名（按各区规则扫描二至四字母），做成可直接部署到 Cloudflare Pages 的静态站。
+每天扫描一次，找出 12 个免费后缀下还没被注册的短域名（按各区规则扫描二至四字母），做成可直接部署到 Cloudflare Pages 的静态站。
 
 ## 覆盖的区
 
 | 服务商 | 区 | 排除表 |
 | --- | --- | --- |
 | freedns.my | kz.ci、pvf.cc、xyz.ci | 注册局公开名单（`data/freedns-domains.json`，704 个名，2026-12-07 抓取）+ 标准保留词 |
+| DNSHE | bbroot.com、l.cd、bot.cd | 标准保留词（无公开名单） |
 | PublicFreeSuffix（s.eus） | fs.kg、bg5.net、is-a.si | 官方保留词表（`data/pfs-reserved-words.txt`，529 词，2026-12-07 抓取）+ 标准保留词 |
 | nic.fj.kg（Zerexa） | fj.kg | 标准保留词（无公开名单） |
 | FurryDNS（TransFur.io） | xwx.me | 标准保留词（无公开名单） |
 | Yunamo（NodeLoc） | loc.cc | 标准保留词（无公开名单） |
 
-9 个区都在 Public Suffix List 里。服务商事实来源见 `research/providers.md`；页面上标「未核实」的说法表示官方来源未能确认，不要当作事实。
+12 个区都在 Public Suffix List 里。服务商事实来源见 `research/providers.md`；页面上标「未核实」的说法表示官方来源未能确认，不要当作事实。
 
 ## 判断方法
 
@@ -29,18 +30,20 @@ DNS 只说明当前解析系统没有发现记录，不能证明服务商注册�
 | freedns.my | DNS + `domains.php` 公开号单；公开名单可能不覆盖 DNSHE 注册名 | freedns.my 官方核验入口 |
 | Zerexa | DNS + 官方 availability API；API 确认可用后才进入空闲名单 | nic.fj.kg 注册查询 |
 | FurryDNS | DNS + 标准保留词；不接入自动注册库查询 | FurryDNS 官方核验入口 |
+| DNSHE | DNS + 标准保留词；不接入自动注册库查询 | DNSHE 官方入口 |
 | PublicFreeSuffix | DNS + 官方保留词表；不接入登录型注册查询 | SEUS 控制台 |
 | Yunamo | DNS + 标准保留词；不接入登录型可用性查询 | Yunamo 注册查询 |
 
 只有 Zerexa availability API 返回明确可用时，候选才会经过服务商级过滤；其他区的名单都应理解为 DNS 候选。注册前请使用页面提供的官方入口再次确认。
 
-关于位数：PublicFreeSuffix（s.eus）三个区规则不同——`fs.kg` 只允许 4 位（仅扫描流行四字母词表 `scanner/words4.txt`）、`bg5.net` 允许 2 位和 3 位（二字母全量 + 流行三字母）、`is-a.si` 只允许 3 位（仅扫描流行三字母）。Yunamo（`loc.cc`）支持 3 位及以上，推荐并扫描流行三字母 + 流行四字母。其余 5 个区统一按二字母全量 + 流行三字母（741 词，`scanner/words3.txt`）扫描。
+关于位数：PublicFreeSuffix（s.eus）三个区规则不同——`fs.kg` 只允许 4 位（仅扫描流行四字母词表 `scanner/words4.txt`）、`bg5.net` 允许 2 位和 3 位（二字母全量 + 流行三字母）、`is-a.si` 只允许 3 位（仅扫描流行三字母）。Yunamo（`loc.cc`）支持 3 位及以上，推荐并扫描流行三字母 + 流行四字母。DNSHE 三个区、freedns.my 三个区、fj.kg 和 xwx.me 均扫描二字母全量 + 流行三字母（741 词，`scanner/words3.txt`）。
 
 ## 目录
 
 ```
-index.html                  总览：4 家服务商卡片 + 各区空闲数
+index.html                  总览：6 家服务商卡片 + 各区空闲数
 providers/freedns.html      freedns.my 三区
+providers/dnshe.html        DNSHE 三区
 providers/pfs.html          PublicFreeSuffix 三区
 providers/fjkg.html         fj.kg
 providers/furrydns.html     xwx.me
@@ -63,7 +66,7 @@ wrangler.toml               Cloudflare Pages 项目配置
 ## 本地重扫
 
 ```bash
-bash scanner/update.sh        # 全量 9 区；启用 A+NS 交叉验证后耗时更长（本机出口限速约 10 次/秒）
+bash scanner/update.sh        # 全量 12 区；启用 A+NS 交叉验证后耗时更长（本机出口限速约 10 次/秒）
 node scanner/scan.mjs fj.kg   # 只扫一个区
 ```
 

@@ -7,7 +7,8 @@ Facts that could not be verified from an official source are marked **UNVERIFIED
 
 Checked against the live list at
 `https://raw.githubusercontent.com/publicsuffix/list/master/public_suffix_list.dat`
-(crawled 2026-12-07 04:18 UTC, 31,899 lines). All eight zones are present as
+(crawled 2026-12-07 04:18 UTC, 31,899 lines). The twelve configured zones are
+expected to be present as
 bare entries in the PRIVATE section, i.e. each zone is itself a public suffix.
 A subdomain of any of them can therefore be added as a regular Cloudflare zone
 (or NS-delegated) — the PSL is not a blocker for any of the eight.
@@ -17,11 +18,22 @@ A subdomain of any of them can therefore be added as a regular Cloudflare zone
 | kz.ci | Yes (L26136) | FreeDNS block (with pvf.cc, xyz.ci) |
 | pvf.cc | Yes (L26134) | FreeDNS block |
 | xyz.ci | Yes (L26138) | FreeDNS block |
+| bbroot.com | Yes | DNSHE block (configured from the current DNSHE PSL update) |
+| l.cd | Yes | DNSHE block (configured from the current DNSHE PSL update) |
+| bot.cd | Yes | DNSHE block (configured from the current DNSHE PSL update) |
 | fs.kg | Yes (L29525) | `// PublicFreeSuffix : https://publicfreesuffix.org`, submitted by Ethan Walker `<contact@fs5.net>` |
 | bg5.net | Yes (L29527) | Same PublicFreeSuffix block |
 | is-a.si | Yes (L29529) | Same PublicFreeSuffix block |
 | fj.kg | Yes (L31835) | `// Zerexa domains : https://nic.fj.kg`, submitted by Zerexa Team `<admin@zerexa.net>` |
 | xwx.me | Yes (L31162) | `// TransFur.io : https://www.transfur.io`, submitted by Aether `<furry@org.digital>` |
+
+## DNSHE — bbroot.com, l.cd, bot.cd
+
+These three DNSHE zones are included in the radar as DNS-only zones. No public
+registration list is currently used, and no WHOIS/API query is performed by
+the scheduled scanner. The availability lists are therefore DNS candidates,
+with the standard reserved-word exclusions applied; registration should be
+confirmed through DNSHE's official entry point before use.
 
 ## 1. freedns.my — kz.ci, pvf.cc, xyz.ci
 

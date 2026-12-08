@@ -1,6 +1,6 @@
 name: Daily short-domain scan
 
-# Runs the 9-zone scan daily at 16:05 UTC (00:05 Beijing Time), commits the new
+# Runs the 12-zone scan daily at 16:05 UTC (00:05 Beijing Time), commits the new
 # snapshot, and redeploys the site to Cloudflare Pages.
 # Required repo secret: CLOUDFLARE_API_TOKEN (Pages:Edit + Account:Read).
 # Optional repo variable: CLOUDFLARE_ACCOUNT_ID (else wrangler resolves it

@@ -102,5 +102,41 @@
     "taken4": 412,
     "unknown": 0,
     "unknowns": []
+  },
+  "bbroot.com": {
+    "lengths": [
+      2,
+      3
+    ],
+    "unknown": 0,
+    "unknowns": [],
+    "free2": 437,
+    "taken2": 239,
+    "free3": 628,
+    "taken3": 113
+  },
+  "l.cd": {
+    "lengths": [
+      2,
+      3
+    ],
+    "unknown": 0,
+    "unknowns": [],
+    "free2": 509,
+    "taken2": 167,
+    "free3": 579,
+    "taken3": 162
+  },
+  "bot.cd": {
+    "lengths": [
+      2,
+      3
+    ],
+    "unknown": 0,
+    "unknowns": [],
+    "free2": 351,
+    "taken2": 325,
+    "free3": 596,
+    "taken3": 145
   }
 }
