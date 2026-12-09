@@ -1,0 +1,179 @@
+import { isAdmin } from '../_lib/admin-auth.js';
+import { memoryOverrides } from '../_lib/overrides.js';
+
+const PROVIDERS = {
+  yunamo: { name: 'Yunamo', zones: ['loc.cc'], officialUrl: 'https://yunamo.com/' },
+  freedns: { name: 'freedns.my', zones: ['kz.ci', 'xyz.ci', 'pvf.cc'], officialUrl: 'https://freedns.my/whois.php' },
+  seus: { name: 'PublicFreeSuffix', zones: ['fs.kg', 'bg5.net', 'is-a.si'], officialUrl: 'https://s.eus/zh/whois' },
+  zerexa: { name: 'Zerexa', zones: ['fj.kg'], officialUrl: 'https://nic.fj.kg/api' },
+  furrydns: { name: 'FurryDNS', zones: ['xwx.me'], officialUrl: 'https://www.furrydns.com/whois/' },
+};
+
+const DAILY_ANONYMOUS_LIMIT = 3;
+const MEMORY_TTL_MS = 60 * 1000;
+const memoryCache = new Map();
+const memoryQuota = new Map();
+
+function json(body, status = 200, headers = {}) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...headers },
+  });
+}
+
+function normalizeDomain(value) {
+  let domain = String(value || '').trim().toLowerCase();
+  domain = domain.replace(/^https?:\/\//, '').split('/')[0].split('?')[0];
+  return domain.replace(/\.$/, '');
+}
+
+function providerFor(domain) {
+  return Object.entries(PROVIDERS).find(([, provider]) => provider.zones.some((zone) => domain.endsWith(`.${zone}`)));
+}
+
+function isValidDomain(domain, zone) {
+  const prefix = domain.slice(0, -(zone.length + 1));
+  return prefix && prefix.length <= 63 && /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(prefix);
+}
+
+function result(provider, domain, status, extra = {}) {
+  return { provider, domain, status, officialUrl: PROVIDERS[provider].officialUrl, checkedAt: new Date().toISOString(), ...extra };
+}
+
+function pruneMemory() {
+  const now = Date.now();
+  for (const [key, item] of memoryCache) if (item.expiresAt <= now) memoryCache.delete(key);
+  const day = new Date().toISOString().slice(0, 10);
+  for (const [key, item] of memoryQuota) if (item.day !== day) memoryQuota.delete(key);
+  for (const [key, item] of memoryOverrides) if (item.expiresAt <= now) memoryOverrides.delete(key);
+}
+
+async function saveOverride(env, domain, provider, status) {
+  const key = `domain-status:${domain}`;
+  if (status === 'available') {
+    memoryOverrides.delete(key);
+    if (env.DOMAIN_OVERRIDES) await env.DOMAIN_OVERRIDES.delete(key);
+    return;
+  }
+  const value = { domain, provider, status: 'registered', checkedAt: new Date().toISOString(), expiresAt: Date.now() + 86400 * 1000 };
+  memoryOverrides.set(key, value);
+  if (env.DOMAIN_OVERRIDES) await env.DOMAIN_OVERRIDES.put(key, JSON.stringify(value), { expirationTtl: 86400 });
+}
+
+async function consumeQuota(env, request) {
+  const ip = (request.headers.get('CF-Connecting-IP') || request.headers.get('x-forwarded-for') || 'anonymous').split(',')[0].trim();
+  const day = new Date().toISOString().slice(0, 10);
+  const key = `domain-check:${day}:${ip}`;
+  if (env.QUERY_LIMITS) {
+    const current = Number(await env.QUERY_LIMITS.get(key) || 0);
+    if (current >= DAILY_ANONYMOUS_LIMIT) return { allowed: false, remaining: 0 };
+    await env.QUERY_LIMITS.put(key, String(current + 1), { expirationTtl: 60 * 60 * 24 * 2 });
+    return { allowed: true, remaining: DAILY_ANONYMOUS_LIMIT - current - 1 };
+  }
+  const current = memoryQuota.get(key) || { day, count: 0 };
+  if (current.count >= DAILY_ANONYMOUS_LIMIT) return { allowed: false, remaining: 0 };
+  current.count += 1;
+  memoryQuota.set(key, current);
+  return { allowed: true, remaining: DAILY_ANONYMOUS_LIMIT - current.count };
+}
+
+async function queryYunamo(domain) {
+  const response = await fetch(`https://yunamo.com/api/public/whois/${encodeURIComponent(domain)}`, { headers: { accept: 'application/json' } });
+  if (response.status === 404) return result('yunamo', domain, 'available', { message: 'Yunamo 未找到该域名记录，当前看起来可以注册。' });
+  if (!response.ok) throw new Error(`Yunamo HTTP ${response.status}`);
+  const data = await response.json();
+  return result('yunamo', domain, 'registered', {
+    message: 'Yunamo 已找到该域名记录。',
+    details: { status: data.status, registeredAt: data.registered_at, expiresAt: data.expires_at, nameservers: data.nameservers },
+  });
+}
+
+function stripHtml(html) {
+  return html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/gi, ' ').replace(/&amp;/gi, '&').replace(/\s+/g, ' ').trim();
+}
+
+async function queryFreeDns(domain) {
+  const response = await fetch(`https://freedns.my/whois.php?domain=${encodeURIComponent(domain)}`, { headers: { accept: 'text/html', 'user-agent': 'short-domain-radar/1.0' } });
+  const text = stripHtml(await response.text()).toLowerCase();
+  if (!response.ok || /please wait a moment|temporarily suspended|too many requests|hold-[a-z0-9-]+/.test(text)) throw new Error(`freedns.my HTTP ${response.status || 503}`);
+  const available = /not registered|not found|is available|available for registration/.test(text);
+  const registered = /registered|active|registrar|dnshe/.test(text) && !available;
+  if (available) return result('freedns', domain, 'available', { message: 'freedns.my 未找到该域名记录，当前看起来可以注册。' });
+  if (registered) return result('freedns', domain, 'registered', { message: 'freedns.my 已找到该域名记录。' });
+  throw new Error('freedns.my 返回了无法识别的查询结果');
+}
+
+async function querySeus(domain) {
+  const response = await fetch(`https://s.eus/api/whois?domain=${encodeURIComponent(domain)}`, { headers: { accept: 'application/json' } });
+  if (!response.ok) throw new Error(`SEUS HTTP ${response.status}`);
+  const data = await response.json();
+  if (data.state === 'found') return result('seus', domain, 'registered', { message: 'SEUS 已找到该域名记录。' });
+  if (data.state === 'nomatch' && data.registrable === true) return result('seus', domain, 'available', { message: 'SEUS 未找到该域名记录，当前看起来可以注册。' });
+  throw new Error('SEUS 返回了无法识别的查询结果');
+}
+
+async function queryZerexa(domain) {
+  const response = await fetch(`https://nic.fj.kg/api/whois?domain=${encodeURIComponent(domain)}&format=json`, { headers: { accept: 'application/json' } });
+  if (response.status === 404) return result('zerexa', domain, 'available', { message: 'Zerexa 未找到该域名记录，当前看起来可以注册。' });
+  if (!response.ok) throw new Error(`Zerexa HTTP ${response.status}`);
+  const data = await response.json();
+  if (data.found === true) return result('zerexa', domain, 'registered', { message: 'Zerexa 已找到该域名记录。' });
+  if (data.found === false || data.status === 'not_found') return result('zerexa', domain, 'available', { message: 'Zerexa 未找到该域名记录，当前看起来可以注册。' });
+  throw new Error('Zerexa 返回了无法识别的查询结果');
+}
+
+async function queryFurryDns(domain) {
+  const response = await fetch('https://pwfcgdrorwpdzatxavdt.supabase.co/functions/v1/whois/lookup', {
+    method: 'POST',
+    headers: {
+      apikey: 'sb_publishable_KWmBOppH3DRoJf4-g9UCwQ_qLUZojRR',
+      'content-type': 'application/json',
+      accept: 'application/json',
+    },
+    body: JSON.stringify({ action: 'lookup', q: domain }),
+  });
+  if (!response.ok) throw new Error(`FurryDNS HTTP ${response.status}`);
+  const data = await response.json();
+  const lookup = data.result || data;
+  if (lookup.found === true) return result('furrydns', domain, 'registered', { message: 'FurryDNS 已找到该域名记录。' });
+  if (lookup.found === false && lookup.reason === 'NOT_REGISTERED') {
+    return result('furrydns', domain, 'available', { message: 'FurryDNS 未找到该域名记录，当前看起来可以注册。' });
+  }
+  throw new Error('FurryDNS 返回了无法识别的查询结果');
+}
+
+export async function onRequestPost({ request, env }) {
+  pruneMemory();
+  let payload;
+  try { payload = await request.json(); } catch { return json({ error: '请求格式无效。' }, 400); }
+  const domain = normalizeDomain(payload.domain);
+  const entry = providerFor(domain);
+  if (!entry) return json({ error: '暂不支持这个域名后缀。目前支持 loc.cc、kz.ci、xyz.ci、pvf.cc、fs.kg、bg5.net、is-a.si、fj.kg、xwx.me。' }, 400);
+  const [provider, config] = entry;
+  const zone = config.zones.find((candidate) => domain.endsWith(`.${candidate}`));
+  if (!isValidDomain(domain, zone)) return json({ error: '请输入合法的单标签域名，例如 hello.loc.cc。' }, 400);
+
+  const key = `${provider}:${domain}`;
+  const cached = memoryCache.get(key);
+  const admin = await isAdmin(request, env);
+  if (cached && cached.expiresAt > Date.now()) return json({ ...cached.value, cached: true, remaining: admin ? null : null, admin });
+  const quota = admin ? { allowed: true, remaining: null } : await consumeQuota(env, request);
+  if (!quota.allowed) return json({ error: '匿名查询次数已用完，请明天再试。', remaining: 0 }, 429, { 'retry-after': '86400' });
+
+  try {
+    const value = provider === 'yunamo'
+      ? await queryYunamo(domain)
+      : provider === 'freedns'
+        ? await queryFreeDns(domain)
+        : provider === 'seus'
+          ? await querySeus(domain)
+          : provider === 'zerexa'
+            ? await queryZerexa(domain)
+            : await queryFurryDns(domain);
+    await saveOverride(env, domain, provider, value.status);
+    memoryCache.set(key, { value, expiresAt: Date.now() + MEMORY_TTL_MS });
+    return json({ ...value, remaining: quota.remaining, admin });
+  } catch (error) {
+    return json({ error: '服务商查询暂时不可用，请稍后重试或打开官方页面确认。', provider, domain, officialUrl: config.officialUrl, detail: error instanceof Error ? error.message : String(error), remaining: quota.remaining }, 503);
+  }
+}

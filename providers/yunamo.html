@@ -53,6 +53,17 @@
   </div>
 
   <div class="card">
+    <h2>直接查询注册库</h2>
+    <p class="small">输入完整域名或前缀，直接查询 Yunamo 注册库。支持 loc.cc；匿名用户每天 3 次。</p>
+    <form id="queryForm" class="domain-query">
+      <input id="queryInput" type="text" placeholder="例如 hello 或 hello.loc.cc" autocomplete="off" required>
+      <select id="queryZone" aria-label="选择后缀"></select>
+      <button type="submit" class="btn-primary">查询状态</button>
+    </form>
+    <div id="queryResult" class="query-result" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="card">
     <h2>最新变化</h2>
     <div id="changesBody" class="empty">加载中…</div>
   </div>
@@ -82,12 +93,12 @@
 
   <div class="card">
     <h2>判断方法</h2>
-    <p class="muted">Cloudflare 与 Google DoH 对 A、NS 记录交叉验证，只有一致返回 NXDOMAIN 才列为空闲，再叠加标准保留词排除。loc.cc 支持 3 位及以上，本站按流行三字母 + 流行四字母扫描；由于没有注册局公开名单可交叉核对，保留词 / 系统占用标签仍可能出现假空闲，请以注册页面为准。点芯片复制完整域名。</p>
+    <p class="muted">Cloudflare 与 Google DoH 对 A、NS 记录交叉验证，只有一致返回 NXDOMAIN 才列为空闲，再叠加标准保留词排除。loc.cc 支持 3 位及以上，本站按流行三字母 + 流行四字母扫描；由于没有注册局公开名单可交叉核对，保留词 / 系统占用标签仍可能出现假空闲。详情页上方的直接查询会调用 Yunamo 公开注册库接口，注册前仍请以注册页面为准。点芯片复制完整域名。</p>
   </div>
 </div>
 <div id="toast" class="toast" role="status"></div>
 <script>
-window.RADAR = { mode: 'provider', provider: 'yunamo', zones: ['loc.cc'], snapshotPath: '../data/snapshot.json', verification: { mode: 'dns-only', url: 'https://yunamo.com/', label: '打开 Yunamo 注册查询 ↗' } };
+window.RADAR = { mode: 'provider', provider: 'yunamo', zones: ['loc.cc'], snapshotPath: '../data/snapshot.json', query: { zones: ['loc.cc'] }, verification: { mode: 'dns-only', url: 'https://yunamo.com/', label: '打开 Yunamo 注册查询 ↗' } };
 </script>
 <script src="../assets/radar.js"></script>
 </body>

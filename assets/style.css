@@ -424,6 +424,34 @@ h3:first-child {
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
+.domain-query {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.domain-query input,
+.domain-query select {
+  min-height: 42px;
+  border: 1px solid var(--border-glass);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--text-primary);
+  padding: 0 12px;
+  font: inherit;
+}
+
+.domain-query input { flex: 1 1 260px; min-width: 220px; }
+.domain-query select { flex: 0 0 auto; }
+.domain-query button { min-height: 42px; }
+.query-result { margin-top: 12px; min-height: 24px; font-size: .92rem; }
+.query-result a { margin-left: 6px; }
+.query-result.available { color: var(--accent); }
+.query-result.taken { color: var(--rose); }
+.query-result.error, .query-result.limit { color: var(--amber); }
+.query-result.loading { color: var(--text-muted); }
+
 /* Domain Chips */
 .chips {
   display: flex;

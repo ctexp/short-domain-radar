@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin · 短域名雷达</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="brand-link">短域名<span class="brand-suffix"> · Radar Admin</span></a>
+    <a href="index.html" class="nav-pill">返回雷达</a>
+  </div>
+</header>
+<main class="wrap admin-wrap">
+  <nav class="breadcrumb"><a href="index.html">← 返回总览</a></nav>
+  <h1>超级管理员</h1>
+  <p class="sub">管理员账号：<code>admin</code>。当前仅提供无限制的服务商查询，用户管理与配额管理后续再接入。</p>
+
+  <section id="loginCard" class="card">
+    <h2>管理员登录</h2>
+    <p class="small">密码由部署环境中的 <code>ADMIN_PASSWORD</code> 设置，不会写入前端代码。</p>
+    <form id="loginForm" class="domain-query">
+      <input id="adminPassword" type="password" placeholder="输入管理员密码" autocomplete="current-password" required>
+      <button type="submit" class="btn-primary">登录</button>
+    </form>
+    <div id="loginResult" class="query-result" role="status" aria-live="polite"></div>
+  </section>
+
+  <section id="adminCard" class="card" hidden>
+    <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+      <h2 style="margin:0">无限制查询</h2>
+      <button id="logoutButton" type="button" class="btn-ghost">退出登录</button>
+    </div>
+    <p class="small">当前查询不消耗匿名用户额度。支持 loc.cc、kz.ci、xyz.ci、pvf.cc、fs.kg、bg5.net、is-a.si 和 fj.kg；结果仍以对应服务商注册库和官方页面为准。</p>
+    <form id="adminQueryForm" class="domain-query">
+      <input id="adminQueryInput" type="text" placeholder="例如 hello.loc.cc" autocomplete="off" required>
+      <select id="adminQueryZone" aria-label="选择后缀">
+        <option value="loc.cc">.loc.cc</option>
+        <option value="kz.ci">.kz.ci</option>
+        <option value="xyz.ci">.xyz.ci</option>
+        <option value="pvf.cc">.pvf.cc</option>
+        <option value="fs.kg">.fs.kg</option>
+        <option value="bg5.net">.bg5.net</option>
+        <option value="is-a.si">.is-a.si</option>
+        <option value="fj.kg">.fj.kg</option>
+        <option value="xwx.me">.xwx.me</option>
+      </select>
+      <button type="submit" class="btn-primary">查询状态</button>
+    </form>
+    <div id="adminQueryResult" class="query-result" role="status" aria-live="polite"></div>
+  </section>
+</main>
+<script>
+(function () {
+  var loginCard = document.getElementById('loginCard');
+  var adminCard = document.getElementById('adminCard');
+  var loginForm = document.getElementById('loginForm');
+  var loginResult = document.getElementById('loginResult');
+  var passwordInput = document.getElementById('adminPassword');
+  var queryForm = document.getElementById('adminQueryForm');
+  var queryInput = document.getElementById('adminQueryInput');
+  var queryZone = document.getElementById('adminQueryZone');
+  var queryResult = document.getElementById('adminQueryResult');
+
+  function show(el, text, cls) { el.textContent = text; el.className = 'query-result ' + (cls || ''); }
+  function setLoggedIn(value) { loginCard.hidden = value; adminCard.hidden = !value; }
+
+  function checkStatus() {
+    return fetch('/api/admin/status').then(function (response) { return response.json(); }).then(function (data) {
+      setLoggedIn(Boolean(data.authenticated));
+    });
+  }
+
+  loginForm.addEventListener('submit', function (event) {
+    event.preventDefault();
+    show(loginResult, '登录中…', 'loading');
+    fetch('/api/admin/login', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ password: passwordInput.value }),
+    }).then(function (response) {
+      return response.json().then(function (data) { return { ok: response.ok, data: data }; });
+    }).then(function (reply) {
+      if (!reply.ok) { show(loginResult, reply.data.error || '登录失败。', 'error'); return; }
+      passwordInput.value = '';
+      show(loginResult, '登录成功。', 'available');
+      setLoggedIn(true);
+    }).catch(function () { show(loginResult, '登录服务暂时不可用。', 'error'); });
+  });
+
+  document.getElementById('logoutButton').addEventListener('click', function () {
+    fetch('/api/admin/logout', { method: 'POST' }).then(function () { setLoggedIn(false); });
+  });
+
+  queryForm.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var raw = queryInput.value.trim().toLowerCase().replace(/^https?:\/\//, '').split('/')[0];
+    var zone = queryZone.value;
+    var domain = raw.indexOf('.') === -1 ? raw + '.' + zone : raw;
+    show(queryResult, '正在查询…', 'loading');
+    fetch('/api/check', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ domain: domain }),
+    }).then(function (response) {
+      return response.json().then(function (data) { return { ok: response.ok, data: data }; });
+    }).then(function (reply) {
+      if (!reply.ok) { show(queryResult, reply.data.error || '查询失败。', 'error'); return; }
+      var data = reply.data;
+      show(queryResult, (data.status === 'available' ? '✓ ' : '✕ ') + data.domain + '：' + (data.status === 'available' ? '服务商当前返回可注册' : '服务商当前返回已注册') + '（管理员无限制）', data.status === 'available' ? 'available' : 'taken');
+    }).catch(function () { show(queryResult, '查询服务暂时不可用。', 'error'); });
+  });
+
+  checkStatus().catch(function () { setLoggedIn(false); });
+}());
+</script>
+</body>
+</html>

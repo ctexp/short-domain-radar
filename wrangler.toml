@@ -1,3 +1,11 @@
 name = "short-domain-radar"
 compatibility_date = "2026-12-07"
 pages_build_output_dir = "."
+
+[[kv_namespaces]]
+binding = "DOMAIN_OVERRIDES"
+id = "68ee512344874fe3bda279610e7e2e7b"
+
+[[kv_namespaces]]
+binding = "QUERY_LIMITS"
+id = "22dcf5be692f4ce4b310b692586727f4"

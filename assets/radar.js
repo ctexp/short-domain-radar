@@ -22,6 +22,7 @@
 
   var cfg = window.RADAR || {};
   var snapshot = null;
+  var overrides = {};
   var currentZone = null;
   var query = '';
 
@@ -77,15 +78,26 @@
     return !query || label.indexOf(query) === 0;
   }
 
+  function isSuppressed(label, zone) {
+    var item = overrides[label + '.' + zone];
+    return item && item.status === 'registered';
+  }
+
+  function availableLabels(labels, zone) {
+    return (labels || []).filter(function (label) { return !isSuppressed(label, zone); });
+  }
+
   function zoneStats(zone) {
     var z = (snapshot.zones || {})[zone];
     if (!z) return null;
     return {
       lengths: z.lengths || [2, 3],
-      free2: z.free2 || [], free3: z.free3 || [], free4: z.free4 || [],
+      free2: availableLabels(z.free2, zone),
+      free3: availableLabels(z.free3, zone),
+      free4: availableLabels(z.free4, zone),
       taken2: z.taken2Count || 0, taken3: z.taken3Count || 0, taken4: z.taken4Count || 0,
       total2: z.total2 || 676, total3: z.total3 || 741, total4: z.total4 || 0,
-      unknowns: z.unknowns || [],
+      unknowns: availableLabels(z.unknowns, zone),
       verification: z.verification || null,
     };
   }
@@ -364,6 +376,123 @@
     }
   }
 
+  function loadOverrides() {
+    var zones = (cfg.zones || []).join(',');
+    return fetch('/api/overrides?zones=' + encodeURIComponent(zones))
+      .then(function (response) { if (!response.ok) throw new Error('HTTP ' + response.status); return response.json(); })
+      .then(function (data) { overrides = data.overrides || {}; })
+      .catch(function () { overrides = {}; });
+  }
+
+  function initDomainQuery() {
+    var form = el('queryForm');
+    var input = el('queryInput');
+    var zoneSelect = el('queryZone');
+    var resultBox = el('queryResult');
+    if (!form || !input || !zoneSelect || !resultBox || !cfg.query) return;
+
+    zoneSelect.textContent = '';
+    (cfg.query.zones || []).forEach(function (zone) {
+      var option = document.createElement('option');
+      option.value = zone;
+      option.textContent = '.' + zone;
+      zoneSelect.appendChild(option);
+    });
+
+    function showResult(message, cls) {
+      resultBox.textContent = message;
+      resultBox.className = 'query-result ' + (cls || '');
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var button = form.querySelector('button[type="submit"]');
+      var raw = input.value.trim().toLowerCase().replace(/^https?:\/\//, '').split('/')[0];
+      var zone = zoneSelect.value;
+      if (!raw) { showResult('请输入想查询的域名。', 'error'); return; }
+      var domain = raw.indexOf('.') === -1 ? raw + '.' + zone : raw;
+      if (!/^[a-z0-9-]+\.[a-z0-9.-]+$/.test(domain)) {
+        showResult('请输入合法域名，例如 hello.' + zone + '。', 'error');
+        return;
+      }
+      if (button) { button.disabled = true; button.textContent = '查询中…'; }
+      showResult('正在查询服务商注册库…', 'loading');
+      fetch('/api/check', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ domain: domain }),
+      })
+        .then(function (response) {
+          return response.json().then(function (data) { return { ok: response.ok, status: response.status, data: data }; });
+        })
+        .then(function (reply) {
+          if (!reply.ok) {
+            showResult(reply.data.error || '查询失败，请稍后重试。', reply.status === 429 ? 'limit' : 'error');
+            return;
+          }
+          var data = reply.data;
+          var text = data.status === 'available'
+            ? '✓ ' + data.domain + '：服务商当前返回可注册'
+            : '✕ ' + data.domain + '：服务商当前返回已注册';
+          if (data.remaining !== null && data.remaining !== undefined) text += '（今日剩余 ' + data.remaining + ' 次）';
+          resultBox.textContent = text;
+          resultBox.className = 'query-result ' + (data.status === 'available' ? 'available' : 'taken');
+          if (data.officialUrl) {
+            var link = document.createElement('a');
+            link.href = data.officialUrl;
+            link.target = '_blank';
+            link.rel = 'noopener';
+            link.textContent = '打开官方页面复核 ↗';
+            resultBox.appendChild(document.createTextNode(' '));
+            resultBox.appendChild(link);
+          }
+          loadOverrides().then(function () {
+            if (cfg.mode === 'overview') renderOverview();
+            else renderProvider();
+          });
+        })
+        .catch(function () { showResult('查询服务暂时不可用，请稍后重试。', 'error'); })
+        .finally(function () { if (button) { button.disabled = false; button.textContent = '查询状态'; } });
+    });
+  }
+
+  function initOfficialQuery() {
+    var form = el('officialQueryForm');
+    var input = el('officialQueryInput');
+    var zoneSelect = el('officialQueryZone');
+    var resultBox = el('officialQueryResult');
+    if (!form || !input || !zoneSelect || !resultBox || !cfg.officialQuery) return;
+
+    zoneSelect.textContent = '';
+    (cfg.officialQuery.zones || []).forEach(function (zone) {
+      var option = document.createElement('option');
+      option.value = zone;
+      option.textContent = '.' + zone;
+      zoneSelect.appendChild(option);
+    });
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var raw = input.value.trim().toLowerCase().replace(/^https?:\/\//, '').split('/')[0];
+      var zone = zoneSelect.value;
+      if (!raw) {
+        resultBox.textContent = '请输入想查询的域名。';
+        resultBox.className = 'query-result error';
+        return;
+      }
+      var domain = raw.indexOf('.') === -1 ? raw + '.' + zone : raw;
+      if (!/^[a-z0-9-]+\.[a-z0-9.-]+$/.test(domain)) {
+        resultBox.textContent = '请输入合法域名，例如 hello.' + zone + '。';
+        resultBox.className = 'query-result error';
+        return;
+      }
+      copyDomain(domain);
+      window.open(cfg.officialQuery.url, '_blank', 'noopener');
+      resultBox.textContent = '已复制 ' + domain + '，官方查询页已打开，请粘贴后提交查询。';
+      resultBox.className = 'query-result loading';
+    });
+  }
+
   function renderProvider() {
     var scanned = el('scannedAt');
     if (scanned) scanned.textContent = fmtTime(snapshot.scannedAt);
@@ -392,12 +521,12 @@
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (data) {
         snapshot = data;
-        if (cfg.mode === 'overview') {
-          renderOverview();
-        } else {
-          currentZone = (cfg.zones || [])[0];
-          renderProvider();
-        }
+        if (cfg.mode !== 'overview') currentZone = (cfg.zones || [])[0];
+        function repaint() { if (cfg.mode === 'overview') renderOverview(); else renderProvider(); }
+        repaint();
+        initDomainQuery();
+        initOfficialQuery();
+        loadOverrides().then(repaint);
       })
       .catch(function () {
         snapshot = { scannedAt: null, zones: {}, changes: null };
@@ -407,8 +536,12 @@
             ? '请通过 HTTP 服务访问（file:// 无法读取 JSON）'
             : '等待首次扫描同步';
         }
-        if (cfg.mode === 'overview') renderOverview();
-        else { currentZone = (cfg.zones || [])[0]; renderProvider(); }
+        if (cfg.mode !== 'overview') currentZone = (cfg.zones || [])[0];
+        function repaint() { if (cfg.mode === 'overview') renderOverview(); else renderProvider(); }
+        repaint();
+        initDomainQuery();
+        initOfficialQuery();
+        loadOverrides().then(repaint);
       });
   }
 

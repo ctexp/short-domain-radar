@@ -51,6 +51,17 @@
   </div>
 
   <div class="card">
+    <h2>官方查询入口</h2>
+    <p class="small">输入域名前缀后打开 DNSHE 官方页面。系统会复制完整域名，粘贴后即可提交查询。</p>
+    <form id="officialQueryForm" class="domain-query">
+      <input id="officialQueryInput" type="text" placeholder="例如 hello 或 hello.l.cd" autocomplete="off" required>
+      <select id="officialQueryZone" aria-label="选择后缀"></select>
+      <button type="submit" class="btn-primary">打开官方查询</button>
+    </form>
+    <div id="officialQueryResult" class="query-result" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="card">
     <h2>最新变化</h2>
     <div id="changesBody" class="empty">加载中…</div>
   </div>
@@ -85,7 +96,7 @@
 </div>
 <div id="toast" class="toast" role="status"></div>
 <script>
-window.RADAR = { mode: 'provider', provider: 'dnshe', zones: ['bbroot.com', 'l.cd', 'bot.cd'], snapshotPath: '../data/snapshot.json', verification: { mode: 'dns-only', url: 'https://dnshe.com/', label: '打开 DNSHE 官方入口 ↗' } };
+window.RADAR = { mode: 'provider', provider: 'dnshe', zones: ['bbroot.com', 'l.cd', 'bot.cd'], snapshotPath: '../data/snapshot.json', officialQuery: { zones: ['bbroot.com', 'l.cd', 'bot.cd'], url: 'https://dnshe.com/' }, verification: { mode: 'dns-only', url: 'https://dnshe.com/', label: '打开 DNSHE 官方入口 ↗' } };
 </script>
 <script src="../assets/radar.js"></script>
 </body>
