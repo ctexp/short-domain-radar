@@ -96,8 +96,8 @@ async function queryFreeDns(domain) {
   const response = await fetch(`https://freedns.my/whois.php?domain=${encodeURIComponent(domain)}`, { headers: { accept: 'text/html', 'user-agent': 'short-domain-radar/1.0' } });
   const text = stripHtml(await response.text()).toLowerCase();
   if (!response.ok || /please wait a moment|temporarily suspended|too many requests|hold-[a-z0-9-]+/.test(text)) throw new Error(`freedns.my HTTP ${response.status || 503}`);
-  const available = /not registered|not found|is available|available for registration/.test(text);
-  const registered = /registered|active|registrar|dnshe/.test(text) && !available;
+  const available = /no match:\s+.*? is not registered in freedns or in dnshe under/.test(text);
+  const registered = /source:\s*(?:dnshe|freedns)|status:\s*(?:active|ok|registered)/.test(text);
   if (available) return result('freedns', domain, 'available', { message: 'freedns.my 未找到该域名记录，当前看起来可以注册。' });
   if (registered) return result('freedns', domain, 'registered', { message: 'freedns.my 已找到该域名记录。' });
   throw new Error('freedns.my 返回了无法识别的查询结果');
