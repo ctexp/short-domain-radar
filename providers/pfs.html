@@ -60,7 +60,11 @@
     <p class="small">输入完整域名或前缀，直接查询 SEUS WHOIS 注册库。支持 fs.kg、bg5.net、is-a.si；匿名用户每天 3 次。</p>
     <form id="queryForm" class="domain-query">
       <input id="queryInput" type="text" placeholder="例如 hello 或 hello.fs.kg" autocomplete="off" required>
-      <select id="queryZone" aria-label="选择后缀"></select>
+      <select id="queryZone" aria-label="选择后缀">
+        <option value="fs.kg">.fs.kg</option>
+        <option value="bg5.net">.bg5.net</option>
+        <option value="is-a.si">.is-a.si</option>
+      </select>
       <button type="submit" class="btn-primary">查询状态</button>
     </form>
     <div id="queryResult" class="query-result" role="status" aria-live="polite"></div>

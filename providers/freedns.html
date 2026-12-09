@@ -58,7 +58,11 @@
     <p class="small">输入完整域名或前缀，直接查询 freedns.my 注册库。支持 kz.ci、xyz.ci、pvf.cc；匿名用户每天 3 次。</p>
     <form id="queryForm" class="domain-query">
       <input id="queryInput" type="text" placeholder="例如 hello 或 hello.kz.ci" autocomplete="off" required>
-      <select id="queryZone" aria-label="选择后缀"></select>
+      <select id="queryZone" aria-label="选择后缀">
+        <option value="kz.ci">.kz.ci</option>
+        <option value="xyz.ci">.xyz.ci</option>
+        <option value="pvf.cc">.pvf.cc</option>
+      </select>
       <button type="submit" class="btn-primary">查询状态</button>
     </form>
     <div id="queryResult" class="query-result" role="status" aria-live="polite"></div>

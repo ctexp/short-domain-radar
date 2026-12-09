@@ -43,17 +43,21 @@ export async function isAdmin(request, env) {
   if (!env.ADMIN_PASSWORD) return false;
   const token = parseCookies(request)[COOKIE_NAME];
   if (!token) return false;
-  const parts = token.split('.');
-  if (parts.length !== 3 || parts[0] !== 'admin') return false;
-  const expiresAt = Number(parts[1]);
+  const separator = token.lastIndexOf('.');
+  if (separator <= 0) return false;
+  const payload = token.slice(0, separator);
+  const signature = token.slice(separator + 1);
+  const payloadParts = payload.split(':');
+  if (payloadParts.length !== 2 || payloadParts[0] !== 'admin') return false;
+  const expiresAt = Number(payloadParts[1]);
   if (!Number.isFinite(expiresAt) || expiresAt < Math.floor(Date.now() / 1000)) return false;
-  const expected = toBase64Url(await hmac(`${parts[0]}:${parts[1]}`, env.ADMIN_PASSWORD));
-  const actualBytes = new TextEncoder().encode(parts[2]);
+  const expected = toBase64Url(await hmac(payload, env.ADMIN_PASSWORD));
+  const actualBytes = new TextEncoder().encode(signature);
   const expectedBytes = new TextEncoder().encode(expected);
   if (actualBytes.length !== expectedBytes.length) return false;
   return crypto.subtle.timingSafeEqual
     ? crypto.subtle.timingSafeEqual(actualBytes, expectedBytes)
-    : parts[2] === expected;
+    : signature === expected;
 }
 
 function secureSuffix(request) {
