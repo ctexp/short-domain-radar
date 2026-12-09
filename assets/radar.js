@@ -427,7 +427,17 @@
         })
         .then(function (reply) {
           if (!reply.ok) {
-            showResult(reply.data.error || '查询失败，请稍后重试。', reply.status === 429 ? 'limit' : 'error');
+            resultBox.textContent = reply.data.error || '查询失败，请稍后重试。';
+            resultBox.className = 'query-result ' + (reply.status === 429 ? 'limit' : 'error');
+            if (reply.data.officialUrl) {
+              var officialLink = document.createElement('a');
+              officialLink.href = reply.data.officialUrl;
+              officialLink.target = '_blank';
+              officialLink.rel = 'noopener';
+              officialLink.textContent = '打开官方页面复核 ↗';
+              resultBox.appendChild(document.createTextNode(' '));
+              resultBox.appendChild(officialLink);
+            }
             return;
           }
           var data = reply.data;

@@ -95,7 +95,7 @@ function stripHtml(html) {
 async function queryFreeDns(domain) {
   const response = await fetch(`https://freedns.my/whois.php?domain=${encodeURIComponent(domain)}`, { headers: { accept: 'text/html', 'user-agent': 'short-domain-radar/1.0' } });
   const text = stripHtml(await response.text()).toLowerCase();
-  if (!response.ok || /please wait a moment|temporarily suspended|too many requests|hold-[a-z0-9-]+/.test(text)) throw new Error(`freedns.my HTTP ${response.status || 503}`);
+  if (!response.ok || /please wait a moment|temporarily suspended|too many requests|hold-[a-z0-9-]+/.test(text)) throw new Error('UPSTREAM_RATE_LIMITED');
   const available = /no match:\s+.*? is not registered in freedns or in dnshe under/.test(text);
   const registered = /source:\s*(?:dnshe|freedns)|status:\s*(?:active|ok|registered)/.test(text);
   if (available) return result('freedns', domain, 'available', { message: 'freedns.my 未找到该域名记录，当前看起来可以注册。' });
@@ -174,6 +174,17 @@ export async function onRequestPost({ request, env }) {
     memoryCache.set(key, { value, expiresAt: Date.now() + MEMORY_TTL_MS });
     return json({ ...value, remaining: quota.remaining, admin });
   } catch (error) {
-    return json({ error: '服务商查询暂时不可用，请稍后重试或打开官方页面确认。', provider, domain, officialUrl: config.officialUrl, detail: error instanceof Error ? error.message : String(error), remaining: quota.remaining }, 503);
+    const detail = error instanceof Error ? error.message : String(error);
+    const upstreamLimited = detail === 'UPSTREAM_RATE_LIMITED';
+    return json({
+      error: upstreamLimited
+        ? `${config.name} 暂时限制了服务器查询，请打开官方页面直接复核。`
+        : '服务商查询暂时不可用，请稍后重试或打开官方页面确认。',
+      code: upstreamLimited ? 'provider_rate_limited' : 'provider_unavailable',
+      provider,
+      domain,
+      officialUrl: config.officialUrl,
+      remaining: quota.remaining,
+    }, 503);
   }
 }
