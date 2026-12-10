@@ -10,6 +10,13 @@
 - [ ] 保留现有应用层 `admin` 密码，形成 Access + 应用密码双层保护。
 - [ ] 使用无痕窗口验证：未授权用户无法进入 `/admin`，授权用户仍能完成管理员查询。
 
+### known_issue
+
+- [ ] `short-domain-radar.pages.dev/admin` 当前仍可能绕过 Cloudflare Access，直接显示应用层 admin 登录页；稳定 Pages 主域名保护暂未解决。
+- [ ] 后续优先评估 Pages Function Host guard：仅允许 `getshort.kz.ci` 访问 `/admin` 和 `/api/admin/*`，拒绝 `pages.dev` Host。
+- [ ] 重新研究 Cloudflare Pages `*.pages.dev` Access known-issue 流程，并用无 Cookie 请求验证。
+- [ ] 暂不配置 Bulk Redirect；如果未来启用，需要先确认不会影响普通 Pages 内容和 Preview 地址。
+
 ## 新提供商：DNS WWXX / `wwxx.uk`
 
 ### 产品与页面
