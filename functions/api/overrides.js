@@ -25,7 +25,7 @@ export async function onRequestGet({ request, env }) {
   }
 
   for (const [key, item] of memoryOverrides) {
-    if (item.expiresAt <= now) { memoryOverrides.delete(key); continue; }
+    if (item.expiresAt && item.expiresAt <= now) { memoryOverrides.delete(key); continue; }
     if (!zones.size || [...zones].some((zone) => item.domain.endsWith(`.${zone}`))) overrides[item.domain] = item;
   }
   return json({ overrides });

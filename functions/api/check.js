@@ -45,7 +45,7 @@ function pruneMemory() {
   for (const [key, item] of memoryCache) if (item.expiresAt <= now) memoryCache.delete(key);
   const day = new Date().toISOString().slice(0, 10);
   for (const [key, item] of memoryQuota) if (item.day !== day) memoryQuota.delete(key);
-  for (const [key, item] of memoryOverrides) if (item.expiresAt <= now) memoryOverrides.delete(key);
+  for (const [key, item] of memoryOverrides) if (item.expiresAt && item.expiresAt <= now) memoryOverrides.delete(key);
 }
 
 async function saveOverride(env, domain, provider, status) {
@@ -55,9 +55,9 @@ async function saveOverride(env, domain, provider, status) {
     if (env.DOMAIN_OVERRIDES) await env.DOMAIN_OVERRIDES.delete(key);
     return;
   }
-  const value = { domain, provider, status: 'registered', checkedAt: new Date().toISOString(), expiresAt: Date.now() + 86400 * 1000 };
+  const value = { domain, provider, status: 'registered', permanent: true, checkedAt: new Date().toISOString() };
   memoryOverrides.set(key, value);
-  if (env.DOMAIN_OVERRIDES) await env.DOMAIN_OVERRIDES.put(key, JSON.stringify(value), { expirationTtl: 86400 });
+  if (env.DOMAIN_OVERRIDES) await env.DOMAIN_OVERRIDES.put(key, JSON.stringify(value));
 }
 
 async function consumeQuota(env, request) {
