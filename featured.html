@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>精选推荐 — 短域名雷达</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="brand-link">
+      <svg class="brand-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/><circle cx="12" cy="12" r="2"/></svg>
+      <span>短域名<span class="brand-suffix"> · Radar</span></span>
+    </a>
+    <nav class="header-nav" aria-label="主导航">
+      <a href="index.html" class="nav-pill">总览</a>
+      <a href="featured.html" class="nav-pill active">精选推荐</a>
+      <a href="providers/freedns.html" class="nav-pill">freedns.my</a>
+      <a href="providers/dnshe.html" class="nav-pill">DNSHE</a>
+      <a href="providers/pfs.html" class="nav-pill">PublicFreeSuffix</a>
+      <a href="providers/fjkg.html" class="nav-pill">Zerexa</a>
+      <a href="providers/furrydns.html" class="nav-pill">FurryDNS</a>
+      <a href="providers/yunamo.html" class="nav-pill">Yunamo</a>
+      <a href="providers/wwxx.html" class="nav-pill">DNS WWXX</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap featured-page">
+  <section class="hero">
+    <div class="hero-eyebrow"><span class="hero-dot"></span><span>FEATURED NAMES · 13 PSL ZONES</span></div>
+    <h1>精选推荐</h1>
+    <p class="sub">从当前可用快照中筛选短、易记、适合项目命名的词。点击域名即可复制完整地址，注册前请再用服务商查询确认。</p>
+  </section>
+  <section class="card">
+    <h2>可直接注册的短域名</h2>
+    <p class="small">精选名单来自每日扫描快照；已被 WHOIS/availability 明确确认注册的域名会从这里永久隐藏。</p>
+    <div id="overviewFeatured" class="empty">加载中…</div>
+  </section>
+</main>
+<div id="toast" class="toast" role="status"></div>
+<script>
+window.RADAR = { mode: 'featured', snapshotPath: 'data/snapshot.json' };
+</script>
+<script src="assets/radar.js"></script>
+</body>
+</html>

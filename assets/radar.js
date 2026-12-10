@@ -143,6 +143,12 @@
     renderOverviewFeatured();
   }
 
+  function renderFeaturedPage() {
+    var scanned = el('scannedAt');
+    if (scanned) scanned.textContent = fmtTime(snapshot.scannedAt);
+    renderOverviewFeatured();
+  }
+
   function renderOverviewFeatured() {
     var box = el('overviewFeatured');
     if (!box) return;
@@ -606,8 +612,8 @@
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (data) {
         snapshot = data;
-        if (cfg.mode !== 'overview') currentZone = (cfg.zones || [])[0];
-        function repaint() { if (cfg.mode === 'overview') renderOverview(); else renderProvider(); }
+        if (cfg.mode === 'provider') currentZone = (cfg.zones || [])[0];
+        function repaint() { if (cfg.mode === 'overview') renderOverview(); else if (cfg.mode === 'featured') renderFeaturedPage(); else renderProvider(); }
         repaint();
         initDomainQuery();
         initOfficialQuery();
@@ -622,8 +628,8 @@
             ? '请通过 HTTP 服务访问（file:// 无法读取 JSON）'
             : '等待首次扫描同步';
         }
-        if (cfg.mode !== 'overview') currentZone = (cfg.zones || [])[0];
-        function repaint() { if (cfg.mode === 'overview') renderOverview(); else renderProvider(); }
+        if (cfg.mode === 'provider') currentZone = (cfg.zones || [])[0];
+        function repaint() { if (cfg.mode === 'overview') renderOverview(); else if (cfg.mode === 'featured') renderFeaturedPage(); else renderProvider(); }
         repaint();
         initDomainQuery();
         initOfficialQuery();

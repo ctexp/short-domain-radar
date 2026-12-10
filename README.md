@@ -40,7 +40,7 @@ Zerexa 和 DNS WWXX 的定时扫描会调用各自公开 availability API，只�
 
 ## 直接查询注册库
 
-各 provider 详情页已加入统一查询表单或官方查询入口：
+首页提供跨后缀搜索，精选推荐已拆分为独立的 `featured.html` 页面；各 provider 详情页提供统一查询表单或官方查询入口：
 
 - Yunamo：通过公开 `/api/public/whois/{domain}` 查询 `loc.cc`。
 - freedns.my：通过官方 `whois.php?domain=...` 查询，并统一支持 `kz.ci`、`xyz.ci`、`pvf.cc`。
@@ -83,6 +83,7 @@ providers/fjkg.html         fj.kg
 providers/furrydns.html     xwx.me
 providers/yunamo.html       loc.cc
 providers/wwxx.html         wwxx.uk
+featured.html               跨 13 个区的精选推荐
 assets/style.css            样式（仿 FreeDNS 雷达 Space：浅绿底、白卡、绿大数字、绿描边芯片）
 assets/radar.js             前端逻辑（读 data/snapshot.json 渲染）
 functions/api/check.js      Pages Function：单域名查询适配器

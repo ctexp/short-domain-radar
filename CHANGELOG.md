@@ -8,6 +8,7 @@
 - Added WWXX support to the admin query selector, permanent registered-domain overrides and the overview navigation.
 - WWXX scheduled scanning uses the provider availability API because the zone returns wildcard-like DNS responses.
 - Added cross-suffix name search on the homepage; one search consumes one anonymous quota unit and returns partial results when a provider fails.
+- Moved the full featured-name list from the homepage to a dedicated `featured.html` tab to reduce homepage density.
 - Documented the Cloudflare Access production `pages.dev` protection gap as a known issue; no Bulk Redirect was added.
 
 ## v1.0.0 — Stable baseline

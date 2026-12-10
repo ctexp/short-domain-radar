@@ -8,6 +8,7 @@
 - 管理员查询下拉、永久注册排除层和首页导航均已加入 `wwxx.uk`。
 - 由于该区 DNS 返回类似通配解析，WWXX 定时扫描使用公开 availability API，而不是 DNS-only 判断。
 - 首页新增靓词跨后缀搜索；一次搜索只消耗一次匿名额度，单个服务商失败不会阻断其他后缀结果。
+- 将首页完整精选名单拆分到独立的 `featured.html` 标签页，降低首页信息密度。
 - 已将生产环境稳定 `pages.dev` 管理路径可能绕过 Cloudflare Access 的问题记录为 known issue；暂未配置 Bulk Redirect。
 
 ## v1.0.0 — 第一个稳定版本
