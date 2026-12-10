@@ -36,7 +36,7 @@
       <h2 style="margin:0">无限制查询</h2>
       <button id="logoutButton" type="button" class="btn-ghost">退出登录</button>
     </div>
-    <p class="small">当前查询不消耗匿名用户额度。支持 loc.cc、kz.ci、xyz.ci、pvf.cc、fs.kg、bg5.net、is-a.si、fj.kg 和 xwx.me；结果仍以对应服务商注册库和官方页面为准。</p>
+    <p class="small">当前查询不消耗匿名用户额度。支持 loc.cc、kz.ci、xyz.ci、pvf.cc、fs.kg、bg5.net、is-a.si、fj.kg、xwx.me 和 wwxx.uk；结果仍以对应服务商注册库和官方页面为准。</p>
     <form id="adminQueryForm" class="domain-query">
       <input id="adminQueryInput" type="text" placeholder="例如 hello.loc.cc" autocomplete="off" required>
       <select id="adminQueryZone" aria-label="选择后缀">
@@ -49,6 +49,7 @@
         <option value="is-a.si">.is-a.si</option>
         <option value="fj.kg">.fj.kg</option>
         <option value="xwx.me">.xwx.me</option>
+        <option value="wwxx.uk">.wwxx.uk</option>
       </select>
       <button type="submit" class="btn-primary">查询状态</button>
     </form>
@@ -112,7 +113,8 @@
     }).then(function (reply) {
       if (!reply.ok) { show(queryResult, reply.data.error || '查询失败。', 'error'); return; }
       var data = reply.data;
-      show(queryResult, (data.status === 'available' ? '✓ ' : '✕ ') + data.domain + '：' + (data.status === 'available' ? '服务商当前返回可注册' : '服务商当前返回已注册') + '（管理员无限制）', data.status === 'available' ? 'available' : 'taken');
+      var label = data.status === 'available' ? '可注册' : data.status === 'unavailable' ? '不可申请' : '已注册';
+      show(queryResult, (data.status === 'available' ? '✓ ' : data.status === 'unavailable' ? '⚠ ' : '✕ ') + data.domain + '：服务商当前返回' + label + '（管理员无限制）', data.status === 'available' ? 'available' : data.status === 'unavailable' ? 'error' : 'taken');
     }).catch(function () { show(queryResult, '查询服务暂时不可用。', 'error'); });
   });
 

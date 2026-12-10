@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Short-domain availability scan for 12 zones (port of
+ * Short-domain availability scan for 13 zones (port of
  * ~/workspace/freedns-scan/scan3.py, Node edition).
  *
  * Scope (per zone): 2-letter full enumeration (676), popular 3-letter
@@ -22,6 +22,7 @@
  *   PFS zones (fs.kg, bg5.net, is-a.si): the operator's published
  *     reserved-words list (data/pfs-reserved-words.txt).
  *   fj.kg, xwx.me, and DNSHE zones: standard reserved set only (no public list exists).
+ *   wwxx.uk: public availability API is used instead of DNS because the zone has wildcard-like DNS responses.
  *   All zones: the standard reserved set (zones.json `reserved`).
  *
  * Counts follow the FreeDNS radar Space convention:
@@ -35,7 +36,7 @@
  *   scanner/out/results-<zone>.json — raw per-name status
  *   scanner/out/summary.json    — per-zone counts
  *
- * Usage: node scanner/scan.mjs [zone ...]   (no args = all 12 zones)
+ * Usage: node scanner/scan.mjs [zone ...]   (no args = all 13 zones)
  * The scan is network-bound and takes longer with A+NS validation; run
  * detached via scanner/update.sh and poll the logs.
  */
@@ -78,6 +79,19 @@ const PROVIDER_VERIFIERS = {
       const j = await r.json();
       if (j.success !== true || typeof j.available !== 'boolean') throw new Error('invalid availability response');
       return j.available ? 'free' : 'taken';
+    },
+  },
+  wwxx: {
+    method: 'WWXX availability API',
+    async check(label, zone) {
+      const url = `https://dns.wwxx.uk/api/check?name=${encodeURIComponent(label)}&suffix=${encodeURIComponent(zone)}`;
+      const r = await fetch(url, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(10000) });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const j = await r.json();
+      if (j.ok !== true || typeof j.status !== 'string') throw new Error('invalid availability response');
+      if (j.status === 'available') return 'free';
+      if (['taken', 'registered', 'reserved'].includes(j.status)) return 'taken';
+      return 'unknown';
     },
   },
 };
@@ -188,6 +202,31 @@ async function scanNames(names, workers) {
     }
   }
   await Promise.all(Array.from({ length: workers }, worker));
+  return results;
+}
+
+async function scanAvailabilityNames(zoneCfg, labels, workers) {
+  const verifier = PROVIDER_VERIFIERS[zoneCfg.provider];
+  const results = {};
+  let idx = 0;
+  let done = 0;
+  async function worker() {
+    while (true) {
+      const label = labels[idx++];
+      if (!label) return;
+      let status = 'unknown';
+      try {
+        status = await verifier.check(label, zoneCfg.zone);
+      } catch {
+        // Provider errors and rate limits remain unknown, never available.
+      }
+      results[`${label}.${zoneCfg.zone}`] = status;
+      done++;
+      if (done % 500 === 0) console.log(`  ... ${done}/${labels.length}`, { flush: true });
+      await sleep(100);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(4, workers) }, worker));
   return results;
 }
 
@@ -330,13 +369,21 @@ async function main() {
     for (const len of lengths) {
       const list = WORDLISTS[len] || [];
       console.log(`scanning ${zc.zone} (${len}-letter, ${list.length})...`);
-      const res = await scanNames(list.map((w) => `${w}.${zc.zone}`), workers);
+      const res = zc.scanMethod === 'availability-api'
+        ? await scanAvailabilityNames(zc, list, workers)
+        : await scanNames(list.map((w) => `${w}.${zc.zone}`), workers);
       byLen[len] = res;
       Object.assign(all, res);
     }
     writeFileSync(path.join(OUT_DIR, `results-${zc.zone}.json`), JSON.stringify(all, null, 0));
     const zr = buildZoneResult(zc, byLen);
-    await verifyFreeCandidates(zc, zr);
+    if (zc.scanMethod === 'availability-api') {
+      const checked = lengths.reduce((sum, len) => sum + (WORDLISTS[len] || []).length, 0);
+      const registered = lengths.reduce((sum, len) => sum + (zr[`taken${len}Count`] || 0), 0);
+      zr.verification = { mode: 'provider-api', method: PROVIDER_VERIFIERS[zc.provider].method, checked, registered, unknown: zr.unknowns.length };
+    } else {
+      await verifyFreeCandidates(zc, zr);
+    }
     snapshotZones[zc.zone] = zr;
     const s = { lengths };
     for (const len of lengths) {

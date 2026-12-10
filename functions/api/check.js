@@ -7,6 +7,7 @@ const PROVIDERS = {
   seus: { name: 'PublicFreeSuffix', zones: ['fs.kg', 'bg5.net', 'is-a.si'], officialUrl: 'https://s.eus/zh/whois' },
   zerexa: { name: 'Zerexa', zones: ['fj.kg'], officialUrl: 'https://nic.fj.kg/api' },
   furrydns: { name: 'FurryDNS', zones: ['xwx.me'], officialUrl: 'https://www.furrydns.com/whois/' },
+  wwxx: { name: 'DNS WWXX', zones: ['wwxx.uk'], officialUrl: 'https://dns.wwxx.uk/' },
 };
 
 const DAILY_ANONYMOUS_LIMIT = 3;
@@ -63,6 +64,7 @@ async function saveOverride(env, domain, provider, status) {
     if (env.DOMAIN_OVERRIDES) await env.DOMAIN_OVERRIDES.delete(key);
     return;
   }
+  if (status !== 'registered') return;
   const value = { domain, provider, status: 'registered', permanent: true, checkedAt: new Date().toISOString() };
   memoryOverrides.set(key, value);
   if (env.DOMAIN_OVERRIDES) await env.DOMAIN_OVERRIDES.put(key, JSON.stringify(value));
@@ -150,13 +152,26 @@ async function queryFurryDns(domain) {
   throw new Error('FurryDNS 返回了无法识别的查询结果');
 }
 
+async function queryWwxx(domain) {
+  const suffix = 'wwxx.uk';
+  const name = domain.slice(0, -(suffix.length + 1));
+  const response = await fetch(`https://dns.wwxx.uk/api/check?name=${encodeURIComponent(name)}&suffix=${suffix}`, { headers: { accept: 'application/json' } });
+  if (!response.ok) throw new Error(`WWXX HTTP ${response.status}`);
+  const data = await response.json();
+  if (data.ok !== true || typeof data.status !== 'string') throw new Error('WWXX 返回了无法识别的查询结果');
+  if (data.status === 'available') return result('wwxx', domain, 'available', { message: data.msg || 'WWXX 当前可以申请。' });
+  if (['registered', 'taken'].includes(data.status)) return result('wwxx', domain, 'registered', { message: data.msg || 'WWXX 已找到该域名记录。' });
+  if (['reserved', 'unavailable'].includes(data.status)) return result('wwxx', domain, 'unavailable', { message: data.msg || 'WWXX 当前不可申请。' });
+  throw new Error('WWXX 返回了无法识别的查询状态');
+}
+
 export async function onRequestPost({ request, env }) {
   pruneMemory();
   let payload;
   try { payload = await request.json(); } catch { return json({ error: '请求格式无效。' }, 400); }
   const domain = normalizeDomain(payload.domain);
   const entry = providerFor(domain);
-  if (!entry) return json({ error: '暂不支持这个域名后缀。目前支持 loc.cc、kz.ci、xyz.ci、pvf.cc、fs.kg、bg5.net、is-a.si、fj.kg、xwx.me。' }, 400);
+  if (!entry) return json({ error: '暂不支持这个域名后缀。目前支持 loc.cc、kz.ci、xyz.ci、pvf.cc、fs.kg、bg5.net、is-a.si、fj.kg、xwx.me、wwxx.uk。' }, 400);
   const [provider, config] = entry;
   const zone = config.zones.find((candidate) => domain.endsWith(`.${candidate}`));
   if (!isValidDomain(domain, zone)) return json({ error: '请输入合法的单标签域名，例如 hello.loc.cc。' }, 400);
@@ -177,7 +192,9 @@ export async function onRequestPost({ request, env }) {
           ? await querySeus(domain)
           : provider === 'zerexa'
             ? await queryZerexa(domain)
-            : await queryFurryDns(domain);
+          : provider === 'furrydns'
+            ? await queryFurryDns(domain)
+            : await queryWwxx(domain);
     await saveOverride(env, domain, provider, value.status);
     memoryCache.set(key, { value, expiresAt: Date.now() + MEMORY_TTL_MS });
     return json({ ...value, remaining: quota.remaining, admin });

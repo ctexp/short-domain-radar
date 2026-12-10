@@ -1,6 +1,6 @@
 # 短域名雷达（Cloudflare Pages 版）
 
-每天扫描一次，找出 12 个免费后缀下还没被注册的短域名（按各区规则扫描二至四字母），做成可直接部署到 Cloudflare Pages 的静态站。
+每天扫描一次，找出 13 个免费后缀下还没被注册的短域名（按各区规则扫描二至四字母），做成可直接部署到 Cloudflare Pages 的静态站。
 
 ## 覆盖的区
 
@@ -12,14 +12,15 @@
 | nic.fj.kg（Zerexa） | fj.kg | 标准保留词（无公开名单） |
 | FurryDNS（TransFur.io） | xwx.me | 标准保留词（无公开名单） |
 | Yunamo（NodeLoc） | loc.cc | 标准保留词（无公开名单） |
+| DNS WWXX | wwxx.uk | 标准保留词 + 公开 availability API（扫描与用户查询均使用） |
 
-12 个区都在 Public Suffix List 里。服务商事实来源见 `research/providers.md`；页面上标「未核实」的说法表示官方来源未能确认，不要当作事实。
+13 个区都在 Public Suffix List 里。服务商事实来源见 `research/providers.md`；页面上标「未核实」的说法表示官方来源未能确认，不要当作事实。
 
 ## 判断方法
 
 DNS 查询（DoH，Cloudflare 与 Google 交叉验证）：只有两个解析器对 A 查询都返回 NXDOMAIN，并且对 NS 查询也都返回 NXDOMAIN，才标为空闲；NOERROR = 已注册，SERVFAIL/出错或解析器结果不一致 = 未核实（既不算空闲也不算已注册）。DNS 说空闲但在排除表里的名字（已注册但不发 DNS 记录，如 `club.kz.ci`）也会被排除。
 
-注意：freedns.my 的 `domains.php` 仅包含 FreeDNS 本身已注册名单，不包含共用同一后缀的第三方平台 DNSHE（`dnshe.com`）上未发布 DNS 记录的域名（如 `ok.kz.ci`），也不包含未公开的内部保留词（如 `ai`）；官方核验入口有访问频率限制，不能用于批量逐名核对。PFS、FurryDNS 和其他区的定时扫描仍以 DNS 为主；Yunamo 与 freedns.my 现在支持用户主动单域名查询，但不参与批量扫描。注册前请以各服务商官方核验页面为准。
+注意：freedns.my 的 `domains.php` 仅包含 FreeDNS 本身已注册名单，不包含共用同一后缀的第三方平台 DNSHE（`dnshe.com`）上未发布 DNS 记录的域名（如 `ok.kz.ci`），也不包含未公开的内部保留词（如 `ai`）；官方核验入口有访问频率限制，不能用于批量逐名核对。PFS、FurryDNS、Yunamo 和 DNS WWXX 的定时扫描分别使用各自的 DNS/公开可用性规则；注册前请以各服务商官方核验页面为准。
 
 ## 服务商状态核验
 
@@ -33,18 +34,20 @@ DNS 只说明当前解析系统没有发现记录，不能证明服务商注册�
 | DNSHE | DNS + 标准保留词；不接入自动注册库查询 | DNSHE 官方入口 |
 | PublicFreeSuffix | DNS + 官方保留词表；不接入登录型注册查询 | SEUS 控制台 |
 | Yunamo | 定时扫描使用 DNS + 标准保留词；用户查询时调用公开 WHOIS API | Yunamo 注册查询 |
+| DNS WWXX | 定时扫描调用公开 availability API，扫描三位和四位；用户查询同样调用公开接口 | DNS WWXX 官方入口 |
 
-只有 Zerexa availability API 返回明确可用时，候选才会经过服务商级过滤；其他区的名单都应理解为 DNS 候选。注册前请使用页面提供的官方入口再次确认。
+Zerexa 和 DNS WWXX 的定时扫描会调用各自公开 availability API，只有明确可用才进入推荐；其他区的名单主要是 DNS 候选。注册前请使用页面提供的官方入口再次确认。
 
 ## 直接查询注册库
 
-`providers/freedns.html` 和 `providers/yunamo.html` 已加入统一查询表单：
+各 provider 详情页已加入统一查询表单或官方查询入口：
 
 - Yunamo：通过公开 `/api/public/whois/{domain}` 查询 `loc.cc`。
 - freedns.my：通过官方 `whois.php?domain=...` 查询，并统一支持 `kz.ci`、`xyz.ci`、`pvf.cc`。
 - PublicFreeSuffix：通过公开 `https://s.eus/api/whois?domain=...` 查询 `fs.kg`、`bg5.net`、`is-a.si`。
 - Zerexa：通过公开 `https://nic.fj.kg/api/whois?domain=...&format=json` 查询 `fj.kg`。
 - FurryDNS：通过其 WHOIS 页面使用的公开 Supabase 查询函数查询 `xwx.me`。
+- DNS WWXX：通过公开 `https://dns.wwxx.uk/api/check?name=...&suffix=wwxx.uk` 查询 `wwxx.uk`，支持三位和四位，不接入需要登录的 `/api/apply`。
 - 匿名用户默认每天 3 次；短时间内的相同域名结果会缓存 60 秒。
 - WHOIS 明确返回“已注册”时，会写入永久 `DOMAIN_OVERRIDES` 排除层并从推荐列表隐藏；只有再次明确返回“可注册”时才清除；未知或错误不会改动列表。
 - `functions/api/check.js` 使用 Pages Function 作为服务端适配层；若未来需要凭据，凭据不会暴露到前端。
@@ -57,22 +60,23 @@ DNS 只说明当前解析系统没有发现记录，不能证明服务商注册�
 
 - 本地 Wrangler：复制 `.dev.vars.example` 为 `.dev.vars`，设置自己的 `ADMIN_PASSWORD`，然后重启 `wrangler pages dev`。
 - Cloudflare Pages：在项目 Settings → Environment variables 中设置 `ADMIN_PASSWORD`，并重新部署。
-- 登录后可对 `loc.cc`、`kz.ci`、`xyz.ci`、`pvf.cc`、`fs.kg`、`bg5.net`、`is-a.si`、`fj.kg`、`xwx.me` 无限查询；当前还没有用户注册、用户配额和管理员用户管理。
+- 登录后可对 `loc.cc`、`kz.ci`、`xyz.ci`、`pvf.cc`、`fs.kg`、`bg5.net`、`is-a.si`、`fj.kg`、`xwx.me`、`wwxx.uk` 无限查询；当前还没有用户注册、用户配额和管理员用户管理。
 
 查询结果只表示服务商当前返回的注册库状态，最终注册资格、价格和注册成功与否仍以服务商页面为准。
 
-关于位数：PublicFreeSuffix（s.eus）三个区规则不同——`fs.kg` 只允许 4 位（仅扫描流行四字母词表 `scanner/words4.txt`）、`bg5.net` 允许 2 位和 3 位（二字母全量 + 流行三字母）、`is-a.si` 只允许 3 位（仅扫描流行三字母）。Yunamo（`loc.cc`）支持 3 位及以上，推荐并扫描流行三字母 + 流行四字母。DNSHE 三个区、freedns.my 三个区、fj.kg 和 xwx.me 均扫描二字母全量 + 流行三字母（741 词，`scanner/words3.txt`）。
+关于位数：PublicFreeSuffix（s.eus）三个区规则不同——`fs.kg` 只允许 4 位（仅扫描流行四字母词表 `scanner/words4.txt`）、`bg5.net` 允许 2 位和 3 位（二字母全量 + 流行三字母）、`is-a.si` 只允许 3 位（仅扫描流行三字母）。Yunamo（`loc.cc`）支持 3 位及以上，推荐并扫描流行三字母 + 流行四字母。DNS WWXX（`wwxx.uk`）只开放三位和四位，使用公开 availability API 扫描；DNSHE 三个区、freedns.my 三个区、fj.kg 和 xwx.me 仍扫描二字母全量 + 流行三字母（741 词，`scanner/words3.txt`）。
 
 ## 目录
 
 ```
-index.html                  总览：6 家服务商卡片 + 各区空闲数
+index.html                  总览：7 家服务商卡片 + 各区空闲数
 providers/freedns.html      freedns.my 三区
 providers/dnshe.html        DNSHE 三区
 providers/pfs.html          PublicFreeSuffix 三区
 providers/fjkg.html         fj.kg
 providers/furrydns.html     xwx.me
 providers/yunamo.html       loc.cc
+providers/wwxx.html         wwxx.uk
 assets/style.css            样式（仿 FreeDNS 雷达 Space：浅绿底、白卡、绿大数字、绿描边芯片）
 assets/radar.js             前端逻辑（读 data/snapshot.json 渲染）
 functions/api/check.js      Pages Function：Yunamo / freedns.my 单域名查询适配器
@@ -83,6 +87,7 @@ scanner/scan.mjs            扫描器（Node，无依赖）
 scanner/zones.json          区配置 + 标准保留词
 scanner/words3.txt          流行三字母词表（741 词）
 scanner/words4.txt          流行四字母词表（fs.kg 专用）
+scanner/out/results-wwxx.uk.json  wwxx.uk API 扫描原始结果
 scanner/fetch_freedns.py    重抓 freedns.my 公开名单
 scanner/update.sh           一键重扫
 wrangler.toml               Cloudflare Pages 项目配置
@@ -92,7 +97,7 @@ wrangler.toml               Cloudflare Pages 项目配置
 ## 本地重扫
 
 ```bash
-bash scanner/update.sh        # 全量 12 区；启用 A+NS 交叉验证后耗时更长（本机出口限速约 10 次/秒）
+bash scanner/update.sh        # 全量 13 区；启用 A+NS 交叉验证后耗时更长（本机出口限速约 10 次/秒）
 node scanner/scan.mjs fj.kg   # 只扫一个区
 ```
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — DNS WWXX support
+
+- Added the DNS WWXX provider and `wwxx.uk` provider page.
+- Added three-letter and four-letter recommendations; two-letter names are intentionally excluded.
+- Added public availability API checks through `https://dns.wwxx.uk/api/check` without using the registration endpoint.
+- Added WWXX support to the admin query selector, permanent registered-domain overrides and the overview navigation.
+- WWXX scheduled scanning uses the provider availability API because the zone returns wildcard-like DNS responses.
+
 ## v1.0.0 — Stable baseline
 
 This is the first stable release of Short Domain Radar. The Git tag points to the last code commit of the stable feature set; deployment secrets and Cloudflare KV data live outside Git and must be preserved separately when rolling back.

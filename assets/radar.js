@@ -17,8 +17,9 @@
     fjkg: { name: 'nic.fj.kg（Zerexa）', page: 'providers/fjkg.html', zones: ['fj.kg'] },
     furrydns: { name: 'FurryDNS（TransFur.io）', page: 'providers/furrydns.html', zones: ['xwx.me'] },
     yunamo: { name: 'Yunamo（NodeLoc）', page: 'providers/yunamo.html', zones: ['loc.cc'] },
+    wwxx: { name: 'DNS WWXX', page: 'providers/wwxx.html', zones: ['wwxx.uk'] },
   };
-  var PROVIDER_ORDER = ['freedns', 'dnshe', 'pfs', 'fjkg', 'furrydns', 'yunamo'];
+  var PROVIDER_ORDER = ['freedns', 'dnshe', 'pfs', 'fjkg', 'furrydns', 'yunamo', 'wwxx'];
 
   var cfg = window.RADAR || {};
   var snapshot = null;
@@ -155,7 +156,7 @@
       return;
     }
     box.className = '';
-    // Keep all five providers / nine zones in the overview, including loc.cc.
+    // Keep all seven providers / thirteen zones in the overview, including loc.cc and wwxx.uk.
     PROVIDER_ORDER.forEach(function (id) {
       var p = PROVIDERS[id];
       p.zones.forEach(function (zone) {
@@ -443,10 +444,12 @@
           var data = reply.data;
           var text = data.status === 'available'
             ? '✓ ' + data.domain + '：服务商当前返回可注册'
-            : '✕ ' + data.domain + '：服务商当前返回已注册';
+            : data.status === 'unavailable'
+              ? '⚠ ' + data.domain + '：服务商当前返回不可申请'
+              : '✕ ' + data.domain + '：服务商当前返回已注册';
           if (data.remaining !== null && data.remaining !== undefined) text += '（今日剩余 ' + data.remaining + ' 次）';
           resultBox.textContent = text;
-          resultBox.className = 'query-result ' + (data.status === 'available' ? 'available' : 'taken');
+          resultBox.className = 'query-result ' + (data.status === 'available' ? 'available' : data.status === 'unavailable' ? 'error' : 'taken');
           if (data.officialUrl) {
             var link = document.createElement('a');
             link.href = data.officialUrl;

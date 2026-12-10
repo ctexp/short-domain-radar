@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNS WWXX — 短域名雷达</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="brand-link">
+      <svg class="brand-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/><circle cx="12" cy="12" r="2"/></svg>
+      <span>短域名<span class="brand-suffix"> · Radar</span></span>
+    </a>
+    <nav class="header-nav" aria-label="主导航">
+      <a href="../index.html" class="nav-pill">总览</a>
+      <a href="freedns.html" class="nav-pill">freedns.my</a>
+      <a href="dnshe.html" class="nav-pill">DNSHE</a>
+      <a href="pfs.html" class="nav-pill">PublicFreeSuffix</a>
+      <a href="fjkg.html" class="nav-pill">Zerexa</a>
+      <a href="furrydns.html" class="nav-pill">FurryDNS</a>
+      <a href="yunamo.html" class="nav-pill">Yunamo</a>
+      <a href="wwxx.html" class="nav-pill active">DNS WWXX</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap">
+  <nav class="breadcrumb"><a href="../index.html">← 返回总览</a></nav>
+  <h1>DNS WWXX</h1>
+  <p class="sub">wwxx.uk　上次扫描：<b id="scannedAt">加载中…</b></p>
+
+  <div id="zoneCards" class="cards" style="margin-bottom:16px"></div>
+
+  <div class="card">
+    <h2>服务商介绍</h2>
+    <dl class="kv">
+      <dt>运营方</dt><dd>DNS WWXX</dd>
+      <dt>网站地址</dt><dd><a href="https://dns.wwxx.uk/" target="_blank" rel="noopener">https://dns.wwxx.uk/</a></dd>
+      <dt>支持范围</dt><dd>本站支持三位和四位名称；暂不开放二位名称。</dd>
+      <dt>查询接口</dt><dd>首页提供公开可用性接口，无需登录或 API Key。</dd>
+      <dt>WHOIS 说明</dt><dd>当前公开接口是注册可用性检查，不返回完整 WHOIS 联系人或注册时间详情。</dd>
+    </dl>
+  </div>
+
+  <div class="card">
+    <h2>直接查询注册库</h2>
+    <p class="small">输入完整域名或前缀，查询 WWXX 公开可用性接口。匿名用户每天 3 次。</p>
+    <form id="queryForm" class="domain-query">
+      <input id="queryInput" type="text" placeholder="例如 example 或 example.wwxx.uk" autocomplete="off" required>
+      <select id="queryZone" aria-label="选择后缀"><option value="wwxx.uk">.wwxx.uk</option></select>
+      <button type="submit" class="btn-primary">查询状态</button>
+    </form>
+    <div id="queryResult" class="query-result" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="card">
+    <h2>精选</h2>
+    <div id="featuredBody" class="empty">加载中…</div>
+  </div>
+
+  <input id="search" class="search" type="text" placeholder="输入字母，如 app、dev、one…" autocomplete="off">
+
+  <div class="card" id="card3">
+    <h2 class="section-title">可注册的流行三字母 <span id="count3" class="muted"></span></h2>
+    <div id="list3" class="chips">加载中…</div>
+  </div>
+
+  <div class="card" id="card4">
+    <h2 class="section-title">可注册的流行四字母 <span id="count4" class="muted"></span></h2>
+    <div id="list4" class="chips">加载中…</div>
+  </div>
+
+  <div class="card">
+    <h2>未核实</h2>
+    <p class="small">DNS 查询返回不确定结果的名称不会列为可用，需使用上方服务商接口再次确认。</p>
+    <div id="unknownsBody" class="empty">加载中…</div>
+  </div>
+
+  <div class="card">
+    <h2>判断方法</h2>
+    <p class="muted">定时扫描使用 Cloudflare 与 Google DoH 对 A、NS 记录进行交叉验证，仅一致返回 NXDOMAIN 才作为 DNS 候选；用户主动查询时调用 DNS WWXX 公开 `/api/check` 接口。查询结果仅代表服务商当前返回状态，最终以官方注册流程为准。</p>
+  </div>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script>
+window.RADAR = { mode: 'provider', provider: 'wwxx', zones: ['wwxx.uk'], snapshotPath: '../data/snapshot.json', query: { zones: ['wwxx.uk'] }, verification: { mode: 'provider-api', method: 'WWXX availability API', url: 'https://dns.wwxx.uk/', label: '打开 DNS WWXX 官方页面 ↗' } };
+</script>
+<script src="../assets/radar.js"></script>
+</body>
+</html>
