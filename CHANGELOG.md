@@ -1,0 +1,66 @@
+# Changelog
+
+## v1.0.0 — Stable baseline
+
+This is the first stable release of Short Domain Radar. The Git tag points to the last code commit of the stable feature set; deployment secrets and Cloudflare KV data live outside Git and must be preserved separately when rolling back.
+
+### Product scope
+
+- Static radar for 12 free/public suffix zones across six providers.
+- Daily DNS-based scanning using Cloudflare and Google DoH cross-checks for A and NS records.
+- Provider pages with zone counts, featured names, search filtering, changes, unknown results and registration guidance.
+- Copyable full domain names and official provider verification links.
+
+### On-demand WHOIS / registration checks
+
+The Pages Function at `functions/api/check.js` normalizes provider responses into `available`, `registered` or an upstream/unknown error:
+
+- Yunamo: `loc.cc`, public WHOIS API.
+- freedns.my: `kz.ci`, `xyz.ci`, `pvf.cc`, official WHOIS page parsing.
+- PublicFreeSuffix / SEUS: `fs.kg`, `bg5.net`, `is-a.si`, public WHOIS JSON API.
+- Zerexa: `fj.kg`, public WHOIS JSON API.
+- FurryDNS: `xwx.me`, its public WHOIS lookup function.
+- DNSHE: remains an official-page entry only. Its documented API currently requires API Key + Secret in the real environment, so no credentials are stored in this project.
+
+WHOIS responses are reduced to status information. Registration contact details are not returned to the frontend or stored by the radar.
+
+### Permanent registered-domain exclusion
+
+- A provider response that explicitly confirms `registered` writes `domain-status:<fqdn>` to `DOMAIN_OVERRIDES`.
+- The record is permanent and hides the domain from featured names, available lists and overview counts, even after a later daily snapshot refresh.
+- An explicit later `available` response removes the override.
+- Timeouts, rate limits and unknown responses never change recommendation status.
+- Legacy 24-hour override records are migrated to permanent records by `/api/overrides`; the v1.0.0 migration was also applied to the remote KV namespace.
+
+### Anonymous quota and administrator
+
+- Anonymous users receive three queries per IP per UTC day.
+- Identical results are cached for 60 seconds and do not consume another query.
+- `QUERY_LIMITS` KV makes quota state shared across Worker instances.
+- `/admin` provides the fixed `admin` account with an `ADMIN_PASSWORD` Secret.
+- Admin sessions use signed HttpOnly cookies and bypass anonymous query limits.
+- The admin page currently provides unlimited checks for the supported WHOIS zones; user registration and per-user quota management are intentionally out of scope for v1.0.0.
+
+### Required Cloudflare configuration
+
+- Pages Functions are under `functions/`.
+- Secret: `ADMIN_PASSWORD`.
+- KV binding: `DOMAIN_OVERRIDES`.
+- KV binding: `QUERY_LIMITS`.
+- `.dev.vars` is local-only and ignored by Git.
+
+### Known limitations
+
+- freedns.my can rate-limit Cloudflare's shared outbound Worker IP. The UI now explains this and links to official WHOIS instead of presenting it as a domain status.
+- FurryDNS support currently covers `xwx.me`; other FurryDNS suffixes are not included in the radar's supported-zone list.
+- SEUS and Zerexa official pages do not accept a reliable prefilled-domain URL, so their official fallback links open the query page without auto-filling.
+
+### Rollback
+
+```bash
+git fetch origin
+git checkout v1.0.0
+npx wrangler pages deploy . --project-name short-domain-radar
+```
+
+Rolling back code does not roll back `DOMAIN_OVERRIDES` or `QUERY_LIMITS`. Treat KV state as separately managed production data.
