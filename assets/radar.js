@@ -506,6 +506,78 @@
     });
   }
 
+  function initNameSearch() {
+    var form = el('nameSearchForm');
+    var input = el('nameSearchInput');
+    var resultBox = el('nameSearchResult');
+    if (!form || !input || !resultBox) return;
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var name = input.value.trim().toLowerCase();
+      if (!name) return;
+      resultBox.textContent = '正在查询所有支持的后缀…';
+      resultBox.className = 'name-search-results loading';
+      fetch('/api/search-name', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ name: name }),
+      })
+        .then(function (response) {
+          return response.json().then(function (data) { return { ok: response.ok, status: response.status, data: data }; });
+        })
+        .then(function (reply) {
+          if (!reply.ok) {
+            resultBox.textContent = reply.data.error || '跨后缀查询失败，请稍后重试。';
+            resultBox.className = 'name-search-results error';
+            return;
+          }
+          resultBox.textContent = '';
+          resultBox.className = 'name-search-results';
+          var header = document.createElement('div');
+          header.className = 'name-search-summary';
+          header.textContent = reply.data.name + ' 的跨后缀查询结果';
+          if (reply.data.remaining !== null && reply.data.remaining !== undefined) header.textContent += '（今日剩余 ' + reply.data.remaining + ' 次）';
+          resultBox.appendChild(header);
+          (reply.data.results || []).forEach(function (item) {
+            var row = document.createElement('div');
+            row.className = 'name-search-row ' + item.status;
+            var main = document.createElement('div');
+            main.className = 'name-search-domain';
+            main.textContent = item.domain;
+            var meta = document.createElement('div');
+            meta.className = 'name-search-meta';
+            meta.textContent = item.providerName + ' · ' + (item.message || '');
+            row.appendChild(main);
+            row.appendChild(meta);
+            var actions = document.createElement('div');
+            actions.className = 'name-search-actions';
+            if (item.status === 'available' && item.registerUrl) {
+              var register = document.createElement('a');
+              register.href = item.registerUrl;
+              register.target = '_blank';
+              register.rel = 'noopener';
+              register.textContent = '立即注册 ↗';
+              actions.appendChild(register);
+            } else if (item.officialUrl) {
+              var verify = document.createElement('a');
+              verify.href = item.officialUrl;
+              verify.target = '_blank';
+              verify.rel = 'noopener';
+              verify.textContent = item.status === 'manual' ? '打开官方查询 ↗' : '官方复核 ↗';
+              actions.appendChild(verify);
+            }
+            if (actions.children.length) row.appendChild(actions);
+            resultBox.appendChild(row);
+          });
+        })
+        .catch(function () {
+          resultBox.textContent = '跨后缀查询服务暂时不可用，请稍后重试。';
+          resultBox.className = 'name-search-results error';
+        });
+    });
+  }
+
   function renderProvider() {
     var scanned = el('scannedAt');
     if (scanned) scanned.textContent = fmtTime(snapshot.scannedAt);
@@ -539,6 +611,7 @@
         repaint();
         initDomainQuery();
         initOfficialQuery();
+        initNameSearch();
         loadOverrides().then(repaint);
       })
       .catch(function () {
@@ -554,6 +627,7 @@
         repaint();
         initDomainQuery();
         initOfficialQuery();
+        initNameSearch();
         loadOverrides().then(repaint);
       });
   }

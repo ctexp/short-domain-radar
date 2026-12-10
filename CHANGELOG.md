@@ -7,6 +7,7 @@
 - Added public availability API checks through `https://dns.wwxx.uk/api/check` without using the registration endpoint.
 - Added WWXX support to the admin query selector, permanent registered-domain overrides and the overview navigation.
 - WWXX scheduled scanning uses the provider availability API because the zone returns wildcard-like DNS responses.
+- Added cross-suffix name search on the homepage; one search consumes one anonymous quota unit and returns partial results when a provider fails.
 
 ## v1.0.0 — Stable baseline
 

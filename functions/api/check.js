@@ -1,13 +1,14 @@
 import { isAdmin } from '../_lib/admin-auth.js';
 import { memoryOverrides } from '../_lib/overrides.js';
 
-const PROVIDERS = {
-  yunamo: { name: 'Yunamo', zones: ['loc.cc'], officialUrl: 'https://yunamo.com/' },
-  freedns: { name: 'freedns.my', zones: ['kz.ci', 'xyz.ci', 'pvf.cc'], officialUrl: 'https://freedns.my/whois.php' },
-  seus: { name: 'PublicFreeSuffix', zones: ['fs.kg', 'bg5.net', 'is-a.si'], officialUrl: 'https://s.eus/zh/whois' },
-  zerexa: { name: 'Zerexa', zones: ['fj.kg'], officialUrl: 'https://nic.fj.kg/api' },
-  furrydns: { name: 'FurryDNS', zones: ['xwx.me'], officialUrl: 'https://www.furrydns.com/whois/' },
-  wwxx: { name: 'DNS WWXX', zones: ['wwxx.uk'], officialUrl: 'https://dns.wwxx.uk/' },
+export const PROVIDERS = {
+  yunamo: { name: 'Yunamo', zones: ['loc.cc'], officialUrl: 'https://yunamo.com/', registerUrl: 'https://yunamo.com/' },
+  freedns: { name: 'freedns.my', zones: ['kz.ci', 'xyz.ci', 'pvf.cc'], officialUrl: 'https://freedns.my/whois.php', registerUrl: 'https://freedns.my/account/new-domain.php' },
+  seus: { name: 'PublicFreeSuffix', zones: ['fs.kg', 'bg5.net', 'is-a.si'], officialUrl: 'https://s.eus/zh/whois', registerUrl: 'https://s.eus/' },
+  zerexa: { name: 'Zerexa', zones: ['fj.kg'], officialUrl: 'https://nic.fj.kg/api', registerUrl: 'https://nic.fj.kg/' },
+  furrydns: { name: 'FurryDNS', zones: ['xwx.me'], officialUrl: 'https://www.furrydns.com/whois/', registerUrl: 'https://www.furrydns.com/' },
+  wwxx: { name: 'DNS WWXX', zones: ['wwxx.uk'], officialUrl: 'https://dns.wwxx.uk/', registerUrl: 'https://dns.wwxx.uk/' },
+  dnshe: { name: 'DNSHE', zones: ['bbroot.com', 'l.cd', 'bot.cd'], officialUrl: 'https://dnshe.com/', registerUrl: 'https://dnshe.com/' },
 };
 
 const DAILY_ANONYMOUS_LIMIT = 3;
@@ -38,7 +39,7 @@ function isValidDomain(domain, zone) {
 }
 
 function result(provider, domain, status, extra = {}) {
-  return { provider, domain, status, officialUrl: officialUrl(provider, domain), checkedAt: new Date().toISOString(), ...extra };
+  return { provider, domain, status, officialUrl: officialUrl(provider, domain), registerUrl: PROVIDERS[provider].registerUrl, checkedAt: new Date().toISOString(), ...extra };
 }
 
 function officialUrl(provider, domain) {
@@ -57,7 +58,7 @@ function pruneMemory() {
   for (const [key, item] of memoryOverrides) if (item.expiresAt && item.expiresAt <= now) memoryOverrides.delete(key);
 }
 
-async function saveOverride(env, domain, provider, status) {
+export async function saveOverride(env, domain, provider, status) {
   const key = `domain-status:${domain}`;
   if (status === 'available') {
     memoryOverrides.delete(key);
@@ -70,7 +71,7 @@ async function saveOverride(env, domain, provider, status) {
   if (env.DOMAIN_OVERRIDES) await env.DOMAIN_OVERRIDES.put(key, JSON.stringify(value));
 }
 
-async function consumeQuota(env, request) {
+export async function consumeQuota(env, request) {
   const ip = (request.headers.get('CF-Connecting-IP') || request.headers.get('x-forwarded-for') || 'anonymous').split(',')[0].trim();
   const day = new Date().toISOString().slice(0, 10);
   const key = `domain-check:${day}:${ip}`;
@@ -165,6 +166,16 @@ async function queryWwxx(domain) {
   throw new Error('WWXX 返回了无法识别的查询状态');
 }
 
+export async function queryProvider(provider, domain) {
+  if (provider === 'yunamo') return queryYunamo(domain);
+  if (provider === 'freedns') return queryFreeDns(domain);
+  if (provider === 'seus') return querySeus(domain);
+  if (provider === 'zerexa') return queryZerexa(domain);
+  if (provider === 'furrydns') return queryFurryDns(domain);
+  if (provider === 'wwxx') return queryWwxx(domain);
+  throw new Error('provider has no automated query adapter');
+}
+
 export async function onRequestPost({ request, env }) {
   pruneMemory();
   let payload;
@@ -184,17 +195,7 @@ export async function onRequestPost({ request, env }) {
   if (!quota.allowed) return json({ error: '匿名查询次数已用完，请明天再试。', remaining: 0 }, 429, { 'retry-after': '86400' });
 
   try {
-    const value = provider === 'yunamo'
-      ? await queryYunamo(domain)
-      : provider === 'freedns'
-        ? await queryFreeDns(domain)
-        : provider === 'seus'
-          ? await querySeus(domain)
-          : provider === 'zerexa'
-            ? await queryZerexa(domain)
-          : provider === 'furrydns'
-            ? await queryFurryDns(domain)
-            : await queryWwxx(domain);
+    const value = await queryProvider(provider, domain);
     await saveOverride(env, domain, provider, value.status);
     memoryCache.set(key, { value, expiresAt: Date.now() + MEMORY_TTL_MS });
     return json({ ...value, remaining: quota.remaining, admin });

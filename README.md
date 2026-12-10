@@ -54,6 +54,12 @@ Zerexa 和 DNS WWXX 的定时扫描会调用各自公开 availability API，只�
 - 如果配置 Cloudflare KV 绑定 `QUERY_LIMITS`，每日配额会持久化；配置 `DOMAIN_OVERRIDES` 后，WHOIS 覆盖状态会在多个 Worker 实例和用户之间共享。未配置时两者使用 Worker 实例内存回退，适合 MVP，不适合高流量长期运行。
 - DNSHE、PublicFreeSuffix、Zerexa 和 FurryDNS 详情页提供官方查询入口：输入前缀后会复制完整域名并打开对应官方页面，由用户在官方页面提交查询。
 
+## 靓词跨后缀搜索
+
+首页提供“靓词跨后缀搜索”：输入一个单标签名称后，后端会受控查询当前支持的 13 个区，并按可注册、需官方查询、未知/限流和已注册状态返回结果。一次跨后缀搜索只消耗一次匿名查询额度；某个服务商失败不会阻断其他后缀结果。
+
+DNSHE 因实际接口要求 API Key + Secret，跨后缀结果会标记为“需官方查询”，不会伪造自动状态。可注册结果带服务商注册入口，最终注册资格仍以官方页面为准。
+
 ## 管理员入口
 
 管理员入口为 `/admin.html`，账号固定为 `admin`，密码不写入仓库：
@@ -79,7 +85,8 @@ providers/yunamo.html       loc.cc
 providers/wwxx.html         wwxx.uk
 assets/style.css            样式（仿 FreeDNS 雷达 Space：浅绿底、白卡、绿大数字、绿描边芯片）
 assets/radar.js             前端逻辑（读 data/snapshot.json 渲染）
-functions/api/check.js      Pages Function：Yunamo / freedns.my 单域名查询适配器
+functions/api/check.js      Pages Function：单域名查询适配器
+functions/api/search-name.js Pages Function：靓词跨后缀搜索
 data/snapshot.json           当前快照（扫描生成）
 data/freedns-domains.json    freedns.my 公开名单（抓取生成）
 data/pfs-reserved-words.txt  PFS 官方保留词表（抓取）

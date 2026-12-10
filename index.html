@@ -40,6 +40,16 @@
     <p class="sub">每天扫描一次，找出 13 个免费后缀下还没被注册的短域名（按各区规则扫描二至四字母）。上次扫描：<b id="scannedAt">加载中…</b></p>
   </section>
 
+  <section class="card name-search-card">
+    <h2>靓词跨后缀搜索</h2>
+    <p class="small">输入一个你喜欢的词，系统会查询当前支持的所有后缀，并列出可注册结果。一次搜索计为一次匿名查询。</p>
+    <form id="nameSearchForm" class="domain-query">
+      <input id="nameSearchInput" type="text" placeholder="例如 neo、example、myapp" autocomplete="off" required>
+      <button type="submit" class="btn-primary">跨后缀搜索</button>
+    </form>
+    <div id="nameSearchResult" class="name-search-results" role="status" aria-live="polite"></div>
+  </section>
+
   <div id="providerCards" class="cards"></div>
 
   <section class="card">

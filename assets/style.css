@@ -452,6 +452,34 @@ h3:first-child {
 .query-result.error, .query-result.limit { color: var(--amber); }
 .query-result.loading { color: var(--text-muted); }
 
+.name-search-card { margin-top: 20px; }
+.name-search-results { margin-top: 14px; display: grid; gap: 8px; }
+.name-search-results.loading, .name-search-results.error { color: var(--text-muted); min-height: 24px; }
+.name-search-results.error { color: var(--amber); }
+.name-search-summary { color: var(--text-secondary); font-size: .86rem; margin-bottom: 2px; }
+.name-search-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) minmax(180px, 1.5fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .62);
+}
+.name-search-row.available { border-color: var(--accent-border); background: var(--accent-soft); }
+.name-search-row.registered { opacity: .65; }
+.name-search-row.manual, .name-search-row.unknown, .name-search-row.unavailable { border-color: rgba(245, 158, 11, .28); }
+.name-search-domain { font-family: var(--font-mono); font-weight: 600; }
+.name-search-meta { color: var(--text-muted); font-size: .8rem; }
+.name-search-actions { white-space: nowrap; font-size: .82rem; }
+.name-search-actions a { color: var(--accent); }
+
+@media (max-width: 680px) {
+  .name-search-row { grid-template-columns: 1fr; gap: 4px; }
+  .name-search-actions { margin-top: 4px; }
+}
+
 /* Domain Chips */
 .chips {
   display: flex;
