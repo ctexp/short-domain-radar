@@ -146,7 +146,43 @@
   function renderFeaturedPage() {
     var scanned = el('scannedAt');
     if (scanned) scanned.textContent = fmtTime(snapshot.scannedAt);
+    renderChangeBanner();
     renderOverviewFeatured();
+  }
+
+  function renderChangeBanner() {
+    var banner = el('change-banner');
+    var textBox = el('change-banner-text');
+    if (!banner || !textBox) return;
+    var events = [];
+    var providerForZone = {};
+    PROVIDER_ORDER.forEach(function (id) { PROVIDERS[id].zones.forEach(function (zone) { providerForZone[zone] = PROVIDERS[id].name; }); });
+    Object.entries(snapshot.changes || {}).forEach(function (entry) {
+      var zone = entry[0], change = entry[1] || {};
+      [2, 3, 4].forEach(function (len) {
+        var taken = change['newlyTaken' + len] || [];
+        var freed = change['newlyFreed' + len] || [];
+        taken.slice(0, 5).forEach(function (label) { events.push({ type: 'taken', text: label + '.' + zone + ' 已被注册' }); });
+        freed.slice(0, 5).forEach(function (label) { events.push({ type: 'freed', text: label + '.' + zone + ' 已释放，可注册' }); });
+        if (taken.length > 5) events.push({ type: 'taken', text: zone + '（' + providerForZone[zone] + '）本轮还有 ' + (taken.length - 5) + ' 个域名变为已注册' });
+        if (freed.length > 5) events.push({ type: 'freed', text: zone + '（' + providerForZone[zone] + '）本轮释放 ' + freed.length + ' 个可注册域名' });
+      });
+    });
+    if (!events.length) {
+      textBox.textContent = '最近一次扫描暂无注册状态变化。';
+      banner.className = 'change-banner';
+      return;
+    }
+    var index = 0;
+    function show() {
+      var event = events[index % events.length];
+      textBox.textContent = event.text;
+      banner.className = 'change-banner ' + event.type;
+      index++;
+    }
+    show();
+    clearInterval(banner._timer);
+    banner._timer = setInterval(show, 4200);
   }
 
   function renderOverviewFeatured() {

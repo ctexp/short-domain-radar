@@ -40,7 +40,7 @@ Zerexa 和 DNS WWXX 的定时扫描会调用各自公开 availability API，只�
 
 ## 直接查询注册库
 
-首页提供跨后缀搜索，精选推荐已拆分为独立的 `featured.html` 页面；各 provider 详情页提供统一查询表单或官方查询入口：
+首页提供跨后缀搜索，精选推荐已拆分为独立的 `featured.html` 页面；精选页顶部会轮播展示最近一次扫描中“已被注册”和“已释放、可注册”的变化；各 provider 详情页提供统一查询表单或官方查询入口：
 
 - Yunamo：通过公开 `/api/public/whois/{domain}` 查询 `loc.cc`。
 - freedns.my：通过官方 `whois.php?domain=...` 查询，并统一支持 `kz.ci`、`xyz.ci`、`pvf.cc`。
