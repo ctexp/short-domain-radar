@@ -1,4 +1,142 @@
 {
+  "kz.ci": {
+    "lengths": [
+      2,
+      3
+    ],
+    "free2": 334,
+    "taken2": 342,
+    "free3": 589,
+    "taken3": 152,
+    "unknown": 0,
+    "unknowns": []
+  },
+  "pvf.cc": {
+    "lengths": [
+      2,
+      3
+    ],
+    "free2": 497,
+    "taken2": 179,
+    "free3": 653,
+    "taken3": 88,
+    "unknown": 0,
+    "unknowns": []
+  },
+  "xyz.ci": {
+    "lengths": [
+      2,
+      3
+    ],
+    "free2": 458,
+    "taken2": 218,
+    "free3": 612,
+    "taken3": 129,
+    "unknown": 0,
+    "unknowns": []
+  },
+  "bbroot.com": {
+    "lengths": [
+      2,
+      3
+    ],
+    "free2": 437,
+    "taken2": 239,
+    "free3": 628,
+    "taken3": 113,
+    "unknown": 0,
+    "unknowns": []
+  },
+  "l.cd": {
+    "lengths": [
+      2,
+      3
+    ],
+    "free2": 508,
+    "taken2": 168,
+    "free3": 579,
+    "taken3": 162,
+    "unknown": 0,
+    "unknowns": []
+  },
+  "bot.cd": {
+    "lengths": [
+      2,
+      3
+    ],
+    "free2": 351,
+    "taken2": 325,
+    "free3": 593,
+    "taken3": 148,
+    "unknown": 0,
+    "unknowns": []
+  },
+  "fs.kg": {
+    "lengths": [
+      4
+    ],
+    "free4": 1800,
+    "taken4": 73,
+    "unknown": 0,
+    "unknowns": []
+  },
+  "bg5.net": {
+    "lengths": [
+      2,
+      3
+    ],
+    "free2": 669,
+    "taken2": 7,
+    "free3": 716,
+    "taken3": 25,
+    "unknown": 0,
+    "unknowns": []
+  },
+  "is-a.si": {
+    "lengths": [
+      3
+    ],
+    "free3": 717,
+    "taken3": 24,
+    "unknown": 0,
+    "unknowns": []
+  },
+  "fj.kg": {
+    "lengths": [
+      2,
+      3
+    ],
+    "free2": 348,
+    "taken2": 328,
+    "free3": 644,
+    "taken3": 97,
+    "unknown": 0,
+    "unknowns": []
+  },
+  "xwx.me": {
+    "lengths": [
+      2,
+      3
+    ],
+    "free2": 464,
+    "taken2": 212,
+    "free3": 643,
+    "taken3": 98,
+    "unknown": 0,
+    "unknowns": []
+  },
+  "loc.cc": {
+    "lengths": [
+      3,
+      4
+    ],
+    "free3": 297,
+    "taken3": 444,
+    "free4": 1460,
+    "taken4": 413,
+    "unknown": 0,
+    "unknowns": []
+  },
   "wwxx.uk": {
     "lengths": [
       3,
