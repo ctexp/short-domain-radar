@@ -1,0 +1,67 @@
+# 更新日志
+
+## v1.0.0 — 第一个稳定版本
+
+这是短域名雷达的第一个稳定版本。Git 标签指向稳定功能代码；Cloudflare Secret 和 KV 数据属于部署环境，需要在代码回滚时单独保留和管理。
+
+### 产品范围
+
+- 覆盖 6 家服务商、12 个免费/公共后缀区。
+- 每日使用 Cloudflare DoH 与 Google DoH 对 A、NS 记录进行交叉验证。
+- 每个服务商页面提供区统计、精选域名、搜索过滤、变化记录、未核实结果和注册说明。
+- 支持复制完整域名，并提供官方核验入口。
+
+### 按需 WHOIS / 注册状态查询
+
+Pages Function：`functions/api/check.js` 会把各服务商返回统一为“可注册”“已注册”或“服务商异常/未知”：
+
+- Yunamo：支持 `loc.cc`，使用公开 WHOIS API。
+- freedns.my：支持 `kz.ci`、`xyz.ci`、`pvf.cc`，调用官方 WHOIS 页面。
+- PublicFreeSuffix / SEUS：支持 `fs.kg`、`bg5.net`、`is-a.si`，调用公开 WHOIS JSON API。
+- Zerexa：支持 `fj.kg`，调用公开 WHOIS JSON API。
+- FurryDNS：支持 `xwx.me`，调用其公开 WHOIS 查询函数。
+- DNSHE：目前只保留官方查询入口。虽然文档提供 API，但实际环境要求 API Key + Secret，因此项目不保存 DNSHE 密钥。
+
+WHOIS 结果只返回状态信息，不向前端展示或保存注册人姓名、电话、地址等联系信息。
+
+### 永久排除已注册域名
+
+- 服务商明确返回“已注册”后，将写入 `domain-status:<完整域名>` 到 `DOMAIN_OVERRIDES`。
+- 记录永久有效，会从精选列表、可用域名列表和总览统计中隐藏，即使第二天重新生成扫描快照也不会重新出现。
+- 之后明确查询为“可注册”时，才会删除该排除记录。
+- 超时、限流或未知结果不会修改推荐状态。
+- 旧的 24 小时覆盖记录已迁移为永久记录，远程 KV 中的 19 条记录均已完成迁移。
+
+### 匿名配额与超级管理员
+
+- 匿名用户按公网 IP + UTC 日期计算，每天最多查询 3 次。
+- 相同域名的查询结果缓存 60 秒，缓存命中不重复消耗次数。
+- 绑定 `QUERY_LIMITS` KV 后，额度会在多个 Worker 实例之间共享。
+- `/admin` 提供固定的 `admin` 账号，密码通过 `ADMIN_PASSWORD` Secret 配置。
+- 管理员使用签名 HttpOnly Cookie 登录，不受匿名查询次数限制。
+- v1.0.0 暂不包含用户注册、用户配额和管理员用户管理。
+
+### Cloudflare 配置
+
+- Pages Function 位于 `functions/` 目录。
+- Secret：`ADMIN_PASSWORD`。
+- KV 绑定：`DOMAIN_OVERRIDES`。
+- KV 绑定：`QUERY_LIMITS`。
+- `.dev.vars` 仅用于本地开发，已被 Git 忽略。
+
+### 已知限制
+
+- freedns.my 可能限制 Cloudflare Worker 的共享出口 IP。页面会明确提示上游限流，并提供官方 WHOIS 链接，不会把异常误判为可用或已注册。
+- FurryDNS 当前只接入 `xwx.me`，其他 FurryDNS 后缀暂未加入雷达支持列表。
+- SEUS 和 Zerexa 的官方页面目前不支持可靠的预填域名 URL，因此官方复核链接会打开查询页，用户需要手动粘贴域名。
+- `net.fly` 等 FurryDNS 其他后缀不属于当前雷达支持范围；FurryDNS 测试应使用 `xwx.me`。
+
+### 回滚方式
+
+```bash
+git fetch origin
+git checkout v1.0.0
+npx wrangler pages deploy . --project-name short-domain-radar
+```
+
+回滚代码不会回滚 `DOMAIN_OVERRIDES` 或 `QUERY_LIMITS`。KV 状态属于独立的生产数据，需要单独管理。
