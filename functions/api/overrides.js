@@ -20,7 +20,13 @@ export async function onRequestGet({ request, env }) {
     const listed = await env.DOMAIN_OVERRIDES.list({ prefix: 'domain-status:' });
     await Promise.all(listed.keys.map(async ({ name }) => {
       const item = await env.DOMAIN_OVERRIDES.get(name, 'json');
-      if (item && (!zones.size || [...zones].some((zone) => item.domain.endsWith(`.${zone}`)))) overrides[item.domain] = item;
+      if (!item) return;
+      if (item.status === 'registered' && !item.permanent) {
+        item.permanent = true;
+        delete item.expiresAt;
+        await env.DOMAIN_OVERRIDES.put(name, JSON.stringify(item));
+      }
+      if (!zones.size || [...zones].some((zone) => item.domain.endsWith(`.${zone}`))) overrides[item.domain] = item;
     }));
   }
 
