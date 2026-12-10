@@ -497,9 +497,23 @@ h3:first-child {
 .change-banner-kicker { color: var(--text-subtle); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
 #change-banner-text { color: var(--text-primary); font-weight: 600; font-size: .9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+.change-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 18px; }
+.change-panel { min-width: 0; padding: 18px; border: 1px solid var(--border-subtle); border-radius: var(--radius); background: var(--glass-card-bg); box-shadow: var(--shadow-soft); }
+.freed-panel { border-color: var(--accent-border); background: linear-gradient(135deg, rgba(15, 118, 110, .1), rgba(255, 255, 255, .78)); }
+.taken-panel { border-color: var(--rose-border); background: linear-gradient(135deg, rgba(225, 29, 72, .06), rgba(255, 255, 255, .78)); }
+.change-panel-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.change-panel-header h2 { margin: 2px 0 0; }
+.change-panel-kicker { color: var(--text-subtle); font-size: .68rem; letter-spacing: .1em; font-weight: 700; }
+.change-count { color: var(--text-muted); font-size: .78rem; white-space: nowrap; padding-top: 4px; }
+.change-chips { display: flex; flex-wrap: wrap; gap: 7px; min-height: 34px; align-content: flex-start; }
+.change-chips.empty { color: var(--text-muted); font-size: .82rem; }
+.change-next { margin-top: 14px; border: 0; border-radius: 999px; padding: 6px 12px; color: var(--text-secondary); background: rgba(255, 255, 255, .72); font-size: .78rem; }
+.change-next:hover { background: #fff; color: var(--text-primary); }
+
 @media (max-width: 680px) {
   .name-search-row { grid-template-columns: 1fr; gap: 4px; }
   .name-search-actions { margin-top: 4px; }
+  .change-panels { grid-template-columns: 1fr; }
 }
 
 /* Domain Chips */

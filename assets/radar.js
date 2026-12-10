@@ -146,15 +146,19 @@
   function renderFeaturedPage() {
     var scanned = el('scannedAt');
     if (scanned) scanned.textContent = fmtTime(snapshot.scannedAt);
-    renderChangeBanner();
+    renderChangePanels();
     renderOverviewFeatured();
   }
 
-  function renderChangeBanner() {
-    var banner = el('change-banner');
-    var textBox = el('change-banner-text');
-    if (!banner || !textBox) return;
-    var events = [];
+  function renderChangePanels() {
+    var freedList = el('freed-list');
+    var takenList = el('taken-list');
+    if (!freedList || !takenList) return;
+    var freedCount = el('freed-count');
+    var takenCount = el('taken-count');
+    var freedNext = el('freed-next');
+    var takenNext = el('taken-next');
+    var grouped = { freed: [], taken: [] };
     var providerForZone = {};
     PROVIDER_ORDER.forEach(function (id) { PROVIDERS[id].zones.forEach(function (zone) { providerForZone[zone] = PROVIDERS[id].name; }); });
     Object.entries(snapshot.changes || {}).forEach(function (entry) {
@@ -162,27 +166,41 @@
       [2, 3, 4].forEach(function (len) {
         var taken = change['newlyTaken' + len] || [];
         var freed = change['newlyFreed' + len] || [];
-        taken.slice(0, 5).forEach(function (label) { events.push({ type: 'taken', text: label + '.' + zone + ' 已被注册' }); });
-        freed.slice(0, 5).forEach(function (label) { events.push({ type: 'freed', text: label + '.' + zone + ' 已释放，可注册' }); });
-        if (taken.length > 5) events.push({ type: 'taken', text: zone + '（' + providerForZone[zone] + '）本轮还有 ' + (taken.length - 5) + ' 个域名变为已注册' });
-        if (freed.length > 5) events.push({ type: 'freed', text: zone + '（' + providerForZone[zone] + '）本轮释放 ' + freed.length + ' 个可注册域名' });
+        taken.forEach(function (label) { grouped.taken.push({ label: label, zone: zone, provider: providerForZone[zone] }); });
+        freed.forEach(function (label) { grouped.freed.push({ label: label, zone: zone, provider: providerForZone[zone] }); });
       });
     });
-    if (!events.length) {
-      textBox.textContent = '最近一次扫描暂无注册状态变化。';
-      banner.className = 'change-banner';
-      return;
+    function sortChanges(items) {
+      return items.sort(function (a, b) { return a.label.length - b.label.length || a.label.localeCompare(b.label); });
     }
-    var index = 0;
-    function show() {
-      var event = events[index % events.length];
-      textBox.textContent = event.text;
-      banner.className = 'change-banner ' + event.type;
-      index++;
+    function setupPanel(items, listEl, countEl, nextBtn, type, emptyText) {
+      var batchSize = 10;
+      var page = 0;
+      items = sortChanges(items);
+      countEl.textContent = items.length ? '共 ' + items.length + ' 个' : '暂无变化';
+      function renderBatch() {
+        listEl.textContent = '';
+        if (!items.length) {
+          listEl.textContent = emptyText;
+          listEl.className = 'change-chips empty';
+          nextBtn.hidden = true;
+          return;
+        }
+        listEl.className = 'change-chips';
+        items.slice(page * batchSize, page * batchSize + batchSize).forEach(function (item) {
+          listEl.appendChild(chip(item.label, item.zone, type === 'taken' ? 'taken' : 'freed'));
+        });
+        nextBtn.hidden = items.length <= batchSize;
+        nextBtn.textContent = page * batchSize + batchSize < items.length ? '换一批 →' : '回到第一批 ↺';
+      }
+      nextBtn.onclick = function () {
+        page = page * batchSize + batchSize < items.length ? page + 1 : 0;
+        renderBatch();
+      };
+      renderBatch();
     }
-    show();
-    clearInterval(banner._timer);
-    banner._timer = setInterval(show, 4200);
+    setupPanel(grouped.freed, freedList, freedCount, freedNext, 'freed', '最近一次扫描没有释放的域名。');
+    setupPanel(grouped.taken, takenList, takenCount, takenNext, 'taken', '最近一次扫描没有新注册的域名。');
   }
 
   function renderOverviewFeatured() {

@@ -34,12 +34,29 @@
     <h1>精选推荐</h1>
     <p class="sub">从当前可用快照中筛选短、易记、适合项目命名的词。点击域名即可复制完整地址，注册前请再用服务商查询确认。</p>
   </section>
-  <section class="change-banner" id="change-banner" aria-live="polite">
-    <div class="change-banner-icon" aria-hidden="true">↗</div>
-    <div class="change-banner-content">
-      <div class="change-banner-kicker">最近一次扫描变化</div>
-      <div id="change-banner-text">加载中…</div>
-    </div>
+  <section class="change-panels" id="change-panels" aria-live="polite">
+    <article class="change-panel freed-panel">
+      <div class="change-panel-header">
+        <div>
+          <div class="change-panel-kicker">NEWLY RELEASED</div>
+          <h2>刚释放，可注册</h2>
+        </div>
+        <span id="freed-count" class="change-count">加载中…</span>
+      </div>
+      <div id="freed-list" class="change-chips">加载中…</div>
+      <button id="freed-next" type="button" class="change-next" hidden>换一批 →</button>
+    </article>
+    <article class="change-panel taken-panel">
+      <div class="change-panel-header">
+        <div>
+          <div class="change-panel-kicker">NEWLY REGISTERED</div>
+          <h2>最近被注册</h2>
+        </div>
+        <span id="taken-count" class="change-count">加载中…</span>
+      </div>
+      <div id="taken-list" class="change-chips">加载中…</div>
+      <button id="taken-next" type="button" class="change-next" hidden>换一批 →</button>
+    </article>
   </section>
   <section class="card">
     <h2>可直接注册的短域名</h2>
