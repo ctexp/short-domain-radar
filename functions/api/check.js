@@ -37,7 +37,12 @@ function isValidDomain(domain, zone) {
 }
 
 function result(provider, domain, status, extra = {}) {
-  return { provider, domain, status, officialUrl: PROVIDERS[provider].officialUrl, checkedAt: new Date().toISOString(), ...extra };
+  return { provider, domain, status, officialUrl: officialUrl(provider, domain), checkedAt: new Date().toISOString(), ...extra };
+}
+
+function officialUrl(provider, domain) {
+  const base = PROVIDERS[provider].officialUrl;
+  return provider === 'freedns' ? `${base}?domain=${encodeURIComponent(domain)}` : base;
 }
 
 function pruneMemory() {
@@ -183,7 +188,7 @@ export async function onRequestPost({ request, env }) {
       code: upstreamLimited ? 'provider_rate_limited' : 'provider_unavailable',
       provider,
       domain,
-      officialUrl: config.officialUrl,
+      officialUrl: officialUrl(provider, domain),
       remaining: quota.remaining,
     }, 503);
   }
