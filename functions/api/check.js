@@ -42,7 +42,10 @@ function result(provider, domain, status, extra = {}) {
 
 function officialUrl(provider, domain) {
   const base = PROVIDERS[provider].officialUrl;
-  return provider === 'freedns' ? `${base}?domain=${encodeURIComponent(domain)}` : base;
+  if (provider === 'freedns') return `${base}?domain=${encodeURIComponent(domain)}`;
+  if (provider === 'yunamo') return `https://yunamo.com/whois/${encodeURIComponent(domain)}`;
+  if (provider === 'furrydns') return `https://www.furrydns.com/whois/?q=${encodeURIComponent(domain)}`;
+  return base;
 }
 
 function pruneMemory() {
