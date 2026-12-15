@@ -157,3 +157,30 @@ via console from 2026-10-07 onward.
 | Reserved names | UNVERIFIED — no reserved-names list found on official pages. Abuse policy (xwx.me): phishing/malware/impersonation/spam reports are investigated against the registrant's account. |
 | Public list of registered names | NO — no operator-published list found on furrydns.com, xwx.me or transfur.io. (TransFur shows a "Domains 35" counter and a few example domains — marketing/demo content, not a registry list.) Third-party aggregators exist but are not operator-published and disagree: primitive.host claims 87 xwx.me domains, webatla claims 9 active — neither count is reliable. Consequence for the radar: no register cross-check is possible for xwx.me; DNS-only availability with the usual false-free risk on system/reserved labels. |
 | Other | Suffix status: .xwx.me and .net.fly open; .site.tv closed to new registrations (existing names keep working). Small zone: the operator ("FurryBox" account) said total registrations were under 100 as of 2026-11-15 (secondary, sb.sb forum). |
+
+## 5. Public facts audit — 2026-12-15
+
+This addendum is the source-of-truth review used by the provider pages. “UNVERIFIED” means that no sufficiently clear, current, public operator statement was found; it is intentionally not presented as a product guarantee. The radar's scan scope is also not evidence that a provider accepts only those label lengths.
+
+| Provider | Label length | Entry / invite | Quota | Validity / renewal | Cloudflare hosting | Reserved words |
+| --- | --- | --- | --- | --- | --- | --- |
+| DNSHE | No public unified min/max; UNVERIFIED | Account required; no public invite requirement found | New accounts from 2025-12-01: 3 basic + 2 referral quotas | New domains from 2026-01-01: 1 year; free renewal in the 180-day window, unlimited renewals | External NS / independent Cloudflare-zone details UNVERIFIED | No complete public list found |
+| freedns.my | One label required; operator min/max UNVERIFIED | Confirmed account and at least one A/AAAA/CNAME record; no invite found | Accounts created from 2026-12-07: 3 names; older accounts keep unlimited quota | New accounts: renew every 180 days; older names keep prior “permanent” rule, still revocable | `kz.ci`, `pvf.cc`, `xyz.ci` can delegate NS to Cloudflare | A small reserved set exists; complete list UNVERIFIED |
+| PublicFreeSuffix | No official per-zone min/max; previous fixed-length claims unsupported | SEUS account + GitHub account at least 2 years old | “One label under any suffix” is ambiguous; per-account quota UNVERIFIED | Officially no expiry / renewal fee; community points reports conflict and are UNVERIFIED | CNAME to Workers/Pages officially supported; independent-zone NS delegation UNVERIFIED | Official list exists; local copy may differ from upstream |
+| FurryDNS | No official min/max; two-character examples exist | TransFur/FurryDNS account; invite requirement not found | Official page: up to 5 domains; xwx.me uses boxes | Renewal 90 days before through 30 days after expiry; term length UNVERIFIED | Own NS delegation supported; Cloudflare success is secondary evidence, independent zone UNVERIFIED | No public complete list found |
+| Yunamo | Current public docs say 3–63 characters | GitHub/Google/NodeLoc/email login; invite requirement not found | Depends on account level; current number UNVERIFIED | Free/no-card claim public; exact expiry and recovery rules UNVERIFIED | Custom nameservers supported; independent Cloudflare-zone flow UNVERIFIED | No public complete list found |
+| Zerexa / nic.fj.kg | One-character names observed; stated max UNVERIFIED | Email + NS + captcha; free-quota eligibility for a new account UNVERIFIED | Public operator announcements changed around PSL; current default UNVERIFIED | UNVERIFIED | Custom NS including Cloudflare supported by operator; independent zone UNVERIFIED | No public list found |
+| DNS WWXX | Radar scope: 3/4; homepage input max observed 30; complete range UNVERIFIED | Account + provider review; invite rewards advertised | Up to 3 domains per account | Long-term use and renewal advertised; exact term/window/reclaim rule UNVERIFIED | Custom NS and full DNS record set supported; independent Cloudflare zone UNVERIFIED | API exposes `reserved`; complete list UNVERIFIED |
+
+### Primary public sources checked
+
+- DNSHE quota announcement: <https://my.dnshe.com/announcements/4/DNSHE-Free-Domain-Registration-Quota-Optimization-Announcement.html>
+- DNSHE annual renewal announcement: <https://my.dnshe.com/announcements/6/DNSHE-Free-Domain-Registration-Duration-Adjustment-Notice-Introduction-of-an-Annual-Registration-System.html>
+- DNSHE renewal documentation: <https://my.dnshe.com/knowledgebase/5/DNSHE-Free-Domain-Renewal-and-API-Command-Renewal-Methods.html>
+- freedns.my current domain list and rules: <https://freedns.my/domains.php>
+- freedns.my current FAQ: <https://freedns.my/faq.php?c=start>
+- PublicFreeSuffix site and repository: <https://www.publicfreesuffix.org/> · <https://github.com/PublicFreeSuffix/PublicFreeSuffix>
+- Zerexa / nic.fj.kg: <https://nic.fj.kg/>
+- FurryDNS and xwx.me: <https://www.furrydns.com/> · <https://www.xwx.me/>
+- Yunamo: <https://yunamo.com/>
+- DNS WWXX: <https://dns.wwxx.uk/> (public availability API: `/api/check`; not a full WHOIS response)

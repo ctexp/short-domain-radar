@@ -2,6 +2,11 @@
 
 ## 未发布 — DNS WWXX 支持
 
+- 复核并统一更新 7 家 provider 的公开说明：位数、邀请 / 准入、Cloudflare 托管、配额、有效期 / 续期和保留词。
+- 修正 freedns.my 新账号 3 个域名、180 天续期规则，以及 DNSHE 的“3+2”配额和一年期续期规则。
+- 对 PFS、Yunamo、Zerexa、FurryDNS、DNS WWXX 中无法由公开资料确认的字段统一标记“未核实”，并将来源与结论记录到 `research/providers.md`。
+- 修正 README 和首页关于 PFS 固定位数、WWXX 开放范围以及“所有后缀都可独立托管 Cloudflare”的过度概括。
+
 - 新增 DNS WWXX 提供商和 `wwxx.uk` 详情页。
 - 新增三位、四位域名推荐，明确不扫描二位域名。
 - 接入 `https://dns.wwxx.uk/api/check` 公开可用性接口，不调用需要登录的注册接口。

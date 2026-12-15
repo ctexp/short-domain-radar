@@ -2,6 +2,11 @@
 
 ## Unreleased — DNS WWXX support
 
+- Audited and synchronized public provider facts across all seven providers: label lengths, entry/invite requirements, Cloudflare hosting, quotas, validity/renewal, and reserved names.
+- Corrected the current freedns.my rule for new accounts (3 names with 180-day renewal) and DNSHE's published 3+2 quota and annual renewal model.
+- Marked unresolved fields as `未核实` and recorded the dated sources and findings in `research/providers.md`.
+- Corrected README and homepage wording that overstated PFS fixed label lengths, WWXX's complete supported range, or independent Cloudflare-zone support.
+
 - Added the DNS WWXX provider and `wwxx.uk` provider page.
 - Added three-letter and four-letter recommendations; two-letter names are intentionally excluded.
 - Added public availability API checks through `https://dns.wwxx.uk/api/check` without using the registration endpoint.

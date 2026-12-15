@@ -42,11 +42,14 @@
       <dt>运营方</dt><dd>freedns.my（志愿者运营的免费注册局）</dd>
       <dt>网站地址</dt><dd><a href="https://freedns.my/" target="_blank" rel="noopener">https://freedns.my/</a></dd>
       <dt>申请地址</dt><dd><a href="https://freedns.my/request.php" target="_blank" rel="noopener">https://freedns.my/request.php</a>（登录后控制台 “New name” 流程；公开名单 <a href="https://freedns.my/domains.php" target="_blank" rel="noopener">domains.php</a>；规则 <a href="https://freedns.my/doc.php" target="_blank" rel="noopener">doc.php</a>）</dd>
-      <dt>配额</dt><dd>官网 FAQ 称无限额；政策留有限额口子。新账号待推行规则：须绑定 GitHub + NodeLoc 并 Star 仓库后无限，未绑定仅 2 个——该规则尚未正式推行，老账号不受影响。</dd>
-      <dt>CF 托管</dt><dd>可以。三个区都在 PSL 里，可 NS 委派到 Cloudflare（psl.pvf.cc 已实测 NS 为 Cloudflare；控制台 “My own name servers” 即时生效）。</dd>
+      <dt>位数要求</dt><dd>注册流程要求填写一个不含点号的 label，但官方未公布统一最短 / 最长位数；本雷达的二位、三位、四位扫描范围是本站选择，不代表服务商完整开放范围。</dd>
+      <dt>邀请 / 准入</dt><dd>需要登录并使用已确认的账号提交；至少填写 1 条 A / AAAA / CNAME 记录。未发现邀请码要求。</dd>
+      <dt>配额</dt><dd>2026-12-07 起创建的新账号最多 3 个域名；已注册的每个域名每 180 天续期。该日期前的账号保留永久域名和无限配额；已注册域名不受新规影响。</dd>
+      <dt>CF 托管</dt><dd>kz.ci、pvf.cc、xyz.ci 均在 PSL，可在控制台把 NS 委派到 Cloudflare；非 PSL 后缀不能这样做，只能使用服务商 DNS。</dd>
       <dt>审核</dt><dd>即时，无人工审核。</dd>
       <dt>注册要求</dt><dd>至少 1 条 A / AAAA / CNAME 记录。</dd>
-      <dt>有效期</dt><dd>免费、无到期概念（须保持 DNS 解析、联系邮箱可达）。</dd>
+      <dt>有效期</dt><dd>新账号域名按 180 天周期续期；服务商称免费续期。旧账号 / 旧域名仍适用原有规则，但“永久”仍是可撤销的免费许可，长期不解析或邮箱失联可能被回收。</dd>
+      <dt>保留词</dt><dd>服务商承认存在少量保留名称，但未公开完整名单<span class="unverified">未核实</span>。</dd>
     </dl>
   </div>
 

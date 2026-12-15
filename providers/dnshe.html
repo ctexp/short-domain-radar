@@ -42,6 +42,12 @@
       <dt>运营方</dt><dd>DNSHE</dd>
       <dt>网站地址</dt><dd><a href="https://dnshe.com/" target="_blank" rel="noopener">https://dnshe.com/</a></dd>
       <dt>覆盖区</dt><dd>bbroot.com、l.cd、bot.cd，均已纳入 Public Suffix List。</dd>
+      <dt>位数要求</dt><dd>官方公开资料未给出统一的最短 / 最长位数；以 DNSHE 控制台实际校验为准。<span class="unverified">未核实</span></dd>
+      <dt>邀请 / 准入</dt><dd>需要注册并登录 DNSHE 账号；新账号的公开规则为 3 个基础额度 + 2 个好友助力额度，具体助力方式以控制台为准。</dd>
+      <dt>配额</dt><dd>2025-12-01 起新账号适用“3+2”：3 个基础免费额度，完成好友助力可增加 2 个；此前已注册且已成功注册域名的账号保持原权益。规则可能继续调整。</dd>
+      <dt>CF 托管</dt><dd>支持自定义 NS / 外部 DNS 的公开说明有限；是否可将这三个区作为独立 Cloudflare zone 托管<span class="unverified">未核实</span>，请以控制台可选项为准。</dd>
+      <dt>有效期</dt><dd>2026-01-01 起新注册域名默认 1 年；到期前 180 天可免费续期，续期次数不限，正常使用即可长期保留。</dd>
+      <dt>保留词</dt><dd>未发现公开、完整的保留词清单<span class="unverified">未核实</span>；注册仍可能受风控、滥用政策和系统词限制。</dd>
       <dt>当前实现</dt><dd>DNS-only：Cloudflare 与 Google DoH 对 A、NS 记录交叉验证，再叠加标准保留词；不接入 WHOIS 或账户 API 自动复核。</dd>
       <dt>可用性说明</dt><dd>DNS 没有记录不等于注册库中一定没有名字；页面名单属于 DNS 候选，注册前请在 DNSHE 官方入口再次确认。</dd>
     </dl>
