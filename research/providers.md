@@ -162,6 +162,8 @@ via console from 2026-10-07 onward.
 
 This addendum is the source-of-truth review used by the provider pages. “UNVERIFIED” means that no sufficiently clear, current, public operator statement was found; it is intentionally not presented as a product guarantee. The radar's scan scope is also not evidence that a provider accepts only those label lengths.
 
+Radar implementation note: for both Yunamo zones, the scanner first requires Cloudflare and Google DoH agreement that A and NS lookups are empty, then calls the public `/api/public/whois/{domain}` endpoint for each DNS-free candidate. HTTP 404 is treated as not found / candidate free; a successful record response is treated as registered; timeouts, rate limits and other errors remain unknown and are never recommended.
+
 | Provider | Label length | Entry / invite | Quota | Validity / renewal | Cloudflare hosting | Reserved words |
 | --- | --- | --- | --- | --- | --- | --- |
 | DNSHE | No public unified min/max; UNVERIFIED | Account required; no public invite requirement found | New accounts from 2025-12-01: 3 basic + 2 referral quotas | New domains from 2026-01-01: 1 year; free renewal in the 180-day window, unlimited renewals | External NS / independent Cloudflare-zone details UNVERIFIED | No complete public list found |

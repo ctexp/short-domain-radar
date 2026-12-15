@@ -2,7 +2,8 @@
 
 ## 未发布 — DNS WWXX 支持
 
-- Yunamo 新增 `gv.uy`：复用 `loc.cc` 的 DNS 交叉验证、标准保留词、直接查询和跨后缀搜索逻辑，仅扫描三位与四位流行词。
+- Yunamo 新增 `gv.uy`：复用 `loc.cc` 的 DNS 交叉验证、标准保留词、公开 WHOIS 二次核验、直接查询和跨后缀搜索逻辑，仅扫描三位与四位流行词。
+- 修正 Yunamo 推荐逻辑：DNS 空闲候选必须再通过公开 WHOIS 核验，已注册、超时、限流或未知的名称不会显示为可用；详情页现在展示 WHOIS 核验统计。
 - 复核并统一更新 7 家 provider 的公开说明：位数、邀请 / 准入、Cloudflare 托管、配额、有效期 / 续期和保留词。
 - 修正 freedns.my 新账号 3 个域名、180 天续期规则，以及 DNSHE 的“3+2”配额和一年期续期规则。
 - 对 PFS、Yunamo、Zerexa、FurryDNS、DNS WWXX 中无法由公开资料确认的字段统一标记“未核实”，并将来源与结论记录到 `research/providers.md`。

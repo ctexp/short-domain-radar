@@ -100,12 +100,12 @@
 
   <div class="card">
     <h2>判断方法</h2>
-    <p class="muted">Cloudflare 与 Google DoH 对 A、NS 记录交叉验证，只有一致返回 NXDOMAIN 才列为空闲，再叠加标准保留词排除。loc.cc、gv.uy 均按流行三字母 + 流行四字母扫描；由于没有注册局公开名单可交叉核对，保留词 / 系统占用标签仍可能出现假空闲。详情页上方的直接查询会调用 Yunamo 公开注册库接口，注册前仍请以注册页面为准。点芯片复制完整域名。</p>
+    <p class="muted">Cloudflare 与 Google DoH 对 A、NS 记录交叉验证，筛出 DNS 空闲候选后，再调用 Yunamo 公开 WHOIS 逐个核验；WHOIS 明确返回已注册的名称不会进入推荐，超时、限流或未知结果会保留在“未核实”而不会显示为空闲。loc.cc、gv.uy 均按流行三字母 + 流行四字母扫描；注册前仍请以 Yunamo 官方页面为准。点芯片复制完整域名。</p>
   </div>
 </div>
 <div id="toast" class="toast" role="status"></div>
 <script>
-window.RADAR = { mode: 'provider', provider: 'yunamo', zones: ['loc.cc', 'gv.uy'], snapshotPath: '../data/snapshot.json', query: { zones: ['loc.cc', 'gv.uy'] }, verification: { mode: 'dns-only', url: 'https://yunamo.com/', label: '打开 Yunamo 注册查询 ↗' } };
+window.RADAR = { mode: 'provider', provider: 'yunamo', zones: ['loc.cc', 'gv.uy'], snapshotPath: '../data/snapshot.json', query: { zones: ['loc.cc', 'gv.uy'] }, verification: { mode: 'provider-api', method: 'Yunamo public WHOIS', url: 'https://yunamo.com/', label: '打开 Yunamo 注册查询 ↗' } };
 </script>
 <script src="../assets/radar.js?v=20261210-1"></script>
 </body>
