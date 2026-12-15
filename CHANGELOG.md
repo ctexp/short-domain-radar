@@ -14,7 +14,7 @@
 - Added public availability API checks through `https://dns.wwxx.uk/api/check` without using the registration endpoint.
 - Added WWXX support to the admin query selector, permanent registered-domain overrides and the overview navigation.
 - WWXX scheduled scanning uses the provider availability API because the zone returns wildcard-like DNS responses.
-- Added cross-suffix name search on the homepage; one search consumes one anonymous quota unit and returns partial results when a provider fails.
+- Added cross-suffix and provider search on the homepage; users can compare one name across supported suffixes and reach the provider entry for available results. One search consumes one anonymous quota unit and returns partial results when a provider fails.
 - Moved the full featured-name list from the homepage to a dedicated `featured.html` tab to reduce homepage density.
 - Added a rotating recent-changes banner to the featured page for newly registered and newly released names.
 - Documented the Cloudflare Access production `pages.dev` protection gap as a known issue; no Bulk Redirect was added.
