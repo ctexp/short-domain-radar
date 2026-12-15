@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased — DNS WWXX support
+## Unreleased
+
+No unreleased changes.
+
+## v1.1.0 — Provider expansion and verification improvements
 
 - Added Yunamo's `gv.uy` zone by reusing the `loc.cc` DNS validation, reserved-word filtering, public WHOIS verification, direct lookup, and cross-suffix search paths; only popular three- and four-letter words are scanned.
 - Corrected Yunamo recommendations so DNS-free candidates must pass the public WHOIS check; registered, timed-out, rate-limited or unknown names are not shown as available. The provider page now displays WHOIS verification statistics.
