@@ -21,6 +21,8 @@
  *     publish no DNS records and answer NXDOMAIN although NOT free.
  *   PFS zones (fs.kg, bg5.net, is-a.si): the operator's published
  *     reserved-words list (data/pfs-reserved-words.txt).
+ *   Yunamo zones (loc.cc, gv.uy): standard reserved set plus public WHOIS
+ *     verification for DNS-free candidates.
  *   fj.kg, xwx.me, and DNSHE zones: standard reserved set only (no public list exists).
  *   wwxx.uk: public availability API is used instead of DNS because the zone has wildcard-like DNS responses.
  *   All zones: the standard reserved set (zones.json `reserved`).
@@ -70,6 +72,19 @@ const DOH_RESOLVERS = [
 // without an anonymous, documented check remain DNS-only and are labeled as
 // such in the site; an API failure is never treated as available.
 const PROVIDER_VERIFIERS = {
+  yunamo: {
+    method: 'Yunamo public WHOIS',
+    async check(label, zone) {
+      const domain = label + '.' + zone;
+      const r = await fetch('https://yunamo.com/api/public/whois/' + encodeURIComponent(domain), {
+        headers: { Accept: 'application/json' },
+        signal: AbortSignal.timeout(5000),
+      });
+      if (r.status === 404) return 'free';
+      if (r.ok) return 'taken';
+      throw new Error('HTTP ' + r.status);
+    },
+  },
   fjkg: {
     method: 'Zerexa availability API',
     async check(label, zone) {
@@ -274,7 +289,9 @@ async function verifyFreeCandidates(zoneCfg, zr) {
   let checked = 0;
   let registered = 0;
   let unknown = 0;
-  const workers = Math.min(4, Math.max(1, candidates.length));
+  const workers = zoneCfg.provider === 'yunamo'
+    ? Math.min(12, Math.max(1, candidates.length))
+    : Math.min(4, Math.max(1, candidates.length));
 
   async function worker() {
     while (true) {
@@ -292,6 +309,7 @@ async function verifyFreeCandidates(zoneCfg, zr) {
       checked++;
       if (status === 'taken') registered++;
       if (status === 'unknown') unknown++;
+      if (checked % 500 === 0) console.log('  WHOIS verified ' + checked + '/' + candidates.length, { flush: true });
     }
   }
   await Promise.all(Array.from({ length: workers }, worker));
