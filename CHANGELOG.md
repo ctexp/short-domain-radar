@@ -2,6 +2,7 @@
 
 ## Unreleased — DNS WWXX support
 
+- Added Yunamo's `gv.uy` zone by reusing the `loc.cc` DNS validation, reserved-word filtering, direct lookup, and cross-suffix search paths; only popular three- and four-letter words are scanned.
 - Audited and synchronized public provider facts across all seven providers: label lengths, entry/invite requirements, Cloudflare hosting, quotas, validity/renewal, and reserved names.
 - Corrected the current freedns.my rule for new accounts (3 names with 180-day renewal) and DNSHE's published 3+2 quota and annual renewal model.
 - Marked unresolved fields as `未核实` and recorded the dated sources and findings in `research/providers.md`.

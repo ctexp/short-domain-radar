@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Short-domain availability scan for 13 zones (port of
+ * Short-domain availability scan for 14 zones (port of
  * ~/workspace/freedns-scan/scan3.py, Node edition).
  *
  * Scope (per zone): 2-letter full enumeration (676), popular 3-letter
@@ -36,7 +36,7 @@
  *   scanner/out/results-<zone>.json — raw per-name status
  *   scanner/out/summary.json    — per-zone counts
  *
- * Usage: node scanner/scan.mjs [zone ...]   (no args = all 13 zones)
+ * Usage: node scanner/scan.mjs [zone ...]   (no args = all 14 zones)
  * The scan is network-bound and takes longer with A+NS validation; run
  * detached via scanner/update.sh and poll the logs.
  */
@@ -409,8 +409,13 @@ async function main() {
     changes,
   };
   writeFileSync(SNAPSHOT_PATH, JSON.stringify(snapshot, null, 1));
-  writeFileSync(path.join(OUT_DIR, 'summary.json'), JSON.stringify(summary, null, 2));
-  console.log('DONE', JSON.stringify(summary, null, 2));
+  let previousSummary = {};
+  if (wanted.length && existsSync(path.join(OUT_DIR, 'summary.json'))) {
+    try { previousSummary = JSON.parse(readFileSync(path.join(OUT_DIR, 'summary.json'), 'utf8')); } catch { previousSummary = {}; }
+  }
+  const mergedSummary = { ...previousSummary, ...summary };
+  writeFileSync(path.join(OUT_DIR, 'summary.json'), JSON.stringify(mergedSummary, null, 2));
+  console.log('DONE', JSON.stringify(mergedSummary, null, 2));
 }
 
 main().catch((e) => { console.error('FATAL', e); process.exit(1); });

@@ -16,7 +16,7 @@
     pfs: { name: 'PublicFreeSuffix（s.eus）', page: 'providers/pfs.html', zones: ['fs.kg', 'bg5.net', 'is-a.si'] },
     fjkg: { name: 'nic.fj.kg（Zerexa）', page: 'providers/fjkg.html', zones: ['fj.kg'] },
     furrydns: { name: 'FurryDNS（TransFur.io）', page: 'providers/furrydns.html', zones: ['xwx.me'] },
-    yunamo: { name: 'Yunamo（NodeLoc）', page: 'providers/yunamo.html', zones: ['loc.cc'] },
+    yunamo: { name: 'Yunamo（NodeLoc）', page: 'providers/yunamo.html', zones: ['loc.cc', 'gv.uy'] },
     wwxx: { name: 'DNS WWXX', page: 'providers/wwxx.html', zones: ['wwxx.uk'] },
   };
   var PROVIDER_ORDER = ['freedns', 'dnshe', 'pfs', 'fjkg', 'furrydns', 'yunamo', 'wwxx'];
@@ -216,7 +216,7 @@
       return;
     }
     box.className = '';
-    // Keep all seven providers / thirteen zones in the overview, including loc.cc and wwxx.uk.
+    // Keep all seven providers / fourteen zones in the overview, including gv.uy and wwxx.uk.
     PROVIDER_ORDER.forEach(function (id) {
       var p = PROVIDERS[id];
       p.zones.forEach(function (zone) {

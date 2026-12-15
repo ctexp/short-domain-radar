@@ -2,7 +2,7 @@ import { isAdmin } from '../_lib/admin-auth.js';
 import { memoryOverrides } from '../_lib/overrides.js';
 
 export const PROVIDERS = {
-  yunamo: { name: 'Yunamo', zones: ['loc.cc'], officialUrl: 'https://yunamo.com/', registerUrl: 'https://yunamo.com/' },
+  yunamo: { name: 'Yunamo', zones: ['loc.cc', 'gv.uy'], officialUrl: 'https://yunamo.com/', registerUrl: 'https://yunamo.com/' },
   freedns: { name: 'freedns.my', zones: ['kz.ci', 'xyz.ci', 'pvf.cc'], officialUrl: 'https://freedns.my/whois.php', registerUrl: 'https://freedns.my/account/new-domain.php' },
   seus: { name: 'PublicFreeSuffix', zones: ['fs.kg', 'bg5.net', 'is-a.si'], officialUrl: 'https://s.eus/zh/whois', registerUrl: 'https://s.eus/' },
   zerexa: { name: 'Zerexa', zones: ['fj.kg'], officialUrl: 'https://nic.fj.kg/api', registerUrl: 'https://nic.fj.kg/' },
@@ -182,7 +182,7 @@ export async function onRequestPost({ request, env }) {
   try { payload = await request.json(); } catch { return json({ error: '请求格式无效。' }, 400); }
   const domain = normalizeDomain(payload.domain);
   const entry = providerFor(domain);
-  if (!entry) return json({ error: '暂不支持这个域名后缀。目前支持 loc.cc、kz.ci、xyz.ci、pvf.cc、fs.kg、bg5.net、is-a.si、fj.kg、xwx.me、wwxx.uk。' }, 400);
+  if (!entry) return json({ error: '暂不支持这个域名后缀。目前支持 loc.cc、gv.uy、kz.ci、xyz.ci、pvf.cc、fs.kg、bg5.net、is-a.si、fj.kg、xwx.me、wwxx.uk。' }, 400);
   const [provider, config] = entry;
   const zone = config.zones.find((candidate) => domain.endsWith(`.${candidate}`));
   if (!isValidDomain(domain, zone)) return json({ error: '请输入合法的单标签域名，例如 hello.loc.cc。' }, 400);

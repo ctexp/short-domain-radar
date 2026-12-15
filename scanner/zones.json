@@ -35,6 +35,7 @@
     { "exclusion": "reserved", "provider": "fjkg", "zone": "fj.kg", "lengths": [2, 3] },
     { "exclusion": "reserved", "provider": "furrydns", "zone": "xwx.me", "lengths": [2, 3] },
     { "exclusion": "reserved", "provider": "yunamo", "zone": "loc.cc", "lengths": [3, 4] },
+    { "exclusion": "reserved", "provider": "yunamo", "zone": "gv.uy", "lengths": [3, 4] },
     { "exclusion": "reserved", "provider": "wwxx", "zone": "wwxx.uk", "lengths": [3, 4], "scanMethod": "availability-api" }
   ]
 }
