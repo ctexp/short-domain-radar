@@ -7,7 +7,7 @@
 | 服务商 | 区 | 排除表 |
 | --- | --- | --- |
 | freedns.my | kz.ci、pvf.cc、xyz.ci | 注册局公开名单（`data/freedns-domains.json`，704 个名，2026-12-07 抓取）+ 标准保留词 |
-| DNSHE | bbroot.com、l.cd、bot.cd | 标准保留词 + DNSHE 公开 WHOIS 二次核验（无公开名单） |
+| DNSHE | bbroot.com、l.cd、bot.cd | 标准保留词（无公开名单）；按需使用公开 WHOIS |
 | PublicFreeSuffix（s.eus） | fs.kg、bg5.net、is-a.si | 官方保留词表（`data/pfs-reserved-words.txt`，529 词，2026-12-07 抓取）+ 标准保留词 |
 | nic.fj.kg（Zerexa） | fj.kg | 标准保留词（无公开名单） |
 | FurryDNS（TransFur.io） | xwx.me | 标准保留词（无公开名单） |
@@ -20,7 +20,7 @@
 
 DNS 查询（DoH，Cloudflare 与 Google 交叉验证）：只有两个解析器对 A 查询都返回 NXDOMAIN，并且对 NS 查询也都返回 NXDOMAIN，才标为空闲；NOERROR = 已注册，SERVFAIL/出错或解析器结果不一致 = 未核实（既不算空闲也不算已注册）。DNS 说空闲但在排除表里的名字（已注册但不发 DNS 记录，如 `club.kz.ci`）也会被排除。
 
-注意：freedns.my 的 `domains.php` 仅包含 FreeDNS 本身已注册名单，不包含共用同一后缀的第三方平台 DNSHE（`dnshe.com`）上未发布 DNS 记录的域名（如 `ok.kz.ci`），也不包含未公开的内部保留词（如 `ai`）；官方核验入口有访问频率限制，不能用于批量逐名核对。PFS 和 FurryDNS 的定时扫描仍主要是 DNS / 排除表候选；Yunamo 会对 DNS 空闲候选调用公开 WHOIS 二次核验，DNS WWXX 使用公开 availability API；注册前仍请以各服务商官方核验页面为准。
+注意：freedns.my 的 `domains.php` 仅包含 FreeDNS 本身已注册名单，不包含共用同一后缀的第三方平台 DNSHE（`dnshe.com`）上未发布 DNS 记录的域名（如 `ok.kz.ci`），也不包含未公开的内部保留词（如 `ai`）；官方核验入口有访问频率限制，不能用于批量逐名核对。PFS 和 FurryDNS 的定时扫描仍主要是 DNS / 排除表候选；Yunamo 会对 DNS 空闲候选调用公开 WHOIS 二次核验，DNS WWXX 使用公开 availability API；DNSHE 采用 DNS 候选 + 用户主动 WHOIS；注册前仍请以各服务商官方核验页面为准。
 
 ## 服务商状态核验
 
@@ -31,12 +31,12 @@ DNS 只说明当前解析系统没有发现记录，不能证明服务商注册�
 | freedns.my | 定时扫描使用 DNS + `domains.php`；用户查询时调用官方 WHOIS，公开名单可能不覆盖 DNSHE 注册名 | freedns.my 官方核验入口 |
 | Zerexa | DNS + 官方 availability API；API 确认可用后才进入空闲名单 | nic.fj.kg 注册查询 |
 | FurryDNS | DNS + 标准保留词；不接入自动注册库查询 | FurryDNS 官方核验入口 |
-| DNSHE | 配置服务端 Secret 时使用 DNS + 公开 WHOIS 二次核验；未配置时回退为 DNS 候选 | DNSHE WHOIS / 官方入口 |
+| DNSHE | 定时扫描使用 DNS + 标准保留词；用户查询时调用公开 WHOIS | DNSHE WHOIS / 官方入口 |
 | PublicFreeSuffix | DNS + 官方保留词表；不接入登录型注册查询 | SEUS 控制台 |
 | Yunamo | `loc.cc`、`gv.uy` 使用 DNS + 标准保留词筛选，再调用公开 WHOIS 过滤已注册候选；用户查询同一 WHOIS API | Yunamo 注册查询 |
 | DNS WWXX | 定时扫描调用公开 availability API，扫描三位和四位；用户查询同样调用公开接口 | DNS WWXX 官方入口 |
 
-Zerexa 和 DNS WWXX 的定时扫描会调用各自公开 availability API，Yunamo 和 DNSHE 会用公开 WHOIS 复核 DNS 候选；只有明确可用的候选才进入推荐，超时、限流或未知结果不会当作可用。注册前请使用页面提供的官方入口再次确认。
+Zerexa 和 DNS WWXX 的定时扫描会调用各自公开 availability API，Yunamo 会用公开 WHOIS 复核 DNS 候选；DNSHE 保持 DNS 候选并在用户主动查询时调用 WHOIS。只有明确可用的候选才进入推荐，超时、限流或未知结果不会当作可用。注册前请使用页面提供的官方入口再次确认。
 
 ## 直接查询注册库
 

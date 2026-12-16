@@ -6,7 +6,7 @@
 - [ ] 保护管理员页面：`getshort.kz.ci/admin` 和 `getshort.kz.ci/admin/*`。
 - [ ] 保护管理员 API：`getshort.kz.ci/api/admin/*`。
 - [x] 复查 DNSHE 登录后 WHOIS 请求：确认是依赖 Cookie + CSRF 的 `ajax_whois_lookup`；同时确认公开 `endpoint=whois` 可作为服务端全局 WHOIS。
-- [ ] 在 Cloudflare Pages 和 GitHub Actions 配置 `DNSHE_API_KEY` / `DNSHE_API_SECRET` Secret，并重新跑 DNSHE 三个区扫描。
+- [x] DNSHE 采用“定时 DNS 候选 + 用户主动 WHOIS”策略，不在每日任务中批量调用 WHOIS，避免 API 限流。
 - [ ] 配置 Allow Policy，仅允许管理员邮箱；普通推荐页、WHOIS 查询接口和 provider 页面保持公开。
 - [ ] 配置 One-time PIN 或 Cloudflare 身份登录。
 - [ ] 保留现有应用层 `admin` 密码，形成 Access + 应用密码双层保护。

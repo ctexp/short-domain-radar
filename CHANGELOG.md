@@ -2,8 +2,8 @@
 
 ## Unreleased
 
-- Added the public DNSHE WHOIS API to the query page and DNSHE's three-zone candidate verification.
-- Documented the distinction between the public `endpoint=whois` lookup and the account-scoped `subdomains/list` management API; credentials are injected only as server-side secrets.
+- Added the public DNSHE WHOIS API to the query page; scheduled scanning keeps DNS candidates and performs precise WHOIS checks only for user-initiated queries.
+- Documented the distinction between the public `endpoint=whois` lookup and the account-scoped `subdomains/list` management API; credentials are injected only as server-side secrets to avoid bulk-scan rate limits.
 
 ## v1.1.0 — Provider expansion and verification improvements
 

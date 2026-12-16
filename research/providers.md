@@ -29,9 +29,10 @@ A subdomain of any of them can therefore be added as a regular Cloudflare zone
 
 ## DNSHE — bbroot.com, l.cd, bot.cd
 
-These three DNSHE zones use DNS plus the provider's public WHOIS API when the
-server-side API secrets are configured. Without those secrets, the scanner
-falls back to DNS candidates with standard reserved-word exclusions.
+These three DNSHE zones use DNS candidates with standard reserved-word
+exclusions during scheduled scans. The provider's public WHOIS API is used
+only for user-initiated precise queries, because bulk requests hit the API
+rate limit.
 
 ### DNSHE WHOIS browser investigation — 2026-12-16
 
