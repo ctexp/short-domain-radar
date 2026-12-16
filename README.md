@@ -52,7 +52,9 @@ Zerexa 和 DNS WWXX 的定时扫描会调用各自公开 availability API，Yuna
 - WHOIS 明确返回“已注册”时，会写入永久 `DOMAIN_OVERRIDES` 排除层并从推荐列表隐藏；只有再次明确返回“可注册”时才清除；未知或错误不会改动列表。
 - `functions/api/check.js` 使用 Pages Function 作为服务端适配层；若未来需要凭据，凭据不会暴露到前端。
 - 如果配置 Cloudflare KV 绑定 `QUERY_LIMITS`，每日配额会持久化；配置 `DOMAIN_OVERRIDES` 后，WHOIS 覆盖状态会在多个 Worker 实例和用户之间共享。未配置时两者使用 Worker 实例内存回退，适合 MVP，不适合高流量长期运行。
-- DNSHE、PublicFreeSuffix、Zerexa 和 FurryDNS 详情页提供官方查询入口：输入前缀后会复制完整域名并打开对应官方页面，由用户在官方页面提交查询。
+- DNSHE、PublicFreeSuffix、Zerexa 和 FurryDNS 详情页提供官方查询入口：输入前缀后会复制完整域名并打开对应官方页面，由用户在官方页面提交查询。DNSHE 页面另外支持可选的服务端 API 查询，但该 API 只覆盖当前 API Key 账号名下的域名；未找到不能解释为全局可注册。
+- DNSHE API 凭据只配置为服务端变量 `DNSHE_API_KEY` / `DNSHE_API_SECRET`，不能写入前端、Git 或日志。本地测试可设置在 `.dev.vars`；Cloudflare Pages 应使用环境变量/Secret。该 API 的 `subdomains/list` 是账号域名管理接口，不是全局注册库 WHOIS。
+- DNSHE API 脱敏 smoke test：设置上述两个环境变量后运行 `node tests/dnshe-api-scope.mjs`；未设置凭据时测试会安全跳过。
 
 ## 跨后缀与服务商搜索
 

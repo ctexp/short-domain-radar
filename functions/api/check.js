@@ -153,6 +153,48 @@ async function queryFurryDns(domain) {
   throw new Error('FurryDNS 返回了无法识别的查询结果');
 }
 
+async function queryDnshe(domain, env) {
+  if (!env.DNSHE_API_KEY || !env.DNSHE_API_SECRET) throw new Error('DNSHE_API_NOT_CONFIGURED');
+  const zone = PROVIDERS.dnshe.zones.find((candidate) => domain.endsWith(`.${candidate}`));
+  const label = domain.slice(0, -(zone.length + 1));
+  const url = new URL('https://api005.dnshe.com/index.php');
+  url.searchParams.set('m', 'domain_hub');
+  url.searchParams.set('endpoint', 'subdomains');
+  url.searchParams.set('action', 'list');
+  url.searchParams.set('search', label);
+  url.searchParams.set('rootdomain', zone);
+  url.searchParams.set('per_page', '10');
+  url.searchParams.set('fields', 'id,subdomain,rootdomain,full_domain,status,created_at,updated_at,expires_at,never_expires');
+  const response = await fetch(url, {
+    headers: {
+      'X-API-Key': env.DNSHE_API_KEY,
+      'X-API-Secret': env.DNSHE_API_SECRET,
+      accept: 'application/json',
+    },
+  });
+  if (!response.ok) throw new Error(`DNSHE HTTP ${response.status}`);
+  const data = await response.json();
+  if (data.success !== true || !Array.isArray(data.subdomains)) throw new Error('DNSHE 返回了无法识别的查询结果');
+  const matched = data.subdomains.find((item) => String(item.full_domain || '').toLowerCase() === domain);
+  if (matched) {
+    return result('dnshe', domain, 'registered', {
+      message: 'DNSHE 当前 API 账号中已找到该域名记录。',
+      details: {
+        status: matched.status,
+        registeredAt: matched.created_at,
+        updatedAt: matched.updated_at,
+        expiresAt: matched.expires_at,
+        neverExpires: matched.never_expires,
+        scope: 'api-account',
+      },
+    });
+  }
+  return result('dnshe', domain, 'unknown', {
+    message: 'DNSHE API 仅能确认当前账号名下的域名；当前账号未找到该名称，不能据此判断全局可注册。',
+    details: { scope: 'api-account', accountMatch: false },
+  });
+}
+
 async function queryWwxx(domain) {
   const suffix = 'wwxx.uk';
   const name = domain.slice(0, -(suffix.length + 1));
@@ -166,12 +208,13 @@ async function queryWwxx(domain) {
   throw new Error('WWXX 返回了无法识别的查询状态');
 }
 
-export async function queryProvider(provider, domain) {
+export async function queryProvider(provider, domain, env) {
   if (provider === 'yunamo') return queryYunamo(domain);
   if (provider === 'freedns') return queryFreeDns(domain);
   if (provider === 'seus') return querySeus(domain);
   if (provider === 'zerexa') return queryZerexa(domain);
   if (provider === 'furrydns') return queryFurryDns(domain);
+  if (provider === 'dnshe') return queryDnshe(domain, env);
   if (provider === 'wwxx') return queryWwxx(domain);
   throw new Error('provider has no automated query adapter');
 }
@@ -195,7 +238,7 @@ export async function onRequestPost({ request, env }) {
   if (!quota.allowed) return json({ error: '匿名查询次数已用完，请明天再试。', remaining: 0 }, 429, { 'retry-after': '86400' });
 
   try {
-    const value = await queryProvider(provider, domain);
+    const value = await queryProvider(provider, domain, env);
     await saveOverride(env, domain, provider, value.status);
     memoryCache.set(key, { value, expiresAt: Date.now() + MEMORY_TTL_MS });
     return json({ ...value, remaining: quota.remaining, admin });
@@ -203,7 +246,9 @@ export async function onRequestPost({ request, env }) {
     const detail = error instanceof Error ? error.message : String(error);
     const upstreamLimited = detail === 'UPSTREAM_RATE_LIMITED';
     return json({
-      error: upstreamLimited
+      error: detail === 'DNSHE_API_NOT_CONFIGURED'
+        ? 'DNSHE API 尚未配置，请打开官方页面复核。'
+        : upstreamLimited
         ? `${config.name} 暂时限制了服务器查询，请打开官方页面直接复核。`
         : '服务商查询暂时不可用，请稍后重试或打开官方页面确认。',
       code: upstreamLimited ? 'provider_rate_limited' : 'provider_unavailable',

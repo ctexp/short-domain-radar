@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-No unreleased changes.
+- Added an optional server-side DNSHE API query entry and explicitly distinguishes account-owned matches from global availability.
+- Added a scoped DNSHE API smoke test; the API is not global WHOIS and is therefore not used for full DNSHE scan verification yet.
 
 ## v1.1.0 — Provider expansion and verification improvements
 
