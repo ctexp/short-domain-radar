@@ -225,7 +225,13 @@
       return;
     }
     box.className = '';
-    // Keep all seven providers / fifteen zones in the overview, including gv.uy and both WWXX zones.
+    var groups = {
+      'evidence-api': { title: 'WHOIS/API 已核验', description: '这些推荐经过服务商注册接口二次确认，可信度相对更高。' },
+      'evidence-dns': { title: 'DNS 候选，需人工核验', description: '这些名称只通过 DNS 和排除词筛选，没有全量注册库核验；注册前请进入对应 provider 页面查询。' },
+      'evidence-list': { title: '公开名单筛选', description: '这些名称经过服务商公开注册名单交叉筛选，但公开名单可能存在覆盖范围限制，仍建议注册前复核。' },
+    };
+    var buckets = { 'evidence-api': {}, 'evidence-dns': {}, 'evidence-list': {} };
+    // Keep all seven providers / fifteen zones in the overview, grouped by evidence level.
     PROVIDER_ORDER.forEach(function (id) {
       var p = PROVIDERS[id];
       p.zones.forEach(function (zone) {
@@ -244,32 +250,44 @@
           var s4 = new Set(st.free4);
           FEATURED4.forEach(function (w) { if (s4.has(w)) hits.push(w); });
         }
-        if (!hits.length) return;
-        var h = document.createElement('h3');
-        h.textContent = zone + '（' + p.name + '）';
-        box.appendChild(h);
         var evidence = EVIDENCE[id];
-        if (evidence) {
-          var note = document.createElement('p');
-          note.className = 'zone-evidence ' + evidence.cls;
-          var tag = document.createElement('span');
-          tag.className = 'evidence-key ' + evidence.cls;
-          tag.textContent = evidence.label;
-          note.appendChild(tag);
-          note.appendChild(document.createTextNode(' ' + evidence.text + ' '));
-          var providerLink = document.createElement('a');
-          providerLink.href = p.page;
-          providerLink.textContent = '查看 provider →';
-          note.appendChild(providerLink);
-          box.appendChild(note);
-        }
-        var chips = document.createElement('div');
-        chips.className = 'chips';
-        hits.forEach(function (w) { chips.appendChild(chip(w, zone)); });
-        box.appendChild(chips);
+        if (!hits.length || !evidence || !buckets[evidence.cls]) return;
+        buckets[evidence.cls][zone] = { provider: p.name, hits: hits };
       });
     });
-    if (!box.children.length) {
+    var totalHits = 0;
+    Object.keys(groups).forEach(function (key) {
+      var section = document.createElement('section');
+      section.className = 'evidence-group ' + key;
+      var heading = document.createElement('h2');
+      heading.textContent = groups[key].title;
+      section.appendChild(heading);
+      var desc = document.createElement('p');
+      desc.className = 'small evidence-group-description';
+      desc.textContent = groups[key].description;
+      section.appendChild(desc);
+      var zones = Object.keys(buckets[key]);
+      if (!zones.length) {
+        var empty = document.createElement('p');
+        empty.className = 'empty evidence-group-empty';
+        empty.textContent = '当前没有符合条件的推荐。';
+        section.appendChild(empty);
+      } else {
+        zones.forEach(function (zone) {
+          var item = buckets[key][zone];
+          var h = document.createElement('h3');
+          h.textContent = zone + '（' + item.provider + '）';
+          section.appendChild(h);
+          var chips = document.createElement('div');
+          chips.className = 'chips';
+          item.hits.forEach(function (w) { chips.appendChild(chip(w, zone)); });
+          section.appendChild(chips);
+          totalHits += item.hits.length;
+        });
+      }
+      box.appendChild(section);
+    });
+    if (!totalHits) {
       box.textContent = '精选名单在所有区均已被注册。';
       box.className = 'empty';
     }

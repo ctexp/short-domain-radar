@@ -213,16 +213,28 @@ button {
   background: #fef3c7;
 }
 
-.zone-evidence {
-  margin: -8px 0 8px;
-  color: var(--text-secondary);
-  font-size: 0.86rem;
-  line-height: 1.55;
+.evidence-group {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-subtle);
 }
 
-.zone-evidence a {
-  color: var(--accent-dark);
-  font-weight: 600;
+.evidence-group:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.evidence-group h2 {
+  margin-bottom: 4px;
+}
+
+.evidence-group-description {
+  margin: 0 0 12px;
+}
+
+.evidence-group-empty {
+  padding: 12px 0;
 }
 
 .hero-dot {
