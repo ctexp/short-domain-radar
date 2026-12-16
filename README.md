@@ -52,7 +52,7 @@ Zerexa 和 DNS WWXX 的定时扫描会调用各自公开 availability API，Yuna
 - WHOIS 明确返回“已注册”时，会写入永久 `DOMAIN_OVERRIDES` 排除层并从推荐列表隐藏；只有再次明确返回“可注册”时才清除；未知或错误不会改动列表。
 - `functions/api/check.js` 使用 Pages Function 作为服务端适配层；若未来需要凭据，凭据不会暴露到前端。
 - 如果配置 Cloudflare KV 绑定 `QUERY_LIMITS`，每日配额会持久化；配置 `DOMAIN_OVERRIDES` 后，WHOIS 覆盖状态会在多个 Worker 实例和用户之间共享。未配置时两者使用 Worker 实例内存回退，适合 MVP，不适合高流量长期运行。
-- DNSHE 详情页支持服务端公开 WHOIS 查询，并保留官方页面入口；PublicFreeSuffix、Zerexa 和 FurryDNS 详情页提供官方查询入口：输入前缀后会复制完整域名并打开对应官方页面，由用户在官方页面提交查询。
+- DNSHE 详情页只保留服务端公开 WHOIS 查询；PublicFreeSuffix、Zerexa 和 FurryDNS 详情页提供官方查询入口：输入前缀后会复制完整域名并打开对应官方页面，由用户在官方页面提交查询。
 
 ## 跨后缀与服务商搜索
 

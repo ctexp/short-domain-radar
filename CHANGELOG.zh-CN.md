@@ -4,6 +4,7 @@
 
 - 接入 DNSHE 公开 WHOIS API 查询入口；定时扫描采用 DNS 候选，用户主动查询时再做精确 WHOIS 核验。
 - 明确区分公开 `endpoint=whois` 全局查询与账号范围的 `subdomains/list` 管理接口；凭据只通过服务端 Secret 注入，避免批量扫描触发限流。
+- 移除 DNSHE 无法保留查询域名的官方导入表单，避免与有效的 WHOIS 查询入口重复和误导。
 
 ## v1.1.0 — 扩展提供商与核验能力
 

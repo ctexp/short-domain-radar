@@ -36,7 +36,7 @@ rate limit.
 
 ### DNSHE WHOIS browser investigation — 2026-12-16
 
-The authenticated DNSHE page at `https://my.dnshe.com/index.php?m=domain_hub&view=whois` performs this request when the user clicks “查询 WHOIS”:
+The authenticated DNSHE page at `https://my.dnshe.com/index.php?m=domain_hub&view=whois` performs this request when the user clicks “查询 WHOIS”. The radar does not use the separate “copy domain and open official page” form because it cannot preserve the queried domain:
 
 ```http
 POST https://my.dnshe.com/index.php?m=domain_hub&module_action=ajax_whois_lookup
