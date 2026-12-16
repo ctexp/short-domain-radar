@@ -35,6 +35,28 @@ the scheduled scanner. The availability lists are therefore DNS candidates,
 with the standard reserved-word exclusions applied; registration should be
 confirmed through DNSHE's official entry point before use.
 
+### DNSHE WHOIS browser investigation — 2026-12-16
+
+The authenticated DNSHE page at `https://my.dnshe.com/index.php?m=domain_hub&view=whois` performs this request when the user clicks “查询 WHOIS”:
+
+```http
+POST https://my.dnshe.com/index.php?m=domain_hub&module_action=ajax_whois_lookup
+Content-Type: application/json
+X-Csrf-Token: <session-specific token>
+Cookie: <logged-in DNSHE session cookies>
+
+{"domain":"vip.l.cd"}
+```
+
+The response contains `data.registered`, `data.status`, `data.created_at`,
+`data.expires_at`, `data.name_servers`, and redacted registrant fields. A
+request without the logged-in Cookie and CSRF session returned HTTP 401 with
+`auth_required: true`. Therefore this is a login-session AJAX endpoint, not a
+public API that the radar can safely call from Cloudflare Pages. The API-Key
+`subdomains/list` endpoint tested separately is account-scoped and cannot be
+used as global WHOIS either. DNSHE full-scan second verification remains
+blocked until the provider publishes a server-to-server/global WHOIS API.
+
 ## 1. freedns.my — kz.ci, pvf.cc, xyz.ci
 
 | Item | Finding |

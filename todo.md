@@ -5,6 +5,8 @@
 - [ ] 在 Cloudflare Zero Trust 创建 Self-hosted Access 应用。
 - [ ] 保护管理员页面：`getshort.kz.ci/admin` 和 `getshort.kz.ci/admin/*`。
 - [ ] 保护管理员 API：`getshort.kz.ci/api/admin/*`。
+- [x] 复查 DNSHE 登录后 WHOIS 请求：确认是依赖 Cookie + CSRF 的 `ajax_whois_lookup`，不能由 Pages 后端直接复用。
+- [ ] 等待或寻找 DNSHE 面向服务端的全局 WHOIS / availability API；账号范围 `subdomains/list` 不可用于全量扫描。
 - [ ] 配置 Allow Policy，仅允许管理员邮箱；普通推荐页、WHOIS 查询接口和 provider 页面保持公开。
 - [ ] 配置 One-time PIN 或 Cloudflare 身份登录。
 - [ ] 保留现有应用层 `admin` 密码，形成 Access + 应用密码双层保护。
