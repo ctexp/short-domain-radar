@@ -198,17 +198,17 @@ button {
   white-space: nowrap;
 }
 
-.evidence-api {
+.evidence-key.evidence-api {
   color: #166534;
   background: #dcfce7;
 }
 
-.evidence-list {
+.evidence-key.evidence-list {
   color: #1d4ed8;
   background: #dbeafe;
 }
 
-.evidence-dns {
+.evidence-key.evidence-dns {
   color: #92400e;
   background: #fef3c7;
 }
