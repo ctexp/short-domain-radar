@@ -1,5 +1,2 @@
 # Copy this file to .dev.vars for local Wrangler preview, then set your own password.
 ADMIN_PASSWORD=change-this-local-password
-# Optional: DNSHE account-scoped API credentials. Never commit real values.
-DNSHE_API_KEY=replace-with-dnshe-api-key
-DNSHE_API_SECRET=replace-with-dnshe-api-secret

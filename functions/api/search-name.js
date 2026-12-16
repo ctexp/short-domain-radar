@@ -59,7 +59,7 @@ export async function onRequestPost({ request, env }) {
         continue;
       }
       try {
-        const value = await queryProvider(provider, domain, env);
+        const value = await queryProvider(provider, domain);
         await saveOverride(env, domain, provider, value.status);
         results[current] = { ...value, providerName: PROVIDERS[provider].name, zone };
       } catch (error) {

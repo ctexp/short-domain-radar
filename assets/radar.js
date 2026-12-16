@@ -506,12 +506,10 @@
             ? '✓ ' + data.domain + '：服务商当前返回可注册'
             : data.status === 'unavailable'
               ? '⚠ ' + data.domain + '：服务商当前返回不可申请'
-              : data.status === 'unknown'
-                ? '？ ' + data.domain + '：' + (data.message || '当前无法确认是否可注册')
-                : '✕ ' + data.domain + '：服务商当前返回已注册';
+              : '✕ ' + data.domain + '：服务商当前返回已注册';
           if (data.remaining !== null && data.remaining !== undefined) text += '（今日剩余 ' + data.remaining + ' 次）';
           resultBox.textContent = text;
-          resultBox.className = 'query-result ' + (data.status === 'available' ? 'available' : data.status === 'registered' ? 'taken' : 'error');
+          resultBox.className = 'query-result ' + (data.status === 'available' ? 'available' : data.status === 'unavailable' ? 'error' : 'taken');
           if (data.officialUrl) {
             var link = document.createElement('a');
             link.href = data.officialUrl;
