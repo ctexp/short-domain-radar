@@ -20,6 +20,15 @@
     wwxx: { name: 'DNS WWXX', page: 'providers/wwxx.html', zones: ['wwxx.uk', 'kk5.uk'] },
   };
   var PROVIDER_ORDER = ['freedns', 'dnshe', 'pfs', 'fjkg', 'furrydns', 'yunamo', 'wwxx'];
+  var EVIDENCE = {
+    freedns: { label: '公开名单筛选', cls: 'evidence-list', text: '使用 freedns.my 公开注册名单交叉筛选；可能不覆盖 DNSHE 的隐藏注册名。' },
+    dnshe: { label: 'DNS 候选，需人工核验', cls: 'evidence-dns', text: '定时扫描未批量调用 WHOIS；请在 DNSHE 页面主动查询。' },
+    pfs: { label: 'DNS 候选，需人工核验', cls: 'evidence-dns', text: '使用 DNS 与保留词表筛选，未做全量注册库核验。' },
+    fjkg: { label: 'WHOIS/API 已核验', cls: 'evidence-api', text: 'DNS 候选已通过 Zerexa availability API 二次核验。' },
+    furrydns: { label: 'DNS 候选，需人工核验', cls: 'evidence-dns', text: '定时扫描主要依据 DNS；注册前请使用 FurryDNS WHOIS。' },
+    yunamo: { label: 'WHOIS/API 已核验', cls: 'evidence-api', text: 'DNS 候选已通过 Yunamo 公开 WHOIS 二次核验。' },
+    wwxx: { label: 'WHOIS/API 已核验', cls: 'evidence-api', text: 'wwxx.uk、kk5.uk 均使用 WWXX 公开 availability API 核验。' },
+  };
 
   var cfg = window.RADAR || {};
   var snapshot = null;
@@ -239,6 +248,21 @@
         var h = document.createElement('h3');
         h.textContent = zone + '（' + p.name + '）';
         box.appendChild(h);
+        var evidence = EVIDENCE[id];
+        if (evidence) {
+          var note = document.createElement('p');
+          note.className = 'zone-evidence ' + evidence.cls;
+          var tag = document.createElement('span');
+          tag.className = 'evidence-key ' + evidence.cls;
+          tag.textContent = evidence.label;
+          note.appendChild(tag);
+          note.appendChild(document.createTextNode(' ' + evidence.text + ' '));
+          var providerLink = document.createElement('a');
+          providerLink.href = p.page;
+          providerLink.textContent = '查看 provider →';
+          note.appendChild(providerLink);
+          box.appendChild(note);
+        }
         var chips = document.createElement('div');
         chips.className = 'chips';
         hits.forEach(function (w) { chips.appendChild(chip(w, zone)); });
