@@ -82,6 +82,11 @@ GET https://dns.wwxx.uk/api/check?name=example&suffix=wwxx.uk
 - 不要求 WWXX API Key；公开 `/api/check` 已足够完成可用性查询。
 - 不把 WWXX 的 availability response 当作完整 WHOIS 详情。
 
+### WWXX 新增 `kk5.uk`
+
+- [x] 核实 `kk5.uk` 已纳入 PSL，并确认复用 `https://dns.wwxx.uk/api/check` 的 `suffix=kk5.uk` 参数。
+- [x] 新增三位、四位流行词扫描、推荐、单域名查询、管理员下拉和跨后缀搜索支持。
+
 ## 新需求：跨后缀靓词搜索与注册引导
 
 ### 用户体验

@@ -176,5 +176,17 @@
     "taken4": 86,
     "unknown": 0,
     "unknowns": []
+  },
+  "kk5.uk": {
+    "lengths": [
+      3,
+      4
+    ],
+    "free3": 693,
+    "taken3": 48,
+    "free4": 1836,
+    "taken4": 37,
+    "unknown": 0,
+    "unknowns": []
   }
 }

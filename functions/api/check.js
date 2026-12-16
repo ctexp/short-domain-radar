@@ -7,7 +7,7 @@ export const PROVIDERS = {
   seus: { name: 'PublicFreeSuffix', zones: ['fs.kg', 'bg5.net', 'is-a.si'], officialUrl: 'https://s.eus/zh/whois', registerUrl: 'https://s.eus/' },
   zerexa: { name: 'Zerexa', zones: ['fj.kg'], officialUrl: 'https://nic.fj.kg/api', registerUrl: 'https://nic.fj.kg/' },
   furrydns: { name: 'FurryDNS', zones: ['xwx.me'], officialUrl: 'https://www.furrydns.com/whois/', registerUrl: 'https://www.furrydns.com/' },
-  wwxx: { name: 'DNS WWXX', zones: ['wwxx.uk'], officialUrl: 'https://dns.wwxx.uk/', registerUrl: 'https://dns.wwxx.uk/' },
+  wwxx: { name: 'DNS WWXX', zones: ['wwxx.uk', 'kk5.uk'], officialUrl: 'https://dns.wwxx.uk/', registerUrl: 'https://dns.wwxx.uk/' },
   dnshe: { name: 'DNSHE', zones: ['bbroot.com', 'l.cd', 'bot.cd'], officialUrl: 'https://dnshe.com/', registerUrl: 'https://dnshe.com/' },
 };
 
@@ -182,7 +182,8 @@ async function queryDnshe(domain, env) {
 }
 
 async function queryWwxx(domain) {
-  const suffix = 'wwxx.uk';
+  const suffix = PROVIDERS.wwxx.zones.find((zone) => domain.endsWith(`.${zone}`));
+  if (!suffix) throw new Error('WWXX 不支持这个域名后缀');
   const name = domain.slice(0, -(suffix.length + 1));
   const response = await fetch(`https://dns.wwxx.uk/api/check?name=${encodeURIComponent(name)}&suffix=${suffix}`, { headers: { accept: 'application/json' } });
   if (!response.ok) throw new Error(`WWXX HTTP ${response.status}`);
@@ -211,7 +212,7 @@ export async function onRequestPost({ request, env }) {
   try { payload = await request.json(); } catch { return json({ error: '请求格式无效。' }, 400); }
   const domain = normalizeDomain(payload.domain);
   const entry = providerFor(domain);
-  if (!entry) return json({ error: '暂不支持这个域名后缀。目前支持 loc.cc、gv.uy、kz.ci、xyz.ci、pvf.cc、fs.kg、bg5.net、is-a.si、fj.kg、xwx.me、wwxx.uk。' }, 400);
+  if (!entry) return json({ error: '暂不支持这个域名后缀。目前支持 loc.cc、gv.uy、kz.ci、xyz.ci、pvf.cc、fs.kg、bg5.net、is-a.si、fj.kg、xwx.me、wwxx.uk、kk5.uk。' }, 400);
   const [provider, config] = entry;
   const zone = config.zones.find((candidate) => domain.endsWith(`.${candidate}`));
   if (!isValidDomain(domain, zone)) return json({ error: '请输入合法的单标签域名，例如 hello.loc.cc。' }, 400);

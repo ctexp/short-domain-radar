@@ -5,7 +5,7 @@ const TARGETS = [
   ['freedns', 'kz.ci'], ['freedns', 'xyz.ci'], ['freedns', 'pvf.cc'],
   ['dnshe', 'bbroot.com'], ['dnshe', 'l.cd'], ['dnshe', 'bot.cd'],
   ['seus', 'fs.kg'], ['seus', 'bg5.net'], ['seus', 'is-a.si'],
-  ['zerexa', 'fj.kg'], ['furrydns', 'xwx.me'], ['yunamo', 'loc.cc'], ['yunamo', 'gv.uy'], ['wwxx', 'wwxx.uk'],
+  ['zerexa', 'fj.kg'], ['furrydns', 'xwx.me'], ['yunamo', 'loc.cc'], ['yunamo', 'gv.uy'], ['wwxx', 'wwxx.uk'], ['wwxx', 'kk5.uk'],
 ];
 
 function json(body, status = 200, headers = {}) {

@@ -5,6 +5,7 @@
 - Added the public DNSHE WHOIS API to the query page; scheduled scanning keeps DNS candidates and performs precise WHOIS checks only for user-initiated queries.
 - Documented the distinction between the public `endpoint=whois` lookup and the account-scoped `subdomains/list` management API; credentials are injected only as server-side secrets to avoid bulk-scan rate limits.
 - Removed DNSHE's ineffective official import form because it could not preserve the queried domain; the WHOIS query is now the single useful query entry.
+- Added WWXX's `kk5.uk` zone using the same public availability API, with three- and four-letter recommendations, direct queries and cross-suffix search; total coverage increased from 14 to 15 zones.
 
 ## v1.1.0 — Provider expansion and verification improvements
 

@@ -12,9 +12,9 @@
 | nic.fj.kg（Zerexa） | fj.kg | 标准保留词（无公开名单） |
 | FurryDNS（TransFur.io） | xwx.me | 标准保留词（无公开名单） |
 | Yunamo（NodeLoc） | loc.cc、gv.uy | 标准保留词 + Yunamo 公开 WHOIS 二次核验（无公开完整名单） |
-| DNS WWXX | wwxx.uk | 标准保留词 + 公开 availability API（扫描与用户查询均使用） |
+| DNS WWXX | wwxx.uk、kk5.uk | 标准保留词 + 公开 availability API（扫描与用户查询均使用） |
 
-14 个区都在 Public Suffix List 里。服务商事实来源见 `research/providers.md`；页面上标「未核实」的说法表示官方来源未能确认，不要当作事实。
+15 个区都在 Public Suffix List 里。服务商事实来源见 `research/providers.md`；页面上标「未核实」的说法表示官方来源未能确认，不要当作事实。
 
 ## 判断方法
 
@@ -34,7 +34,7 @@ DNS 只说明当前解析系统没有发现记录，不能证明服务商注册�
 | DNSHE | 定时扫描使用 DNS + 标准保留词；用户查询时调用公开 WHOIS | DNSHE WHOIS / 官方入口 |
 | PublicFreeSuffix | DNS + 官方保留词表；不接入登录型注册查询 | SEUS 控制台 |
 | Yunamo | `loc.cc`、`gv.uy` 使用 DNS + 标准保留词筛选，再调用公开 WHOIS 过滤已注册候选；用户查询同一 WHOIS API | Yunamo 注册查询 |
-| DNS WWXX | 定时扫描调用公开 availability API，扫描三位和四位；用户查询同样调用公开接口 | DNS WWXX 官方入口 |
+| DNS WWXX | `wwxx.uk`、`kk5.uk` 定时扫描调用公开 availability API，扫描三位和四位；用户查询同样调用公开接口 | DNS WWXX 官方入口 |
 
 Zerexa 和 DNS WWXX 的定时扫描会调用各自公开 availability API，Yunamo 会用公开 WHOIS 复核 DNS 候选；DNSHE 保持 DNS 候选并在用户主动查询时调用 WHOIS。只有明确可用的候选才进入推荐，超时、限流或未知结果不会当作可用。注册前请使用页面提供的官方入口再次确认。
 
@@ -47,7 +47,7 @@ Zerexa 和 DNS WWXX 的定时扫描会调用各自公开 availability API，Yuna
 - PublicFreeSuffix：通过公开 `https://s.eus/api/whois?domain=...` 查询 `fs.kg`、`bg5.net`、`is-a.si`。
 - Zerexa：通过公开 `https://nic.fj.kg/api/whois?domain=...&format=json` 查询 `fj.kg`。
 - FurryDNS：通过其 WHOIS 页面使用的公开 Supabase 查询函数查询 `xwx.me`。
-- DNS WWXX：通过公开 `https://dns.wwxx.uk/api/check?name=...&suffix=wwxx.uk` 查询 `wwxx.uk`，支持三位和四位，不接入需要登录的 `/api/apply`。
+- DNS WWXX：通过公开 `https://dns.wwxx.uk/api/check?name=...&suffix=...` 查询 `wwxx.uk` 和 `kk5.uk`，支持三位和四位，不接入需要登录的 `/api/apply`。
 - 匿名用户默认每天 3 次；短时间内的相同域名结果会缓存 60 秒。
 - WHOIS 明确返回“已注册”时，会写入永久 `DOMAIN_OVERRIDES` 排除层并从推荐列表隐藏；只有再次明确返回“可注册”时才清除；未知或错误不会改动列表。
 - `functions/api/check.js` 使用 Pages Function 作为服务端适配层；若未来需要凭据，凭据不会暴露到前端。
@@ -56,7 +56,7 @@ Zerexa 和 DNS WWXX 的定时扫描会调用各自公开 availability API，Yuna
 
 ## 跨后缀与服务商搜索
 
-首页提供“跨后缀与服务商搜索”：输入一个单标签名称后，后端会受控查询当前支持的 14 个区，比较该名称在不同后缀和服务商下的注册状态，并按可注册、需官方查询、未知/限流和已注册状态返回结果。可注册结果带对应服务商注册入口；一次搜索只消耗一次匿名查询额度，某个服务商失败不会阻断其他后缀结果。
+首页提供“跨后缀与服务商搜索”：输入一个单标签名称后，后端会受控查询当前支持的 15 个区，比较该名称在不同后缀和服务商下的注册状态，并按可注册、需官方查询、未知/限流和已注册状态返回结果。可注册结果带对应服务商注册入口；一次搜索只消耗一次匿名查询额度，某个服务商失败不会阻断其他后缀结果。
 
 DNSHE 使用服务端配置的 API Key + Secret 调用公开 WHOIS；未配置凭据或接口异常时，跨后缀结果会标记为未知/需官方查询，不会伪造自动状态。可注册结果带服务商注册入口，最终注册资格仍以官方页面为准。
 
@@ -66,11 +66,11 @@ DNSHE 使用服务端配置的 API Key + Secret 调用公开 WHOIS；未配置�
 
 - 本地 Wrangler：复制 `.dev.vars.example` 为 `.dev.vars`，设置自己的 `ADMIN_PASSWORD`，然后重启 `wrangler pages dev`。
 - Cloudflare Pages：在项目 Settings → Environment variables 中设置 `ADMIN_PASSWORD`，并重新部署。
-- 登录后可对 `loc.cc`、`gv.uy`、`kz.ci`、`xyz.ci`、`pvf.cc`、`fs.kg`、`bg5.net`、`is-a.si`、`fj.kg`、`xwx.me`、`wwxx.uk` 无限查询；当前还没有用户注册、用户配额和管理员用户管理。
+- 登录后可对 `loc.cc`、`gv.uy`、`kz.ci`、`xyz.ci`、`pvf.cc`、`fs.kg`、`bg5.net`、`is-a.si`、`fj.kg`、`xwx.me`、`wwxx.uk`、`kk5.uk` 无限查询；当前还没有用户注册、用户配额和管理员用户管理。
 
 查询结果只表示服务商当前返回的注册库状态，最终注册资格、价格和注册成功与否仍以服务商页面为准。
 
-关于位数：各服务商详情页是公开规则复核的准确信息；PFS 的三个区没有官方固定的位数限制，本站仍按当前词表范围扫描，并不代表只能注册这些长度。Yunamo 的公开资料显示 `loc.cc`、`gv.uy` 可使用 3–63 个字符，本站推荐并扫描流行三字母 + 流行四字母。DNS WWXX 当前按三位和四位扫描，二位暂不纳入本站范围，但其完整开放范围仍标记为“未核实”。DNSHE、freedns.my、fj.kg 和 xwx.me 的官方最短 / 最长位数也没有完整公开，本站扫描范围同样只是雷达策略。
+关于位数：各服务商详情页是公开规则复核的准确信息；PFS 的三个区没有官方固定的位数限制，本站仍按当前词表范围扫描，并不代表只能注册这些长度。Yunamo 的公开资料显示 `loc.cc`、`gv.uy` 可使用 3–63 个字符，本站推荐并扫描流行三字母 + 流行四字母。DNS WWXX 的 `wwxx.uk`、`kk5.uk` 均按三位和四位扫描，二位暂不纳入本站范围，但其完整开放范围仍标记为“未核实”。DNSHE、freedns.my、fj.kg 和 xwx.me 的官方最短 / 最长位数也没有完整公开，本站扫描范围同样只是雷达策略。
 
 配额、有效期、邀请 / 准入、Cloudflare 委派和保留词等信息集中记录在 `research/providers.md` 的 2026-12-15 复核附录，并同步展示在各 provider 详情页；标记“未核实”的字段不要当作服务商承诺。
 
@@ -85,7 +85,7 @@ providers/fjkg.html         fj.kg
 providers/furrydns.html     xwx.me
 providers/yunamo.html       loc.cc、gv.uy
 providers/wwxx.html         wwxx.uk
-featured.html               跨 14 个区的精选推荐
+featured.html               跨 15 个区的精选推荐
 assets/style.css            样式（仿 FreeDNS 雷达 Space：浅绿底、白卡、绿大数字、绿描边芯片）
 assets/radar.js             前端逻辑（读 data/snapshot.json 渲染）
 functions/api/check.js      Pages Function：单域名查询适配器

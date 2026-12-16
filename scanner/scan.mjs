@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Short-domain availability scan for 14 zones (port of
+ * Short-domain availability scan for 15 zones (port of
  * ~/workspace/freedns-scan/scan3.py, Node edition).
  *
  * Scope (per zone): 2-letter full enumeration (676), popular 3-letter
@@ -24,7 +24,7 @@
  *   Yunamo zones (loc.cc, gv.uy): standard reserved set plus public WHOIS
  *     verification for DNS-free candidates.
  *   DNSHE, fj.kg, and xwx.me: standard reserved set only (no public list exists).
- *   wwxx.uk: public availability API is used instead of DNS because the zone has wildcard-like DNS responses.
+ *   WWXX zones (wwxx.uk, kk5.uk): public availability API is used instead of DNS because the zones have wildcard-like DNS responses.
  *   All zones: the standard reserved set (zones.json `reserved`).
  *
  * Counts follow the FreeDNS radar Space convention:
@@ -38,7 +38,7 @@
  *   scanner/out/results-<zone>.json — raw per-name status
  *   scanner/out/summary.json    — per-zone counts
  *
- * Usage: node scanner/scan.mjs [zone ...]   (no args = all 14 zones)
+ * Usage: node scanner/scan.mjs [zone ...]   (no args = all 15 zones)
  * The scan is network-bound and takes longer with A+NS validation; run
  * detached via scanner/update.sh and poll the logs.
  */

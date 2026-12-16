@@ -31,7 +31,7 @@
 <div class="wrap">
   <nav class="breadcrumb"><a href="../index.html">← 返回总览</a></nav>
   <h1>DNS WWXX</h1>
-  <p class="sub">wwxx.uk　上次扫描：<b id="scannedAt">加载中…</b></p>
+  <p class="sub">wwxx.uk · kk5.uk　上次扫描：<b id="scannedAt">加载中…</b></p>
 
   <div id="zoneCards" class="cards" style="margin-bottom:16px"></div>
 
@@ -40,7 +40,7 @@
     <dl class="kv">
       <dt>运营方</dt><dd>DNS WWXX</dd>
       <dt>网站地址</dt><dd><a href="https://dns.wwxx.uk/" target="_blank" rel="noopener">https://dns.wwxx.uk/</a></dd>
-      <dt>位数要求</dt><dd>本站按三位和四位名称扫描，暂不开放二位名称；首页输入框观察到最大长度 30，官方完整最短 / 最长开放范围<span class="unverified">未核实</span>。</dd>
+      <dt>位数要求</dt><dd>本站支持 wwxx.uk、kk5.uk 两个区，均按三位和四位名称扫描，暂不开放二位名称；首页输入框观察到最大长度 30，官方完整最短 / 最长开放范围<span class="unverified">未核实</span>。</dd>
       <dt>邀请 / 准入</dt><dd>需要注册账号并通过平台审核；官网提供邀请奖励：好友注册并激活首个域名后，邀请人得积分；具体奖励活动可能随时间调整。</dd>
       <dt>配额</dt><dd>官网当前说明为每个账号最多 3 个域名。</dd>
       <dt>CF 托管</dt><dd>官方支持 A / AAAA / CNAME / TXT / MX 以及自定义 NS 委派，可自行管理 DNS；是否能以独立 Cloudflare zone 完成托管<span class="unverified">未核实</span>。</dd>
@@ -53,10 +53,10 @@
 
   <div class="card">
     <h2>直接查询注册库</h2>
-    <p class="small">输入完整域名或前缀，查询 WWXX 公开可用性接口。匿名用户每天 3 次。</p>
+    <p class="small">输入完整域名或前缀，查询 WWXX 公开可用性接口。支持 wwxx.uk、kk5.uk；匿名用户每天 3 次。</p>
     <form id="queryForm" class="domain-query">
       <input id="queryInput" type="text" placeholder="例如 example 或 example.wwxx.uk" autocomplete="off" required>
-      <select id="queryZone" aria-label="选择后缀"><option value="wwxx.uk">.wwxx.uk</option></select>
+      <select id="queryZone" aria-label="选择后缀"><option value="wwxx.uk">.wwxx.uk</option><option value="kk5.uk">.kk5.uk</option></select>
       <button type="submit" class="btn-primary">查询状态</button>
     </form>
     <div id="queryResult" class="query-result" role="status" aria-live="polite"></div>
@@ -87,12 +87,12 @@
 
   <div class="card">
     <h2>判断方法</h2>
-    <p class="muted">定时扫描使用 Cloudflare 与 Google DoH 对 A、NS 记录进行交叉验证，仅一致返回 NXDOMAIN 才作为 DNS 候选；用户主动查询时调用 DNS WWXX 公开 `/api/check` 接口。查询结果仅代表服务商当前返回状态，最终以官方注册流程为准。</p>
+    <p class="muted">定时扫描使用 WWXX 公开 availability API 扫描 wwxx.uk、kk5.uk 的三位和四位流行词；用户主动查询时调用同一公开接口。查询结果仅代表服务商当前返回状态，最终以官方注册流程为准。</p>
   </div>
 </div>
 <div id="toast" class="toast" role="status"></div>
 <script>
-window.RADAR = { mode: 'provider', provider: 'wwxx', zones: ['wwxx.uk'], snapshotPath: '../data/snapshot.json', query: { zones: ['wwxx.uk'] }, verification: { mode: 'provider-api', method: 'WWXX availability API', url: 'https://dns.wwxx.uk/', label: '打开 DNS WWXX 官方页面 ↗' } };
+window.RADAR = { mode: 'provider', provider: 'wwxx', zones: ['wwxx.uk', 'kk5.uk'], snapshotPath: '../data/snapshot.json', query: { zones: ['wwxx.uk', 'kk5.uk'] }, verification: { mode: 'provider-api', method: 'WWXX availability API', url: 'https://dns.wwxx.uk/', label: '打开 DNS WWXX 官方页面 ↗' } };
 </script>
 <script src="../assets/radar.js?v=20261210-1"></script>
 </body>
