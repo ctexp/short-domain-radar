@@ -7,7 +7,7 @@
 | 服务商 | 区 | 排除表 |
 | --- | --- | --- |
 | freedns.my | kz.ci、pvf.cc、xyz.ci | 注册局公开名单（`data/freedns-domains.json`，704 个名，2026-12-07 抓取）+ 标准保留词 |
-| DNSHE | bbroot.com、l.cd、bot.cd | 标准保留词（无公开名单） |
+| DNSHE | bbroot.com、l.cd、bot.cd | 标准保留词 + DNSHE 公开 WHOIS 二次核验（无公开名单） |
 | PublicFreeSuffix（s.eus） | fs.kg、bg5.net、is-a.si | 官方保留词表（`data/pfs-reserved-words.txt`，529 词，2026-12-07 抓取）+ 标准保留词 |
 | nic.fj.kg（Zerexa） | fj.kg | 标准保留词（无公开名单） |
 | FurryDNS（TransFur.io） | xwx.me | 标准保留词（无公开名单） |
@@ -31,12 +31,12 @@ DNS 只说明当前解析系统没有发现记录，不能证明服务商注册�
 | freedns.my | 定时扫描使用 DNS + `domains.php`；用户查询时调用官方 WHOIS，公开名单可能不覆盖 DNSHE 注册名 | freedns.my 官方核验入口 |
 | Zerexa | DNS + 官方 availability API；API 确认可用后才进入空闲名单 | nic.fj.kg 注册查询 |
 | FurryDNS | DNS + 标准保留词；不接入自动注册库查询 | FurryDNS 官方核验入口 |
-| DNSHE | DNS + 标准保留词；不接入自动注册库查询 | DNSHE 官方入口 |
+| DNSHE | 配置服务端 Secret 时使用 DNS + 公开 WHOIS 二次核验；未配置时回退为 DNS 候选 | DNSHE WHOIS / 官方入口 |
 | PublicFreeSuffix | DNS + 官方保留词表；不接入登录型注册查询 | SEUS 控制台 |
 | Yunamo | `loc.cc`、`gv.uy` 使用 DNS + 标准保留词筛选，再调用公开 WHOIS 过滤已注册候选；用户查询同一 WHOIS API | Yunamo 注册查询 |
 | DNS WWXX | 定时扫描调用公开 availability API，扫描三位和四位；用户查询同样调用公开接口 | DNS WWXX 官方入口 |
 
-Zerexa 和 DNS WWXX 的定时扫描会调用各自公开 availability API，Yunamo 会用公开 WHOIS 复核 DNS 候选；只有明确可用的候选才进入推荐，超时、限流或未知结果不会当作可用。注册前请使用页面提供的官方入口再次确认。
+Zerexa 和 DNS WWXX 的定时扫描会调用各自公开 availability API，Yunamo 和 DNSHE 会用公开 WHOIS 复核 DNS 候选；只有明确可用的候选才进入推荐，超时、限流或未知结果不会当作可用。注册前请使用页面提供的官方入口再次确认。
 
 ## 直接查询注册库
 
@@ -52,13 +52,13 @@ Zerexa 和 DNS WWXX 的定时扫描会调用各自公开 availability API，Yuna
 - WHOIS 明确返回“已注册”时，会写入永久 `DOMAIN_OVERRIDES` 排除层并从推荐列表隐藏；只有再次明确返回“可注册”时才清除；未知或错误不会改动列表。
 - `functions/api/check.js` 使用 Pages Function 作为服务端适配层；若未来需要凭据，凭据不会暴露到前端。
 - 如果配置 Cloudflare KV 绑定 `QUERY_LIMITS`，每日配额会持久化；配置 `DOMAIN_OVERRIDES` 后，WHOIS 覆盖状态会在多个 Worker 实例和用户之间共享。未配置时两者使用 Worker 实例内存回退，适合 MVP，不适合高流量长期运行。
-- DNSHE、PublicFreeSuffix、Zerexa 和 FurryDNS 详情页提供官方查询入口：输入前缀后会复制完整域名并打开对应官方页面，由用户在官方页面提交查询。
+- DNSHE 详情页支持服务端公开 WHOIS 查询，并保留官方页面入口；PublicFreeSuffix、Zerexa 和 FurryDNS 详情页提供官方查询入口：输入前缀后会复制完整域名并打开对应官方页面，由用户在官方页面提交查询。
 
 ## 跨后缀与服务商搜索
 
 首页提供“跨后缀与服务商搜索”：输入一个单标签名称后，后端会受控查询当前支持的 14 个区，比较该名称在不同后缀和服务商下的注册状态，并按可注册、需官方查询、未知/限流和已注册状态返回结果。可注册结果带对应服务商注册入口；一次搜索只消耗一次匿名查询额度，某个服务商失败不会阻断其他后缀结果。
 
-DNSHE 因实际接口要求 API Key + Secret，跨后缀结果会标记为“需官方查询”，不会伪造自动状态。可注册结果带服务商注册入口，最终注册资格仍以官方页面为准。
+DNSHE 使用服务端配置的 API Key + Secret 调用公开 WHOIS；未配置凭据或接口异常时，跨后缀结果会标记为未知/需官方查询，不会伪造自动状态。可注册结果带服务商注册入口，最终注册资格仍以官方页面为准。
 
 ## 管理员入口
 

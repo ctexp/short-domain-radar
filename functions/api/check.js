@@ -153,6 +153,34 @@ async function queryFurryDns(domain) {
   throw new Error('FurryDNS 返回了无法识别的查询结果');
 }
 
+async function queryDnshe(domain, env) {
+  if (!env.DNSHE_API_KEY || !env.DNSHE_API_SECRET) throw new Error('DNSHE_API_NOT_CONFIGURED');
+  const url = new URL('https://api005.dnshe.com/index.php');
+  url.searchParams.set('m', 'domain_hub');
+  url.searchParams.set('endpoint', 'whois');
+  url.searchParams.set('domain', domain);
+  const response = await fetch(url, {
+    headers: {
+      'X-API-Key': env.DNSHE_API_KEY,
+      'X-API-Secret': env.DNSHE_API_SECRET,
+      accept: 'application/json',
+    },
+  });
+  if (!response.ok) throw new Error(`DNSHE HTTP ${response.status}`);
+  const data = await response.json();
+  if (data.success !== true || typeof data.registered !== 'boolean') throw new Error('DNSHE 返回了无法识别的 WHOIS 结果');
+  if (data.registered === false || data.status === 'unregistered') {
+    return result('dnshe', domain, 'available', { message: 'DNSHE WHOIS 未找到该域名记录，当前看起来可以注册。' });
+  }
+  if (data.registered === true) {
+    return result('dnshe', domain, 'registered', {
+      message: 'DNSHE WHOIS 已找到该域名记录。',
+      details: { status: data.status, registeredAt: data.registered_at || data.created_at, expiresAt: data.expires_at, nameservers: data.nameservers || data.name_servers },
+    });
+  }
+  throw new Error('DNSHE 返回了无法识别的 WHOIS 状态');
+}
+
 async function queryWwxx(domain) {
   const suffix = 'wwxx.uk';
   const name = domain.slice(0, -(suffix.length + 1));
@@ -166,12 +194,13 @@ async function queryWwxx(domain) {
   throw new Error('WWXX 返回了无法识别的查询状态');
 }
 
-export async function queryProvider(provider, domain) {
+export async function queryProvider(provider, domain, env) {
   if (provider === 'yunamo') return queryYunamo(domain);
   if (provider === 'freedns') return queryFreeDns(domain);
   if (provider === 'seus') return querySeus(domain);
   if (provider === 'zerexa') return queryZerexa(domain);
   if (provider === 'furrydns') return queryFurryDns(domain);
+  if (provider === 'dnshe') return queryDnshe(domain, env);
   if (provider === 'wwxx') return queryWwxx(domain);
   throw new Error('provider has no automated query adapter');
 }
@@ -195,7 +224,7 @@ export async function onRequestPost({ request, env }) {
   if (!quota.allowed) return json({ error: '匿名查询次数已用完，请明天再试。', remaining: 0 }, 429, { 'retry-after': '86400' });
 
   try {
-    const value = await queryProvider(provider, domain);
+    const value = await queryProvider(provider, domain, env);
     await saveOverride(env, domain, provider, value.status);
     memoryCache.set(key, { value, expiresAt: Date.now() + MEMORY_TTL_MS });
     return json({ ...value, remaining: quota.remaining, admin });
@@ -203,7 +232,9 @@ export async function onRequestPost({ request, env }) {
     const detail = error instanceof Error ? error.message : String(error);
     const upstreamLimited = detail === 'UPSTREAM_RATE_LIMITED';
     return json({
-      error: upstreamLimited
+      error: detail === 'DNSHE_API_NOT_CONFIGURED'
+        ? 'DNSHE WHOIS API 尚未配置，请打开官方页面复核。'
+        : upstreamLimited
         ? `${config.name} 暂时限制了服务器查询，请打开官方页面直接复核。`
         : '服务商查询暂时不可用，请稍后重试或打开官方页面确认。',
       code: upstreamLimited ? 'provider_rate_limited' : 'provider_unavailable',

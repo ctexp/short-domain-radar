@@ -48,7 +48,7 @@
       <dt>CF 托管</dt><dd>支持自定义 NS / 外部 DNS 的公开说明有限；是否可将这三个区作为独立 Cloudflare zone 托管<span class="unverified">未核实</span>，请以控制台可选项为准。</dd>
       <dt>有效期</dt><dd>2026-01-01 起新注册域名默认 1 年；到期前 180 天可免费续期，续期次数不限，正常使用即可长期保留。</dd>
       <dt>保留词</dt><dd>未发现公开、完整的保留词清单<span class="unverified">未核实</span>；注册仍可能受风控、滥用政策和系统词限制。</dd>
-      <dt>当前实现</dt><dd>DNS-only：Cloudflare 与 Google DoH 对 A、NS 记录交叉验证，再叠加标准保留词；不接入 WHOIS 或账户 API 自动复核。</dd>
+      <dt>当前实现</dt><dd>定时扫描使用 DNS + 标准保留词筛选，再调用 DNSHE 公开 WHOIS API 二次核验；页面查询使用同一接口。API 凭据只在服务端配置。</dd>
       <dt>可用性说明</dt><dd>DNS 没有记录不等于注册库中一定没有名字；页面名单属于 DNS 候选，注册前请在 DNSHE 官方入口再次确认。</dd>
     </dl>
   </div>
@@ -56,6 +56,21 @@
   <div class="card">
     <h2>注册状态核验</h2>
     <div id="verificationBody" class="verification">加载中…</div>
+  </div>
+
+  <div class="card">
+    <h2>DNSHE WHOIS 查询</h2>
+    <p class="small">通过服务端配置的 DNSHE WHOIS API 查询全局注册状态。接口未配置时请使用下方官方页面。匿名用户每天 3 次。</p>
+    <form id="queryForm" class="domain-query">
+      <input id="queryInput" type="text" placeholder="例如 hello 或 hello.l.cd" autocomplete="off" required>
+      <select id="queryZone" aria-label="选择后缀">
+        <option value="bbroot.com">.bbroot.com</option>
+        <option value="l.cd">.l.cd</option>
+        <option value="bot.cd">.bot.cd</option>
+      </select>
+      <button type="submit" class="btn-primary">查询 DNSHE WHOIS</button>
+    </form>
+    <div id="queryResult" class="query-result" role="status" aria-live="polite"></div>
   </div>
 
   <div class="card">
@@ -103,12 +118,12 @@
 
   <div class="card">
     <h2>判断方法</h2>
-    <p class="muted">Cloudflare 与 Google DoH 对 A、NS 记录交叉验证，只有一致返回 NXDOMAIN 才列为空闲，再叠加标准保留词。DNSHE 注册但未配置 DNS 记录的名字可能被列为候选，请以官方注册入口为准。点芯片复制完整域名。</p>
+    <p class="muted">Cloudflare 与 Google DoH 对 A、NS 记录交叉验证，再由 DNSHE 公开 WHOIS API 对 DNS 空闲候选进行二次核验；只有 WHOIS 明确返回未注册才进入推荐。API 超时、限流或未配置凭据时保留为 DNS 候选，注册前请以官方注册入口为准。点芯片复制完整域名。</p>
   </div>
 </div>
 <div id="toast" class="toast" role="status"></div>
 <script>
-window.RADAR = { mode: 'provider', provider: 'dnshe', zones: ['bbroot.com', 'l.cd', 'bot.cd'], snapshotPath: '../data/snapshot.json', officialQuery: { zones: ['bbroot.com', 'l.cd', 'bot.cd'], url: 'https://dnshe.com/' }, verification: { mode: 'dns-only', url: 'https://dnshe.com/', label: '打开 DNSHE 官方入口 ↗' } };
+window.RADAR = { mode: 'provider', provider: 'dnshe', zones: ['bbroot.com', 'l.cd', 'bot.cd'], snapshotPath: '../data/snapshot.json', query: { zones: ['bbroot.com', 'l.cd', 'bot.cd'] }, officialQuery: { zones: ['bbroot.com', 'l.cd', 'bot.cd'], url: 'https://dnshe.com/' }, verification: { mode: 'provider-api', method: 'DNSHE public WHOIS', url: 'https://dnshe.com/', label: '打开 DNSHE 官方入口 ↗' } };
 </script>
 <script src="../assets/radar.js?v=20261210-1"></script>
 </body>

@@ -23,7 +23,9 @@
  *     reserved-words list (data/pfs-reserved-words.txt).
  *   Yunamo zones (loc.cc, gv.uy): standard reserved set plus public WHOIS
  *     verification for DNS-free candidates.
- *   fj.kg, xwx.me, and DNSHE zones: standard reserved set only (no public list exists).
+ *   DNSHE zones: standard reserved set plus public WHOIS verification when
+ *     server-side credentials are configured.
+ *   fj.kg and xwx.me: standard reserved set only (no public list exists).
  *   wwxx.uk: public availability API is used instead of DNS because the zone has wildcard-like DNS responses.
  *   All zones: the standard reserved set (zones.json `reserved`).
  *
@@ -72,6 +74,26 @@ const DOH_RESOLVERS = [
 // without an anonymous, documented check remain DNS-only and are labeled as
 // such in the site; an API failure is never treated as available.
 const PROVIDER_VERIFIERS = {
+  dnshe: {
+    method: 'DNSHE public WHOIS',
+    isConfigured: () => Boolean(process.env.DNSHE_API_KEY && process.env.DNSHE_API_SECRET),
+    async check(label, zone) {
+      const url = new URL('https://api005.dnshe.com/index.php');
+      url.searchParams.set('m', 'domain_hub');
+      url.searchParams.set('endpoint', 'whois');
+      url.searchParams.set('domain', `${label}.${zone}`);
+      const r = await fetch(url, {
+        headers: { 'X-API-Key': process.env.DNSHE_API_KEY, 'X-API-Secret': process.env.DNSHE_API_SECRET, Accept: 'application/json' },
+        signal: AbortSignal.timeout(10000),
+      });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const j = await r.json();
+      if (j.success !== true || typeof j.registered !== 'boolean') throw new Error('invalid WHOIS response');
+      if (j.registered === true) return 'taken';
+      if (j.registered === false || j.status === 'unregistered') return 'free';
+      return 'unknown';
+    },
+  },
   yunamo: {
     method: 'Yunamo public WHOIS',
     async check(label, zone) {
@@ -275,7 +297,7 @@ function buildZoneResult(zoneCfg, byLen) {
 
 async function verifyFreeCandidates(zoneCfg, zr) {
   const verifier = PROVIDER_VERIFIERS[zoneCfg.provider];
-  if (!verifier) {
+  if (!verifier || (verifier.isConfigured && !verifier.isConfigured())) {
     zr.verification = { mode: 'dns-only', method: 'DNS + exclusion lists', checked: 0, registered: 0, unknown: 0 };
     return;
   }

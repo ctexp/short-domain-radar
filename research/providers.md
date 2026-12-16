@@ -29,11 +29,9 @@ A subdomain of any of them can therefore be added as a regular Cloudflare zone
 
 ## DNSHE — bbroot.com, l.cd, bot.cd
 
-These three DNSHE zones are included in the radar as DNS-only zones. No public
-registration list is currently used, and no WHOIS/API query is performed by
-the scheduled scanner. The availability lists are therefore DNS candidates,
-with the standard reserved-word exclusions applied; registration should be
-confirmed through DNSHE's official entry point before use.
+These three DNSHE zones use DNS plus the provider's public WHOIS API when the
+server-side API secrets are configured. Without those secrets, the scanner
+falls back to DNS candidates with standard reserved-word exclusions.
 
 ### DNSHE WHOIS browser investigation — 2026-12-16
 
@@ -51,11 +49,12 @@ Cookie: <logged-in DNSHE session cookies>
 The response contains `data.registered`, `data.status`, `data.created_at`,
 `data.expires_at`, `data.name_servers`, and redacted registrant fields. A
 request without the logged-in Cookie and CSRF session returned HTTP 401 with
-`auth_required: true`. Therefore this is a login-session AJAX endpoint, not a
-public API that the radar can safely call from Cloudflare Pages. The API-Key
-`subdomains/list` endpoint tested separately is account-scoped and cannot be
-used as global WHOIS either. DNSHE full-scan second verification remains
-blocked until the provider publishes a server-to-server/global WHOIS API.
+`auth_required: true`. The documented server-to-server path is:
+`GET https://api005.dnshe.com/index.php?m=domain_hub&endpoint=whois&domain=...`.
+With replacement credentials tested on 2026-12-16, it returned
+`registered: true` for `vip.l.cd` and `neo.bbroot.com`, and
+`registered: false` / `status: unregistered` for `foo.example.com`. The
+account-scoped `subdomains/list` endpoint remains unsuitable for global WHOIS.
 
 ## 1. freedns.my — kz.ci, pvf.cc, xyz.ci
 
@@ -200,6 +199,7 @@ Radar implementation note: for both Yunamo zones, the scanner first requires Clo
 
 - DNSHE quota announcement: <https://my.dnshe.com/announcements/4/DNSHE-Free-Domain-Registration-Quota-Optimization-Announcement.html>
 - DNSHE annual renewal announcement: <https://my.dnshe.com/announcements/6/DNSHE-Free-Domain-Registration-Duration-Adjustment-Notice-Introduction-of-an-Annual-Registration-System.html>
+- DNSHE public WHOIS API documentation: <https://my.dnshe.com/knowledgebase/13/DNSHE%E5%85%8D%E8%B4%B9%E5%9F%9F%E5%90%8DAPI%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3V2.0.html?language=chinese>
 - DNSHE renewal documentation: <https://my.dnshe.com/knowledgebase/5/DNSHE-Free-Domain-Renewal-and-API-Command-Renewal-Methods.html>
 - freedns.my current domain list and rules: <https://freedns.my/domains.php>
 - freedns.my current FAQ: <https://freedns.my/faq.php?c=start>

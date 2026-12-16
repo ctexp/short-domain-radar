@@ -2,7 +2,8 @@
 
 ## 未发布
 
-暂无已发布变更。
+- 接入 DNSHE 公开 WHOIS API 查询入口，并用于 DNSHE 三个区的 DNS 候选二次核验。
+- 明确区分公开 `endpoint=whois` 全局查询与账号范围的 `subdomains/list` 管理接口；凭据只通过服务端 Secret 注入。
 
 ## v1.1.0 — 扩展提供商与核验能力
 

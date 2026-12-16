@@ -23,19 +23,6 @@ function validName(name) {
   return name.length > 0 && name.length <= 63 && /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(name);
 }
 
-function manualResult(provider, zone, name) {
-  return {
-    provider,
-    providerName: PROVIDERS[provider].name,
-    zone,
-    domain: `${name}.${zone}`,
-    status: 'manual',
-    message: '该服务商暂未接入免 Key 自动查询，请打开官方页面复核。',
-    officialUrl: PROVIDERS[provider].officialUrl,
-    registerUrl: PROVIDERS[provider].registerUrl,
-  };
-}
-
 export async function onRequestPost({ request, env }) {
   let payload;
   try { payload = await request.json(); } catch { return json({ error: '请求格式无效。' }, 400); }
@@ -54,12 +41,8 @@ export async function onRequestPost({ request, env }) {
       if (current >= TARGETS.length) return;
       const [provider, zone] = TARGETS[current];
       const domain = `${name}.${zone}`;
-      if (provider === 'dnshe') {
-        results[current] = manualResult(provider, zone, name);
-        continue;
-      }
       try {
-        const value = await queryProvider(provider, domain);
+        const value = await queryProvider(provider, domain, env);
         await saveOverride(env, domain, provider, value.status);
         results[current] = { ...value, providerName: PROVIDERS[provider].name, zone };
       } catch (error) {
