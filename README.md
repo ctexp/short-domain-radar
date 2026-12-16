@@ -107,7 +107,7 @@ wrangler.toml               Cloudflare Pages 项目配置
 ## 本地重扫
 
 ```bash
-bash scanner/update.sh        # 全量 13 区；启用 A+NS 交叉验证后耗时更长（本机出口限速约 10 次/秒）
+bash scanner/update.sh        # 全量 14 区；启用 A+NS 交叉验证后耗时更长（本机出口限速约 10 次/秒）
 node scanner/scan.mjs fj.kg   # 只扫一个区
 ```
 

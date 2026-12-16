@@ -104,6 +104,7 @@ GET https://dns.wwxx.uk/api/check?name=example&suffix=wwxx.uk
 - [x] 管理员可执行完整跨后缀查询，不消耗匿名额度。
 - [x] 某个服务商失败时，其他后缀仍返回结果。
 - [x] 明确区分“可注册”和“未核实”，不把超时或限流显示为可用。
+- [x] DNSHE 在跨后缀搜索中使用公开 WHOIS；未配置服务端 Secret 或触发限流时返回“未核实”，不伪造可用状态。
 - [x] WHOIS/availability 明确返回已注册时继续写入永久 `DOMAIN_OVERRIDES`。
 
 ### 注册入口与邀请链接
