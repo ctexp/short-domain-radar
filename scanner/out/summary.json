@@ -4,10 +4,10 @@
       2,
       3
     ],
-    "free2": 153,
-    "taken2": 523,
-    "free3": 474,
-    "taken3": 267,
+    "free2": 152,
+    "taken2": 524,
+    "free3": 467,
+    "taken3": 274,
     "unknown": 0,
     "unknowns": []
   },
@@ -16,10 +16,10 @@
       2,
       3
     ],
-    "free2": 239,
-    "taken2": 437,
-    "free3": 566,
-    "taken3": 175,
+    "free2": 230,
+    "taken2": 446,
+    "free3": 564,
+    "taken3": 177,
     "unknown": 0,
     "unknowns": []
   },
@@ -28,10 +28,10 @@
       2,
       3
     ],
-    "free2": 301,
-    "taken2": 375,
-    "free3": 569,
-    "taken3": 172,
+    "free2": 297,
+    "taken2": 379,
+    "free3": 568,
+    "taken3": 173,
     "unknown": 0,
     "unknowns": []
   },
@@ -42,8 +42,8 @@
     ],
     "free2": 437,
     "taken2": 239,
-    "free3": 624,
-    "taken3": 117,
+    "free3": 623,
+    "taken3": 118,
     "unknown": 0,
     "unknowns": []
   },
@@ -54,8 +54,8 @@
     ],
     "free2": 507,
     "taken2": 169,
-    "free3": 580,
-    "taken3": 161,
+    "free3": 579,
+    "taken3": 162,
     "unknown": 0,
     "unknowns": []
   },
@@ -66,8 +66,8 @@
     ],
     "free2": 351,
     "taken2": 325,
-    "free3": 586,
-    "taken3": 155,
+    "free3": 585,
+    "taken3": 156,
     "unknown": 0,
     "unknowns": []
   },
@@ -106,10 +106,10 @@
       2,
       3
     ],
-    "free2": 328,
-    "taken2": 348,
-    "free3": 640,
-    "taken3": 101,
+    "free2": 327,
+    "taken2": 349,
+    "free3": 636,
+    "taken3": 105,
     "unknown": 0,
     "unknowns": []
   },
@@ -118,8 +118,8 @@
       2,
       3
     ],
-    "free2": 444,
-    "taken2": 232,
+    "free2": 443,
+    "taken2": 233,
     "free3": 632,
     "taken3": 109,
     "unknown": 0,
@@ -130,10 +130,10 @@
       3,
       4
     ],
-    "free3": 239,
-    "taken3": 502,
-    "free4": 1326,
-    "taken4": 547,
+    "free3": 240,
+    "taken3": 501,
+    "free4": 1328,
+    "taken4": 545,
     "unknown": 0,
     "unknowns": []
   },
@@ -154,10 +154,10 @@
       3,
       4
     ],
-    "free3": 590,
-    "taken3": 151,
-    "free4": 1782,
-    "taken4": 91,
+    "free3": 589,
+    "taken3": 152,
+    "free4": 1781,
+    "taken4": 92,
     "unknown": 0,
     "unknowns": []
   },
@@ -166,10 +166,10 @@
       3,
       4
     ],
-    "free3": 683,
-    "taken3": 58,
-    "free4": 1833,
-    "taken4": 40,
+    "free3": 681,
+    "taken3": 60,
+    "free4": 1832,
+    "taken4": 41,
     "unknown": 0,
     "unknowns": []
   }
