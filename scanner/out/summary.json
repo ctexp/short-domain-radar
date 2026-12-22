@@ -4,10 +4,10 @@
       2,
       3
     ],
-    "free2": 152,
-    "taken2": 524,
-    "free3": 467,
-    "taken3": 274,
+    "free2": 138,
+    "taken2": 538,
+    "free3": 465,
+    "taken3": 276,
     "unknown": 0,
     "unknowns": []
   },
@@ -16,10 +16,10 @@
       2,
       3
     ],
-    "free2": 230,
-    "taken2": 446,
-    "free3": 564,
-    "taken3": 177,
+    "free2": 226,
+    "taken2": 450,
+    "free3": 561,
+    "taken3": 180,
     "unknown": 0,
     "unknowns": []
   },
@@ -28,10 +28,10 @@
       2,
       3
     ],
-    "free2": 297,
-    "taken2": 379,
-    "free3": 568,
-    "taken3": 173,
+    "free2": 293,
+    "taken2": 383,
+    "free3": 565,
+    "taken3": 176,
     "unknown": 0,
     "unknowns": []
   },
@@ -52,8 +52,8 @@
       2,
       3
     ],
-    "free2": 507,
-    "taken2": 169,
+    "free2": 506,
+    "taken2": 170,
     "free3": 579,
     "taken3": 162,
     "unknown": 0,
@@ -66,8 +66,8 @@
     ],
     "free2": 351,
     "taken2": 325,
-    "free3": 585,
-    "taken3": 156,
+    "free3": 584,
+    "taken3": 157,
     "unknown": 0,
     "unknowns": []
   },
@@ -75,8 +75,8 @@
     "lengths": [
       4
     ],
-    "free4": 1799,
-    "taken4": 74,
+    "free4": 1796,
+    "taken4": 77,
     "unknown": 0,
     "unknowns": []
   },
@@ -106,10 +106,10 @@
       2,
       3
     ],
-    "free2": 327,
-    "taken2": 349,
-    "free3": 636,
-    "taken3": 105,
+    "free2": 322,
+    "taken2": 354,
+    "free3": 632,
+    "taken3": 109,
     "unknown": 0,
     "unknowns": []
   },
@@ -118,8 +118,8 @@
       2,
       3
     ],
-    "free2": 443,
-    "taken2": 233,
+    "free2": 442,
+    "taken2": 234,
     "free3": 632,
     "taken3": 109,
     "unknown": 0,
@@ -130,10 +130,10 @@
       3,
       4
     ],
-    "free3": 240,
-    "taken3": 501,
-    "free4": 1328,
-    "taken4": 545,
+    "free3": 241,
+    "taken3": 500,
+    "free4": 1329,
+    "taken4": 544,
     "unknown": 0,
     "unknowns": []
   },
@@ -154,10 +154,10 @@
       3,
       4
     ],
-    "free3": 589,
-    "taken3": 152,
-    "free4": 1781,
-    "taken4": 92,
+    "free3": 587,
+    "taken3": 154,
+    "free4": 1780,
+    "taken4": 93,
     "unknown": 0,
     "unknowns": []
   },
@@ -166,8 +166,8 @@
       3,
       4
     ],
-    "free3": 681,
-    "taken3": 60,
+    "free3": 680,
+    "taken3": 61,
     "free4": 1832,
     "taken4": 41,
     "unknown": 0,
