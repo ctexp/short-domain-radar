@@ -6,8 +6,8 @@
     ],
     "free2": 139,
     "taken2": 537,
-    "free3": 457,
-    "taken3": 284,
+    "free3": 456,
+    "taken3": 285,
     "unknown": 0,
     "unknowns": []
   },
@@ -28,10 +28,10 @@
       2,
       3
     ],
-    "free2": 282,
-    "taken2": 394,
-    "free3": 565,
-    "taken3": 176,
+    "free2": 277,
+    "taken2": 399,
+    "free3": 562,
+    "taken3": 179,
     "unknown": 0,
     "unknowns": []
   },
@@ -42,8 +42,8 @@
     ],
     "free2": 437,
     "taken2": 239,
-    "free3": 620,
-    "taken3": 121,
+    "free3": 619,
+    "taken3": 122,
     "unknown": 0,
     "unknowns": []
   },
@@ -64,8 +64,8 @@
       2,
       3
     ],
-    "free2": 351,
-    "taken2": 325,
+    "free2": 352,
+    "taken2": 324,
     "free3": 581,
     "taken3": 160,
     "unknown": 0,
@@ -106,10 +106,10 @@
       2,
       3
     ],
-    "free2": 253,
-    "taken2": 423,
-    "free3": 616,
-    "taken3": 125,
+    "free2": 252,
+    "taken2": 424,
+    "free3": 615,
+    "taken3": 126,
     "unknown": 0,
     "unknowns": []
   },
@@ -118,10 +118,10 @@
       2,
       3
     ],
-    "free2": 438,
-    "taken2": 238,
-    "free3": 630,
-    "taken3": 111,
+    "free2": 434,
+    "taken2": 242,
+    "free3": 629,
+    "taken3": 112,
     "unknown": 0,
     "unknowns": []
   },
@@ -132,8 +132,8 @@
     ],
     "free3": 240,
     "taken3": 501,
-    "free4": 1326,
-    "taken4": 547,
+    "free4": 1328,
+    "taken4": 545,
     "unknown": 0,
     "unknowns": []
   },
@@ -154,10 +154,10 @@
       3,
       4
     ],
-    "free3": 586,
-    "taken3": 155,
-    "free4": 1777,
-    "taken4": 96,
+    "free3": 584,
+    "taken3": 157,
+    "free4": 1775,
+    "taken4": 98,
     "unknown": 0,
     "unknowns": []
   },
@@ -166,10 +166,10 @@
       3,
       4
     ],
-    "free3": 675,
-    "taken3": 66,
-    "free4": 1832,
-    "taken4": 41,
+    "free3": 673,
+    "taken3": 68,
+    "free4": 1831,
+    "taken4": 42,
     "unknown": 0,
     "unknowns": []
   }
