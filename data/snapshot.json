@@ -1,5 +1,5 @@
 {
- "scannedAt": "2026-12-29T00:51:33.028Z",
+ "scannedAt": "2026-12-29T22:20:55.405Z",
  "zones": {
   "kz.ci": {
    "lengths": [
@@ -203,7 +203,6 @@
     "diy",
     "dry",
     "due",
-    "dui",
     "dun",
     "dye",
     "ear",
@@ -605,7 +604,7 @@
     "zhi",
     "zip"
    ],
-   "taken3Count": 288,
+   "taken3Count": 289,
    "total3": 741,
    "verification": {
     "mode": "dns-only",
@@ -642,7 +641,6 @@
     "dl",
     "dp",
     "ds",
-    "dt",
     "du",
     "dw",
     "dy",
@@ -711,7 +709,6 @@
     "kc",
     "kd",
     "kj",
-    "ks",
     "kt",
     "lb",
     "lj",
@@ -791,6 +788,7 @@
     "tb",
     "te",
     "tq",
+    "ty",
     "ub",
     "uc",
     "ud",
@@ -854,7 +852,7 @@
     "zt",
     "zv"
    ],
-   "taken2Count": 445,
+   "taken2Count": 446,
    "total2": 676,
    "free3": [
     "act",
@@ -939,7 +937,6 @@
     "dou",
     "dry",
     "due",
-    "dui",
     "dun",
     "duo",
     "dye",
@@ -1461,7 +1458,7 @@
     "zun",
     "zuo"
    ],
-   "taken3Count": 138,
+   "taken3Count": 139,
    "total3": 741,
    "verification": {
     "mode": "dns-only",
@@ -1694,6 +1691,7 @@
     "tv",
     "tw",
     "tx",
+    "ty",
     "tz",
     "ub",
     "ue",
@@ -1776,7 +1774,7 @@
     "zu",
     "zz"
    ],
-   "taken2Count": 379,
+   "taken2Count": 378,
    "total2": 676,
    "free3": [
     "aaa",
@@ -1818,7 +1816,6 @@
     "cap",
     "car",
     "cat",
-    "ceo",
     "cfo",
     "cha",
     "chf",
@@ -1855,7 +1852,6 @@
     "dou",
     "dry",
     "due",
-    "dui",
     "dun",
     "duo",
     "dye",
@@ -1946,7 +1942,6 @@
     "jam",
     "jar",
     "jaw",
-    "jet",
     "jia",
     "jib",
     "jie",
@@ -2341,7 +2336,7 @@
     "zun",
     "zuo"
    ],
-   "taken3Count": 180,
+   "taken3Count": 183,
    "total3": 741,
    "verification": {
     "mode": "dns-only",
@@ -6307,10 +6302,7 @@
     2,
     3
    ],
-   "unknowns": [
-    "eq",
-    "we"
-   ],
+   "unknowns": [],
    "free2": [
     "aj",
     "aw",
@@ -6318,7 +6310,6 @@
     "bd",
     "bf",
     "bj",
-    "bl",
     "bn",
     "bs",
     "bv",
@@ -6488,7 +6479,6 @@
     "sm",
     "sz",
     "td",
-    "tf",
     "th",
     "tl",
     "tm",
@@ -6561,7 +6551,7 @@
     "zv",
     "zw"
    ],
-   "taken2Count": 426,
+   "taken2Count": 430,
    "total2": 676,
    "free3": [
     "act",
@@ -6958,7 +6948,6 @@
     "osa",
     "ose",
     "osi",
-    "oso",
     "oss",
     "ost",
     "osu",
@@ -7177,12 +7166,12 @@
     "zun",
     "zuo"
    ],
-   "taken3Count": 129,
+   "taken3Count": 130,
    "total3": 741,
    "verification": {
     "mode": "provider-api",
     "method": "Zerexa availability API",
-    "checked": 860,
+    "checked": 857,
     "registered": 0,
     "unknown": 0
    }
@@ -7192,9 +7181,7 @@
     2,
     3
    ],
-   "unknowns": [
-    "bei"
-   ],
+   "unknowns": [],
    "free2": [
     "aj",
     "ap",
@@ -7535,7 +7522,6 @@
     "ul",
     "um",
     "un",
-    "uo",
     "uq",
     "ur",
     "ut",
@@ -7625,7 +7611,7 @@
     "zv",
     "zw"
    ],
-   "taken2Count": 248,
+   "taken2Count": 249,
    "total2": 676,
    "free3": [
     "ace",
@@ -8258,7 +8244,7 @@
     "zun",
     "zuo"
    ],
-   "taken3Count": 111,
+   "taken3Count": 112,
    "total3": 741,
    "verification": {
     "mode": "dns-only",
@@ -8749,6 +8735,7 @@
     "fact",
     "fade",
     "fail",
+    "fake",
     "fall",
     "fare",
     "farm",
@@ -9848,13 +9835,13 @@
     "zouk",
     "zuan"
    ],
-   "taken4Count": 546,
+   "taken4Count": 545,
    "total4": 1873,
    "verification": {
     "mode": "provider-api",
     "method": "Yunamo public WHOIS",
-    "checked": 1663,
-    "registered": 95,
+    "checked": 1658,
+    "registered": 89,
     "unknown": 0
    }
   },
@@ -10599,7 +10586,6 @@
     "mog",
     "moo",
     "mop",
-    "mor",
     "mot",
     "mow",
     "mud",
@@ -10926,7 +10912,7 @@
     "zou",
     "zui"
    ],
-   "taken3Count": 122,
+   "taken3Count": 123,
    "total3": 741,
    "verification": {
     "mode": "dns-only",
@@ -10941,9 +10927,7 @@
     2,
     3
    ],
-   "unknowns": [
-    "rv"
-   ],
+   "unknowns": [],
    "free2": [
     "aa",
     "af",
@@ -11452,7 +11436,7 @@
     "zy",
     "zz"
    ],
-   "taken2Count": 169,
+   "taken2Count": 170,
    "total2": 676,
    "free3": [
     "abc",
@@ -12662,7 +12646,6 @@
     "mig",
     "mil",
     "min",
-    "mir",
     "mis",
     "mit",
     "miu",
@@ -12988,7 +12971,7 @@
     "zui",
     "zun"
    ],
-   "taken3Count": 160,
+   "taken3Count": 161,
    "total3": 741,
    "verification": {
     "mode": "dns-only",
@@ -13077,6 +13060,7 @@
     "eat",
     "ego",
     "elf",
+    "elk",
     "elm",
     "end",
     "era",
@@ -13332,7 +13316,6 @@
     "nub",
     "nuc",
     "nug",
-    "nui",
     "nuk",
     "nul",
     "num",
@@ -13924,7 +13907,6 @@
     "fare",
     "farm",
     "fast",
-    "fate",
     "fawn",
     "fear",
     "feat",
@@ -15362,13 +15344,13 @@
     "zouk",
     "zuan"
    ],
-   "taken4Count": 98,
+   "taken4Count": 99,
    "total4": 1873,
    "verification": {
     "mode": "provider-api",
     "method": "WWXX availability API",
     "checked": 2614,
-    "registered": 262,
+    "registered": 263,
     "unknown": 0
    }
   },
@@ -16127,7 +16109,6 @@
     "drug",
     "drum",
     "dual",
-    "duck",
     "duct",
     "dude",
     "duel",
@@ -17553,13 +17534,13 @@
     "zouk",
     "zuan"
    ],
-   "taken4Count": 181,
+   "taken4Count": 182,
    "total4": 1873,
    "verification": {
     "mode": "provider-api",
     "method": "Yunamo public WHOIS",
-    "checked": 2254,
-    "registered": 85,
+    "checked": 2250,
+    "registered": 82,
     "unknown": 0
    }
   },
@@ -17659,7 +17640,6 @@
     "diu",
     "diy",
     "dog",
-    "dot",
     "dou",
     "dry",
     "due",
@@ -18242,7 +18222,7 @@
     "zun",
     "zuo"
    ],
-   "taken3Count": 70,
+   "taken3Count": 71,
    "total3": 741,
    "free4": [
     "able",
@@ -20083,7 +20063,7 @@
     "mode": "provider-api",
     "method": "WWXX availability API",
     "checked": 2614,
-    "registered": 112,
+    "registered": 113,
     "unknown": 0
    }
   }
@@ -20092,122 +20072,38 @@
   "kz.ci": {
    "newlyTaken2": [],
    "newlyFreed2": [],
-   "newlyTaken3": [],
+   "newlyTaken3": [
+    "dui"
+   ],
    "newlyFreed3": [],
    "newlyTaken4": [],
    "newlyFreed4": []
   },
   "pvf.cc": {
-   "newlyTaken2": [],
+   "newlyTaken2": [
+    "dt",
+    "ks"
+   ],
    "newlyFreed2": [
-    "ac",
-    "bu",
-    "dh",
-    "di",
-    "ds",
-    "eu",
-    "ev",
-    "hj",
-    "ia",
-    "ic",
-    "iw",
-    "jt",
-    "kc",
-    "mj",
-    "nd",
-    "nq",
-    "os",
-    "pq",
-    "pz"
+    "ty"
    ],
    "newlyTaken3": [
-    "pix"
+    "dui"
    ],
-   "newlyFreed3": [
-    "and",
-    "ant",
-    "bee",
-    "big",
-    "boy",
-    "bus",
-    "buy",
-    "car",
-    "dad",
-    "day",
-    "did",
-    "dog",
-    "egg",
-    "fee",
-    "for",
-    "gas",
-    "get",
-    "had",
-    "has",
-    "her",
-    "him",
-    "his",
-    "hot",
-    "how",
-    "ice",
-    "its",
-    "let",
-    "map",
-    "new",
-    "not",
-    "oil",
-    "old",
-    "our",
-    "out",
-    "put",
-    "rex",
-    "run",
-    "say",
-    "see",
-    "the",
-    "too",
-    "use",
-    "was",
-    "way",
-    "who",
-    "win",
-    "zap",
-    "zip"
-   ],
+   "newlyFreed3": [],
    "newlyTaken4": [],
    "newlyFreed4": []
   },
   "xyz.ci": {
-   "newlyTaken2": [
-    "sp",
-    "wk"
-   ],
+   "newlyTaken2": [],
    "newlyFreed2": [
-    "bu",
-    "dh",
-    "di",
-    "ds",
-    "ev",
-    "hj",
-    "ia",
-    "jt",
-    "kc",
-    "nd",
-    "nq",
-    "pq",
-    "pz",
-    "qi",
-    "rl",
-    "rn",
-    "ur",
-    "vr",
-    "xg",
-    "xn",
-    "yc",
-    "yl",
-    "ze",
-    "zp"
+    "ty"
    ],
-   "newlyTaken3": [],
+   "newlyTaken3": [
+    "ceo",
+    "dui",
+    "jet"
+   ],
    "newlyFreed3": [],
    "newlyTaken4": [],
    "newlyFreed4": []
@@ -20238,19 +20134,20 @@
   },
   "fj.kg": {
    "newlyTaken2": [
-    "dn",
-    "st"
+    "bl",
+    "tf"
    ],
    "newlyFreed2": [],
-   "newlyTaken3": [],
+   "newlyTaken3": [
+    "oso"
+   ],
    "newlyFreed3": [],
    "newlyTaken4": [],
    "newlyFreed4": []
   },
   "xwx.me": {
    "newlyTaken2": [
-    "lf",
-    "yx"
+    "uo"
    ],
    "newlyFreed2": [],
    "newlyTaken3": [],
@@ -20262,19 +20159,17 @@
    "newlyTaken2": [],
    "newlyFreed2": [],
    "newlyTaken3": [],
-   "newlyFreed3": [
-    "nan"
-   ],
-   "newlyTaken4": [
-    "high"
-   ],
-   "newlyFreed4": []
+   "newlyFreed3": [],
+   "newlyTaken4": [],
+   "newlyFreed4": [
+    "fake"
+   ]
   },
   "bbroot.com": {
    "newlyTaken2": [],
    "newlyFreed2": [],
    "newlyTaken3": [
-    "lot"
+    "mor"
    ],
    "newlyFreed3": [],
    "newlyTaken4": [],
@@ -20283,9 +20178,7 @@
   "l.cd": {
    "newlyTaken2": [],
    "newlyFreed2": [],
-   "newlyTaken3": [
-    "zan"
-   ],
+   "newlyTaken3": [],
    "newlyFreed3": [],
    "newlyTaken4": [],
    "newlyFreed4": []
@@ -20293,7 +20186,9 @@
   "bot.cd": {
    "newlyTaken2": [],
    "newlyFreed2": [],
-   "newlyTaken3": [],
+   "newlyTaken3": [
+    "mir"
+   ],
    "newlyFreed3": [],
    "newlyTaken4": [],
    "newlyFreed4": []
@@ -20302,16 +20197,14 @@
    "newlyTaken2": [],
    "newlyFreed2": [],
    "newlyTaken3": [
-    "bee",
-    "gem",
-    "ice",
-    "joy",
-    "owl",
-    "sol",
-    "zen"
+    "nui"
    ],
-   "newlyFreed3": [],
-   "newlyTaken4": [],
+   "newlyFreed3": [
+    "elk"
+   ],
+   "newlyTaken4": [
+    "fate"
+   ],
    "newlyFreed4": []
   },
   "gv.uy": {
@@ -20319,15 +20212,16 @@
    "newlyFreed2": [],
    "newlyTaken3": [],
    "newlyFreed3": [],
-   "newlyTaken4": [],
+   "newlyTaken4": [
+    "duck"
+   ],
    "newlyFreed4": []
   },
   "kk5.uk": {
    "newlyTaken2": [],
    "newlyFreed2": [],
    "newlyTaken3": [
-    "air",
-    "key"
+    "dot"
    ],
    "newlyFreed3": [],
    "newlyTaken4": [],
