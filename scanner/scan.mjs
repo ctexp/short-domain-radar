@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Short-domain availability scan for 15 zones (port of
+ * Short-domain availability scan for 17 zones (port of
  * ~/workspace/freedns-scan/scan3.py, Node edition).
  *
  * Scope (per zone): 2-letter full enumeration (676), popular 3-letter
@@ -38,7 +38,7 @@
  *   scanner/out/results-<zone>.json — raw per-name status
  *   scanner/out/summary.json    — per-zone counts
  *
- * Usage: node scanner/scan.mjs [zone ...]   (no args = all 15 zones)
+ * Usage: node scanner/scan.mjs [zone ...]   (no args = all 17 zones)
  * The scan is network-bound and takes longer with A+NS validation; run
  * detached via scanner/update.sh and poll the logs.
  */

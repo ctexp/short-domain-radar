@@ -2,10 +2,10 @@ import { isAdmin } from '../_lib/admin-auth.js';
 import { consumeQuota, queryProvider, saveOverride, PROVIDERS } from './check.js';
 
 const TARGETS = [
-  ['freedns', 'kz.ci'], ['freedns', 'xyz.ci'], ['freedns', 'pvf.cc'],
+  ['freedns', 'kz.ci'], ['freedns', 'xyz.ci'], ['freedns', 'pvf.cc'], ['freedns', 'nl0.net'],
   ['dnshe', 'bbroot.com'], ['dnshe', 'l.cd'], ['dnshe', 'bot.cd'],
   ['seus', 'fs.kg'], ['seus', 'bg5.net'], ['seus', 'is-a.si'],
-  ['zerexa', 'fj.kg'], ['furrydns', 'xwx.me'], ['yunamo', 'loc.cc'], ['yunamo', 'gv.uy'], ['wwxx', 'wwxx.uk'], ['wwxx', 'kk5.uk'],
+  ['zerexa', 'fj.kg'], ['furrydns', 'xwx.me'], ['furrydns', 'furry.biz'], ['yunamo', 'loc.cc'], ['yunamo', 'gv.uy'], ['wwxx', 'wwxx.uk'], ['wwxx', 'kk5.uk'],
 ];
 
 function json(body, status = 200, headers = {}) {

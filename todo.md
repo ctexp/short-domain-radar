@@ -87,6 +87,11 @@ GET https://dns.wwxx.uk/api/check?name=example&suffix=wwxx.uk
 - [x] 核实 `kk5.uk` 已纳入 PSL，并确认复用 `https://dns.wwxx.uk/api/check` 的 `suffix=kk5.uk` 参数。
 - [x] 新增三位、四位流行词扫描、推荐、单域名查询、管理员下拉和跨后缀搜索支持。
 
+### 新增 freedns.my `nl0.net` 与 FurryDNS `furry.biz`
+
+- [x] 新增 `nl0.net`：复用 freedns.my 公开名单、DNS 筛查、WHOIS 查询和二位/三位推荐逻辑。
+- [x] 新增 `furry.biz`：复用 FurryDNS DNS 筛查、WHOIS 查询和二位/三位推荐逻辑。
+
 ## 新需求：跨后缀靓词搜索与注册引导
 
 ### 用户体验

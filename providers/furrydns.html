@@ -32,7 +32,7 @@
 <div class="wrap">
   <nav class="breadcrumb"><a href="../index.html">← 返回总览</a></nav>
   <h1>FurryDNS（TransFur.io）</h1>
-  <p class="sub">xwx.me　上次扫描：<b id="scannedAt">加载中…</b></p>
+  <p class="sub">xwx.me · furry.biz　上次扫描：<b id="scannedAt">加载中…</b></p>
 
   <div id="zoneCards" class="cards" style="margin-bottom:16px"></div>
 
@@ -40,11 +40,11 @@
     <h2>服务商介绍</h2>
     <dl class="kv">
       <dt>运营方</dt><dd>FurryDNS（TransFur.io）</dd>
-      <dt>网站地址</dt><dd><a href="https://www.furrydns.com/" target="_blank" rel="noopener">https://www.furrydns.com/</a>；后缀页 <a href="https://www.xwx.me/" target="_blank" rel="noopener">https://www.xwx.me/</a></dd>
+      <dt>网站地址</dt><dd><a href="https://www.furrydns.com/" target="_blank" rel="noopener">https://www.furrydns.com/</a>；后缀页 <a href="https://www.xwx.me/" target="_blank" rel="noopener">https://www.xwx.me/</a> · <a href="https://www.furry.biz/" target="_blank" rel="noopener">https://www.furry.biz/</a></dd>
       <dt>申请地址</dt><dd><a href="https://www.furrydns.com/" target="_blank" rel="noopener">https://www.furrydns.com/</a>（注册走 id.transfur.io；GitHub 一键登录，无邀请码）</dd>
       <dt>位数要求</dt><dd>官方未公布最短 / 最长位数；公开实例至少包含二位和三位名称，最大长度<span class="unverified">未核实</span>。</dd>
       <dt>邀请 / 准入</dt><dd>通过 TransFur / FurryDNS 账号登录，公开页面未显示邀请码要求；具体登录方式和风控以注册页为准。</dd>
-      <dt>配额</dt><dd>每账号最多 5 个域名；.xwx.me 注册 10 boxes、续费 5 boxes，每日签到得 5 boxes（站内积分，无需绑卡）。</dd>
+      <dt>配额</dt><dd>每账号最多 5 个域名；.xwx.me、.furry.biz 均使用站内 boxes 积分（具体注册/续费消耗以控制台为准），每日签到得 5 boxes。</dd>
       <dt>CF 托管</dt><dd>支持委派到自己的 NS；用户报告已成功转到 Cloudflare；能否加为独立 Cloudflare zone 未官方确认<span class="unverified">未核实</span>。</dd>
       <dt>审核</dt><dd>即时（“ready in seconds”）。</dd>
       <dt>注册要求</dt><dd>注册后 7 天内至少 1 条 DNS 记录，否则自动删除。</dd>
@@ -60,11 +60,12 @@
 
   <div class="card">
     <h2>直接查询注册库</h2>
-    <p class="small">输入完整域名或前缀，直接查询 FurryDNS WHOIS。支持 xwx.me；匿名用户每天 3 次。</p>
+    <p class="small">输入完整域名或前缀，直接查询 FurryDNS WHOIS。支持 xwx.me、furry.biz；匿名用户每天 3 次。</p>
     <form id="queryForm" class="domain-query">
       <input id="queryInput" type="text" placeholder="例如 hello 或 hello.xwx.me" autocomplete="off" required>
       <select id="queryZone" aria-label="选择后缀">
         <option value="xwx.me">.xwx.me</option>
+        <option value="furry.biz">.furry.biz</option>
       </select>
       <button type="submit" class="btn-primary">查询状态</button>
     </form>
@@ -106,7 +107,7 @@
 </div>
 <div id="toast" class="toast" role="status"></div>
 <script>
-window.RADAR = { mode: 'provider', provider: 'furrydns', zones: ['xwx.me'], snapshotPath: '../data/snapshot.json', query: { zones: ['xwx.me'] }, verification: { mode: 'dns-only', url: 'https://www.furrydns.com/whois/', label: '打开 FurryDNS WHOIS ↗' } };
+window.RADAR = { mode: 'provider', provider: 'furrydns', zones: ['xwx.me', 'furry.biz'], snapshotPath: '../data/snapshot.json', query: { zones: ['xwx.me', 'furry.biz'] }, verification: { mode: 'dns-only', url: 'https://www.furrydns.com/whois/', label: '打开 FurryDNS WHOIS ↗' } };
 </script>
 <script src="../assets/radar.js?v=20261210-1"></script>
 </body>

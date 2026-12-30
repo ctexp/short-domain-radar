@@ -7,6 +7,7 @@
 - Removed DNSHE's ineffective official import form because it could not preserve the queried domain; the WHOIS query is now the single useful query entry.
 - Added WWXX's `kk5.uk` zone using the same public availability API, with three- and four-letter recommendations, direct queries and cross-suffix search; total coverage increased from 14 to 15 zones.
 - Added evidence-level labels and warnings to Featured Recommendations, distinguishing WHOIS/API-verified results, public-list filtering, and DNS-only candidates that require provider-page verification.
+- Added freedns.my's `nl0.net` and FurryDNS's `furry.biz`, reusing each provider's two-/three-letter scanning, recommendation and query logic; total coverage increased from 15 to 17 zones.
 
 ## v1.1.0 — Provider expansion and verification improvements
 

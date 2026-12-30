@@ -1,20 +1,20 @@
 # 短域名雷达（Cloudflare Pages 版）
 
-每天扫描一次，找出 14 个免费后缀下还没被注册的短域名（按各区规则扫描二至四字母），做成可直接部署到 Cloudflare Pages 的静态站。
+每天扫描一次，找出 17 个免费后缀下还没被注册的短域名（按各区规则扫描二至四字母），做成可直接部署到 Cloudflare Pages 的静态站。
 
 ## 覆盖的区
 
 | 服务商 | 区 | 排除表 |
 | --- | --- | --- |
-| freedns.my | kz.ci、pvf.cc、xyz.ci | 注册局公开名单（`data/freedns-domains.json`，704 个名，2026-12-07 抓取）+ 标准保留词 |
+| freedns.my | kz.ci、pvf.cc、xyz.ci、nl0.net | 注册局公开名单（`data/freedns-domains.json`）+ 标准保留词 |
 | DNSHE | bbroot.com、l.cd、bot.cd | 标准保留词（无公开名单）；按需使用公开 WHOIS |
 | PublicFreeSuffix（s.eus） | fs.kg、bg5.net、is-a.si | 官方保留词表（`data/pfs-reserved-words.txt`，529 词，2026-12-07 抓取）+ 标准保留词 |
 | nic.fj.kg（Zerexa） | fj.kg | 标准保留词（无公开名单） |
-| FurryDNS（TransFur.io） | xwx.me | 标准保留词（无公开名单） |
+| FurryDNS（TransFur.io） | xwx.me、furry.biz | 标准保留词（无公开名单） |
 | Yunamo（NodeLoc） | loc.cc、gv.uy | 标准保留词 + Yunamo 公开 WHOIS 二次核验（无公开完整名单） |
 | DNS WWXX | wwxx.uk、kk5.uk | 标准保留词 + 公开 availability API（扫描与用户查询均使用） |
 
-15 个区都在 Public Suffix List 里。服务商事实来源见 `research/providers.md`；页面上标「未核实」的说法表示官方来源未能确认，不要当作事实。
+17 个区都在 Public Suffix List 里。服务商事实来源见 `research/providers.md`；页面上标「未核实」的说法表示官方来源未能确认，不要当作事实。
 
 ## 判断方法
 
@@ -45,10 +45,10 @@ Zerexa 和 DNS WWXX 的定时扫描会调用各自公开 availability API，Yuna
 首页提供跨后缀搜索，精选推荐已拆分为独立的 `featured.html` 页面；精选页顶部会轮播展示最近一次扫描中“已被注册”和“已释放、可注册”的变化；各 provider 详情页提供统一查询表单或官方查询入口：
 
 - Yunamo：通过公开 `/api/public/whois/{domain}` 查询 `loc.cc` 和 `gv.uy`。
-- freedns.my：通过官方 `whois.php?domain=...` 查询，并统一支持 `kz.ci`、`xyz.ci`、`pvf.cc`。
+- freedns.my：通过官方 `whois.php?domain=...` 查询，并统一支持 `kz.ci`、`xyz.ci`、`pvf.cc`、`nl0.net`。
 - PublicFreeSuffix：通过公开 `https://s.eus/api/whois?domain=...` 查询 `fs.kg`、`bg5.net`、`is-a.si`。
 - Zerexa：通过公开 `https://nic.fj.kg/api/whois?domain=...&format=json` 查询 `fj.kg`。
-- FurryDNS：通过其 WHOIS 页面使用的公开 Supabase 查询函数查询 `xwx.me`。
+- FurryDNS：通过其 WHOIS 页面使用的公开 Supabase 查询函数查询 `xwx.me`、`furry.biz`。
 - DNS WWXX：通过公开 `https://dns.wwxx.uk/api/check?name=...&suffix=...` 查询 `wwxx.uk` 和 `kk5.uk`，支持三位和四位，不接入需要登录的 `/api/apply`。
 - 匿名用户默认每天 3 次；短时间内的相同域名结果会缓存 60 秒。
 - WHOIS 明确返回“已注册”时，会写入永久 `DOMAIN_OVERRIDES` 排除层并从推荐列表隐藏；只有再次明确返回“可注册”时才清除；未知或错误不会改动列表。
@@ -58,7 +58,7 @@ Zerexa 和 DNS WWXX 的定时扫描会调用各自公开 availability API，Yuna
 
 ## 跨后缀与服务商搜索
 
-首页提供“跨后缀与服务商搜索”：输入一个单标签名称后，后端会受控查询当前支持的 15 个区，比较该名称在不同后缀和服务商下的注册状态，并按可注册、需官方查询、未知/限流和已注册状态返回结果。可注册结果带对应服务商注册入口；一次搜索只消耗一次匿名查询额度，某个服务商失败不会阻断其他后缀结果。
+首页提供“跨后缀与服务商搜索”：输入一个单标签名称后，后端会受控查询当前支持的 17 个区，比较该名称在不同后缀和服务商下的注册状态，并按可注册、需官方查询、未知/限流和已注册状态返回结果。可注册结果带对应服务商注册入口；一次搜索只消耗一次匿名查询额度，某个服务商失败不会阻断其他后缀结果。
 
 DNSHE 使用服务端配置的 API Key + Secret 调用公开 WHOIS；未配置凭据或接口异常时，跨后缀结果会标记为未知/需官方查询，不会伪造自动状态。可注册结果带服务商注册入口，最终注册资格仍以官方页面为准。
 
@@ -68,11 +68,11 @@ DNSHE 使用服务端配置的 API Key + Secret 调用公开 WHOIS；未配置�
 
 - 本地 Wrangler：复制 `.dev.vars.example` 为 `.dev.vars`，设置自己的 `ADMIN_PASSWORD`，然后重启 `wrangler pages dev`。
 - Cloudflare Pages：在项目 Settings → Environment variables 中设置 `ADMIN_PASSWORD`，并重新部署。
-- 登录后可对 `loc.cc`、`gv.uy`、`kz.ci`、`xyz.ci`、`pvf.cc`、`fs.kg`、`bg5.net`、`is-a.si`、`fj.kg`、`xwx.me`、`wwxx.uk`、`kk5.uk` 无限查询；当前还没有用户注册、用户配额和管理员用户管理。
+- 登录后可对 `loc.cc`、`gv.uy`、`kz.ci`、`xyz.ci`、`pvf.cc`、`nl0.net`、`bbroot.com`、`l.cd`、`bot.cd`、`fs.kg`、`bg5.net`、`is-a.si`、`fj.kg`、`xwx.me`、`furry.biz`、`wwxx.uk`、`kk5.uk` 无限查询（DNSHE 三区需要服务端配置 API 凭据）；当前还没有用户注册、用户配额和管理员用户管理。
 
 查询结果只表示服务商当前返回的注册库状态，最终注册资格、价格和注册成功与否仍以服务商页面为准。
 
-关于位数：各服务商详情页是公开规则复核的准确信息；PFS 的三个区没有官方固定的位数限制，本站仍按当前词表范围扫描，并不代表只能注册这些长度。Yunamo 的公开资料显示 `loc.cc`、`gv.uy` 可使用 3–63 个字符，本站推荐并扫描流行三字母 + 流行四字母。DNS WWXX 的 `wwxx.uk`、`kk5.uk` 均按三位和四位扫描，二位暂不纳入本站范围，但其完整开放范围仍标记为“未核实”。DNSHE、freedns.my、fj.kg 和 xwx.me 的官方最短 / 最长位数也没有完整公开，本站扫描范围同样只是雷达策略。
+关于位数：各服务商详情页是公开规则复核的准确信息；PFS 的三个区没有官方固定的位数限制，本站仍按当前词表范围扫描，并不代表只能注册这些长度。Yunamo 的公开资料显示 `loc.cc`、`gv.uy` 可使用 3–63 个字符，本站推荐并扫描流行三字母 + 流行四字母。DNS WWXX 的 `wwxx.uk`、`kk5.uk` 均按三位和四位扫描，二位暂不纳入本站范围，但其完整开放范围仍标记为“未核实”。DNSHE、freedns.my、fj.kg 和 FurryDNS（`xwx.me`、`furry.biz`）的官方最短 / 最长位数也没有完整公开，本站扫描范围同样只是雷达策略。
 
 配额、有效期、邀请 / 准入、Cloudflare 委派和保留词等信息集中记录在 `research/providers.md` 的 2026-12-15 复核附录，并同步展示在各 provider 详情页；标记“未核实”的字段不要当作服务商承诺。
 
@@ -80,14 +80,14 @@ DNSHE 使用服务端配置的 API Key + Secret 调用公开 WHOIS；未配置�
 
 ```
 index.html                  总览：7 家服务商卡片 + 各区空闲数
-providers/freedns.html      freedns.my 三区
+providers/freedns.html      freedns.my 四区
 providers/dnshe.html        DNSHE 三区
 providers/pfs.html          PublicFreeSuffix 三区
 providers/fjkg.html         fj.kg
-providers/furrydns.html     xwx.me
+providers/furrydns.html     xwx.me、furry.biz
 providers/yunamo.html       loc.cc、gv.uy
-providers/wwxx.html         wwxx.uk
-featured.html               跨 15 个区的精选推荐
+providers/wwxx.html         wwxx.uk、kk5.uk
+featured.html               跨 17 个区的精选推荐
 assets/style.css            样式（仿 FreeDNS 雷达 Space：浅绿底、白卡、绿大数字、绿描边芯片）
 assets/radar.js             前端逻辑（读 data/snapshot.json 渲染）
 functions/api/check.js      Pages Function：单域名查询适配器
@@ -109,7 +109,7 @@ wrangler.toml               Cloudflare Pages 项目配置
 ## 本地重扫
 
 ```bash
-bash scanner/update.sh        # 全量 14 区；启用 A+NS 交叉验证后耗时更长（本机出口限速约 10 次/秒）
+bash scanner/update.sh        # 全量 17 区；启用 A+NS 交叉验证后耗时更长（本机出口限速约 10 次/秒）
 node scanner/scan.mjs fj.kg   # 只扫一个区
 ```
 

@@ -3,21 +3,28 @@
 Research date: 2026-12-07. Official sources first; forum posts only as secondary and labelled as such.
 Facts that could not be verified from an official source are marked **UNVERIFIED**.
 
-## Public Suffix List status (live check, 2026-12-07)
+## Public Suffix List status (live check, 2026-12-07; `nl0.net` / `furry.biz` added 2026-12-30)
 
 Checked against the live list at
 `https://raw.githubusercontent.com/publicsuffix/list/master/public_suffix_list.dat`
-(crawled 2026-12-07 04:18 UTC, 31,899 lines). The twelve configured zones are
-expected to be present as
+(crawled 2026-12-07 04:18 UTC, 31,899 lines). The twelve zones configured at
+that time are expected to be present as
 bare entries in the PRIVATE section, i.e. each zone is itself a public suffix.
 A subdomain of any of them can therefore be added as a regular Cloudflare zone
-(or NS-delegated) — the PSL is not a blocker for any of the eight.
+(or NS-delegated) — the PSL is not a blocker for any of them.
+
+On 2026-12-30 the two newly added zones were re-checked against the live list
+(`curl -sSL https://publicsuffix.org/list/public_suffix_list.dat`):
+`nl0.net` (line 13996, FreeDNS block) and `furry.biz` (line 16852, TransFur.io
+block). Both are bare PRIVATE-section entries, like `kz.ci` (line 13994) and
+`xwx.me` (line 16853). The radar now covers 17 zones.
 
 | Zone | In PSL? | PSL context (comment block in the list) |
 | --- | --- | --- |
 | kz.ci | Yes (L26136) | FreeDNS block (with pvf.cc, xyz.ci) |
 | pvf.cc | Yes (L26134) | FreeDNS block |
 | xyz.ci | Yes (L26138) | FreeDNS block |
+| nl0.net | Yes (checked 2026-12-30) | FreeDNS block (same provider as kz.ci) |
 | bbroot.com | Yes | DNSHE block (configured from the current DNSHE PSL update) |
 | l.cd | Yes | DNSHE block (configured from the current DNSHE PSL update) |
 | bot.cd | Yes | DNSHE block (configured from the current DNSHE PSL update) |
@@ -26,6 +33,7 @@ A subdomain of any of them can therefore be added as a regular Cloudflare zone
 | is-a.si | Yes (L29529) | Same PublicFreeSuffix block |
 | fj.kg | Yes (L31835) | `// Zerexa domains : https://nic.fj.kg`, submitted by Zerexa Team `<admin@zerexa.net>` |
 | xwx.me | Yes (L31162) | `// TransFur.io : https://www.transfur.io`, submitted by Aether `<furry@org.digital>` |
+| furry.biz | Yes (line 16852, checked 2026-12-30) | TransFur.io / FurryDNS block (same provider as xwx.me) |
 
 ## DNSHE — bbroot.com, l.cd, bot.cd
 
@@ -57,7 +65,7 @@ With replacement credentials tested on 2026-12-16, it returned
 `registered: false` / `status: unregistered` for `foo.example.com`. The
 account-scoped `subdomains/list` endpoint remains unsuitable for global WHOIS.
 
-## 1. freedns.my — kz.ci, pvf.cc, xyz.ci
+## 1. freedns.my — kz.ci, pvf.cc, xyz.ci, nl0.net
 
 | Item | Finding |
 | --- | --- |
@@ -163,7 +171,7 @@ via console from 2026-10-07 onward.
 | Public list of registered names | NO — the operator publishes none that could be found (nothing on nic.fj.kg or zerexa.net). Third-party partial scans exist but are incomplete and not operator-published: C99 Subdomain Finder, 276 names on 2026-11-15 (https://subdomainfinder.c99.nl/scans/2026-11-15/fj.kg); Primitive Host lists only 16 (https://primitive.host/lists/fj.kg/). Consequence for the radar: no register cross-check is possible for fj.kg; DNS-only availability with the usual false-free risk on system/reserved labels. |
 | Other | Zone scope: fj.kg is the flagship/original suffix, but the platform now offers 10+ suffixes (e.g. awa.bz, ccp.tw, 844880.xyz) and third-party domain onboarding — not fj.kg-only any more. Auth: email + password / email verification-code login; WHOIS privacy on by default (secondary, tutorial). |
 
-## 4. furrydns (TransFur.io) — xwx.me
+## 4. furrydns (TransFur.io) — xwx.me, furry.biz
 
 | Item | Finding |
 | --- | --- |
@@ -189,9 +197,9 @@ Radar implementation note: for both Yunamo zones, the scanner first requires Clo
 | Provider | Label length | Entry / invite | Quota | Validity / renewal | Cloudflare hosting | Reserved words |
 | --- | --- | --- | --- | --- | --- | --- |
 | DNSHE | No public unified min/max; UNVERIFIED | Account required; no public invite requirement found | New accounts from 2025-12-01: 3 basic + 2 referral quotas | New domains from 2026-01-01: 1 year; free renewal in the 180-day window, unlimited renewals | External NS / independent Cloudflare-zone details UNVERIFIED | No complete public list found |
-| freedns.my | One label required; operator min/max UNVERIFIED | Confirmed account and at least one A/AAAA/CNAME record; no invite found | Accounts created from 2026-12-07: 3 names; older accounts keep unlimited quota | New accounts: renew every 180 days; older names keep prior “permanent” rule, still revocable | `kz.ci`, `pvf.cc`, `xyz.ci` can delegate NS to Cloudflare | A small reserved set exists; complete list UNVERIFIED |
+| freedns.my | One label required; operator min/max UNVERIFIED | Confirmed account and at least one A/AAAA/CNAME record; no invite found | Accounts created from 2026-12-07: 3 names; older accounts keep unlimited quota | New accounts: renew every 180 days; older names keep prior “permanent” rule, still revocable | `kz.ci`, `pvf.cc`, `xyz.ci`, `nl0.net` can delegate NS to Cloudflare if the provider console permits | A small reserved set exists; complete list UNVERIFIED |
 | PublicFreeSuffix | No official per-zone min/max; previous fixed-length claims unsupported | SEUS account + GitHub account at least 2 years old | “One label under any suffix” is ambiguous; per-account quota UNVERIFIED | Officially no expiry / renewal fee; community points reports conflict and are UNVERIFIED | CNAME to Workers/Pages officially supported; independent-zone NS delegation UNVERIFIED | Official list exists; local copy may differ from upstream |
-| FurryDNS | No official min/max; two-character examples exist | TransFur/FurryDNS account; invite requirement not found | Official page: up to 5 domains; xwx.me uses boxes | Renewal 90 days before through 30 days after expiry; term length UNVERIFIED | Own NS delegation supported; Cloudflare success is secondary evidence, independent zone UNVERIFIED | No public complete list found |
+| FurryDNS | No official min/max; two-character examples exist | TransFur/FurryDNS account; invite requirement not found | Official page: up to 5 domains; xwx.me and furry.biz use boxes | Renewal 90 days before through 30 days after expiry; term length UNVERIFIED | Own NS delegation supported; Cloudflare success is secondary evidence, independent zone UNVERIFIED | No public complete list found |
 | Yunamo | Current public docs say 3–63 characters for `loc.cc` and `gv.uy` | GitHub/Google/NodeLoc/email login; invite requirement not found | Depends on account level; current number UNVERIFIED | Free/no-card claim public; exact expiry and recovery rules UNVERIFIED | Custom nameservers supported; `gv.uy` is reported as Cloudflare-hostable and is in PSL; exact control-panel flow should still be verified | No public complete list found |
 | Zerexa / nic.fj.kg | One-character names observed; stated max UNVERIFIED | Email + NS + captcha; free-quota eligibility for a new account UNVERIFIED | Public operator announcements changed around PSL; current default UNVERIFIED | UNVERIFIED | Custom NS including Cloudflare supported by operator; independent zone UNVERIFIED | No public list found |
 | DNS WWXX | Radar scope for `wwxx.uk` and `kk5.uk`: 3/4; homepage input max observed 30; complete range UNVERIFIED | Account + provider review; invite rewards advertised | Up to 3 domains per account | Long-term use and renewal advertised; exact term/window/reclaim rule UNVERIFIED | Custom NS and full DNS record set supported; independent Cloudflare zone UNVERIFIED | API exposes `reserved`; complete list UNVERIFIED |

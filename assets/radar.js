@@ -11,11 +11,11 @@
   var LEN_DESC = { 2: '可注册二字母', 3: '可注册流行三字母', 4: '可注册流行四字母' };
 
   var PROVIDERS = {
-    freedns: { name: 'freedns.my', page: 'providers/freedns.html', zones: ['kz.ci', 'pvf.cc', 'xyz.ci'] },
+    freedns: { name: 'freedns.my', page: 'providers/freedns.html', zones: ['kz.ci', 'pvf.cc', 'xyz.ci', 'nl0.net'] },
     dnshe: { name: 'DNSHE', page: 'providers/dnshe.html', zones: ['bbroot.com', 'l.cd', 'bot.cd'] },
     pfs: { name: 'PublicFreeSuffix（s.eus）', page: 'providers/pfs.html', zones: ['fs.kg', 'bg5.net', 'is-a.si'] },
     fjkg: { name: 'nic.fj.kg（Zerexa）', page: 'providers/fjkg.html', zones: ['fj.kg'] },
-    furrydns: { name: 'FurryDNS（TransFur.io）', page: 'providers/furrydns.html', zones: ['xwx.me'] },
+    furrydns: { name: 'FurryDNS（TransFur.io）', page: 'providers/furrydns.html', zones: ['xwx.me', 'furry.biz'] },
     yunamo: { name: 'Yunamo（NodeLoc）', page: 'providers/yunamo.html', zones: ['loc.cc', 'gv.uy'] },
     wwxx: { name: 'DNS WWXX', page: 'providers/wwxx.html', zones: ['wwxx.uk', 'kk5.uk'] },
   };
@@ -231,7 +231,7 @@
       'evidence-list': { title: '公开名单筛选', description: '这些名称经过服务商公开注册名单交叉筛选，但公开名单可能存在覆盖范围限制，仍建议注册前复核。' },
     };
     var buckets = { 'evidence-api': {}, 'evidence-dns': {}, 'evidence-list': {} };
-    // Keep all seven providers / fifteen zones in the overview, grouped by evidence level.
+    // Keep all seven providers / seventeen zones in the overview, grouped by evidence level.
     PROVIDER_ORDER.forEach(function (id) {
       var p = PROVIDERS[id];
       p.zones.forEach(function (zone) {

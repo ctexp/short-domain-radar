@@ -172,5 +172,29 @@
     "taken4": 42,
     "unknown": 0,
     "unknowns": []
+  },
+  "nl0.net": {
+    "lengths": [
+      2,
+      3
+    ],
+    "unknown": 0,
+    "unknowns": [],
+    "free2": 464,
+    "taken2": 212,
+    "free3": 671,
+    "taken3": 70
+  },
+  "furry.biz": {
+    "lengths": [
+      2,
+      3
+    ],
+    "unknown": 0,
+    "unknowns": [],
+    "free2": 640,
+    "taken2": 36,
+    "free3": 720,
+    "taken3": 21
   }
 }
