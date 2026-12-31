@@ -35,27 +35,56 @@ def fetch(url, attempts=3):
     raise last_err
 
 
+def has_usable_existing_output():
+    """Return whether the last successful registry snapshot is usable."""
+    if not OUT.exists():
+        return False
+    try:
+        data = json.loads(OUT.read_text())
+    except (OSError, json.JSONDecodeError):
+        return False
+    short_labels = data.get("short_labels")
+    return isinstance(short_labels, dict) and bool(short_labels)
+
+
 def main():
     names = set()
     page = 1
-    while True:
-        html = fetch(BASE % page)
-        rows = re.findall(r"<tr>\s*<td>([^<]+)</td>\s*<td>([^<]+)</td>", html)
-        if not rows:
-            break
-        for dom, _zone in rows:
-            dom = dom.strip()
-            if re.fullmatch(r"[a-z0-9\-]+(\.[a-z0-9\-]+)+", dom):
-                names.add(dom)
-        m = re.search(r"page \d+ of (\d+)", html)
-        total = int(m.group(1)) if m else page
-        print(f"page {page}/{total}: {len(rows)} rows, {len(names)} unique so far")
-        if page >= total:
-            break
-        page += 1
+    try:
+        while True:
+            html = fetch(BASE % page)
+            rows = re.findall(r"<tr>\s*<td>([^<]+)</td>\s*<td>([^<]+)</td>", html)
+            if not rows:
+                break
+            for dom, _zone in rows:
+                dom = dom.strip()
+                if re.fullmatch(r"[a-z0-9\-]+(\.[a-z0-9\-]+)+", dom):
+                    names.add(dom)
+            m = re.search(r"page \d+ of (\d+)", html)
+            total = int(m.group(1)) if m else page
+            print(f"page {page}/{total}: {len(rows)} rows, {len(names)} unique so far")
+            if page >= total:
+                break
+            page += 1
+    except Exception as exc:
+        if has_usable_existing_output():
+            print(
+                f"WARNING: unable to refresh freedns.my public list ({exc}); "
+                f"keeping existing {OUT} and continuing with the previous snapshot",
+                file=sys.stderr,
+            )
+            return
+        raise
 
     if not names:
-        print("ERROR: fetched 0 names; keeping existing output untouched", file=sys.stderr)
+        if has_usable_existing_output():
+            print(
+                f"WARNING: fetched 0 names; keeping existing {OUT} and continuing "
+                "with the previous snapshot",
+                file=sys.stderr,
+            )
+            return
+        print("ERROR: fetched 0 names and no usable existing output exists", file=sys.stderr)
         sys.exit(1)
 
     per_zone = {}

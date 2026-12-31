@@ -106,6 +106,8 @@ wrangler.toml               Cloudflare Pages 项目配置
 .github/workflows/weekly-scan.yml  每天 16:05 UTC（北京时间 00:05）自动扫描 + 部署
 ```
 
+如果 freedns.my 公开名单暂时返回区域限制、限流或网络错误，扫描任务会保留上一份有效的 `data/freedns-domains.json` 并继续扫描；只有首次运行且没有历史名单时才会失败。
+
 ## 本地重扫
 
 ```bash
