@@ -1,5 +1,5 @@
 {
- "scannedAt": "2026-12-31T03:23:24.070Z",
+ "scannedAt": "2026-12-31T22:00:25.473Z",
  "zones": {
   "kz.ci": {
    "lengths": [
@@ -84,7 +84,6 @@
     "mi",
     "mj",
     "mm",
-    "mo",
     "na",
     "nd",
     "ng",
@@ -148,7 +147,7 @@
     "zq",
     "zz"
    ],
-   "taken2Count": 537,
+   "taken2Count": 538,
    "total2": 676,
    "free3": [
     "aaa",
@@ -1609,7 +1608,6 @@
     "nz",
     "od",
     "oe",
-    "oj",
     "ol",
     "oo",
     "oq",
@@ -1769,7 +1767,7 @@
     "zu",
     "zz"
    ],
-   "taken2Count": 380,
+   "taken2Count": 381,
    "total2": 676,
    "free3": [
     "aaa",
@@ -6296,10 +6294,7 @@
     2,
     3
    ],
-   "unknowns": [
-    "cy",
-    "ku"
-   ],
+   "unknowns": [],
    "free2": [
     "aj",
     "aw",
@@ -6547,7 +6542,7 @@
     "zv",
     "zw"
    ],
-   "taken2Count": 429,
+   "taken2Count": 431,
    "total2": 676,
    "free3": [
     "act",
@@ -9027,7 +9022,6 @@
     "lint",
     "lips",
     "lira",
-    "lite",
     "loaf",
     "loam",
     "loan",
@@ -9829,13 +9823,13 @@
     "zouk",
     "zuan"
    ],
-   "taken4Count": 544,
+   "taken4Count": 545,
    "total4": 1873,
    "verification": {
     "mode": "provider-api",
     "method": "Yunamo public WHOIS",
-    "checked": 1655,
-    "registered": 86,
+    "checked": 1647,
+    "registered": 79,
     "unknown": 0
    }
   },
@@ -9971,6 +9965,7 @@
     "gu",
     "gv",
     "gx",
+    "gy",
     "gz",
     "ha",
     "hb",
@@ -10284,7 +10279,7 @@
     "zx",
     "zy"
    ],
-   "taken2Count": 239,
+   "taken2Count": 238,
    "total2": 676,
    "free3": [
     "aaa",
@@ -11520,7 +11515,6 @@
     "elk",
     "elm",
     "end",
-    "etf",
     "eth",
     "eur",
     "eve",
@@ -12011,7 +12005,7 @@
     "zun",
     "zuo"
    ],
-   "taken3Count": 164,
+   "taken3Count": 165,
    "total3": 741,
    "verification": {
     "mode": "dns-only",
@@ -14983,7 +14977,6 @@
     "swab",
     "swag",
     "swam",
-    "swan",
     "swap",
     "swat",
     "sway",
@@ -15341,13 +15334,13 @@
     "zouk",
     "zuan"
    ],
-   "taken4Count": 98,
+   "taken4Count": 99,
    "total4": 1873,
    "verification": {
     "mode": "provider-api",
     "method": "WWXX availability API",
     "checked": 2614,
-    "registered": 262,
+    "registered": 263,
     "unknown": 0
    }
   },
@@ -21305,7 +21298,6 @@
     "da",
     "db",
     "dc",
-    "dd",
     "de",
     "df",
     "dg",
@@ -21382,7 +21374,6 @@
     "gd",
     "ge",
     "gf",
-    "gg",
     "gh",
     "gi",
     "gj",
@@ -21865,7 +21856,7 @@
     "zy",
     "zz"
    ],
-   "taken2Count": 41,
+   "taken2Count": 43,
    "total2": 676,
    "free3": [
     "aaa",
@@ -22024,7 +22015,6 @@
     "gel",
     "gem",
     "gen",
-    "get",
     "gig",
     "gin",
     "gnu",
@@ -22589,7 +22579,7 @@
     "zun",
     "zuo"
    ],
-   "taken3Count": 21,
+   "taken3Count": 22,
    "total3": 741,
    "verification": {
     "mode": "dns-only",
@@ -22602,7 +22592,9 @@
  },
  "changes": {
   "kz.ci": {
-   "newlyTaken2": [],
+   "newlyTaken2": [
+    "mo"
+   ],
    "newlyFreed2": [],
    "newlyTaken3": [],
    "newlyFreed3": [],
@@ -22618,7 +22610,9 @@
    "newlyFreed4": []
   },
   "xyz.ci": {
-   "newlyTaken2": [],
+   "newlyTaken2": [
+    "oj"
+   ],
    "newlyFreed2": [],
    "newlyTaken3": [],
    "newlyFreed3": [],
@@ -22670,12 +22664,16 @@
    "newlyFreed2": [],
    "newlyTaken3": [],
    "newlyFreed3": [],
-   "newlyTaken4": [],
+   "newlyTaken4": [
+    "lite"
+   ],
    "newlyFreed4": []
   },
   "bbroot.com": {
    "newlyTaken2": [],
-   "newlyFreed2": [],
+   "newlyFreed2": [
+    "gy"
+   ],
    "newlyTaken3": [],
    "newlyFreed3": [],
    "newlyTaken4": [],
@@ -22684,7 +22682,9 @@
   "l.cd": {
    "newlyTaken2": [],
    "newlyFreed2": [],
-   "newlyTaken3": [],
+   "newlyTaken3": [
+    "etf"
+   ],
    "newlyFreed3": [],
    "newlyTaken4": [],
    "newlyFreed4": []
@@ -22702,7 +22702,9 @@
    "newlyFreed2": [],
    "newlyTaken3": [],
    "newlyFreed3": [],
-   "newlyTaken4": [],
+   "newlyTaken4": [
+    "swan"
+   ],
    "newlyFreed4": []
   },
   "gv.uy": {
@@ -22730,9 +22732,14 @@
    "newlyFreed4": []
   },
   "furry.biz": {
-   "newlyTaken2": [],
+   "newlyTaken2": [
+    "dd",
+    "gg"
+   ],
    "newlyFreed2": [],
-   "newlyTaken3": [],
+   "newlyTaken3": [
+    "get"
+   ],
    "newlyFreed3": [],
    "newlyTaken4": [],
    "newlyFreed4": []
