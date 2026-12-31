@@ -6,18 +6,22 @@
     ],
     "free2": 139,
     "taken2": 537,
-    "free3": 452,
-    "taken3": 289,
-    "unknown": 0,
-    "unknowns": []
+    "free3": 450,
+    "taken3": 288,
+    "unknown": 3,
+    "unknowns": [
+      "fee",
+      "own",
+      "too"
+    ]
   },
   "pvf.cc": {
     "lengths": [
       2,
       3
     ],
-    "free2": 230,
-    "taken2": 446,
+    "free2": 229,
+    "taken2": 447,
     "free3": 602,
     "taken3": 139,
     "unknown": 0,
@@ -28,10 +32,22 @@
       2,
       3
     ],
-    "free2": 298,
-    "taken2": 378,
-    "free3": 558,
-    "taken3": 183,
+    "free2": 296,
+    "taken2": 380,
+    "free3": 557,
+    "taken3": 184,
+    "unknown": 0,
+    "unknowns": []
+  },
+  "nl0.net": {
+    "lengths": [
+      2,
+      3
+    ],
+    "free2": 466,
+    "taken2": 210,
+    "free3": 672,
+    "taken3": 69,
     "unknown": 0,
     "unknowns": []
   },
@@ -66,8 +82,8 @@
     ],
     "free2": 352,
     "taken2": 324,
-    "free3": 580,
-    "taken3": 161,
+    "free3": 582,
+    "taken3": 159,
     "unknown": 0,
     "unknowns": []
   },
@@ -106,10 +122,10 @@
       2,
       3
     ],
-    "free2": 246,
-    "taken2": 430,
-    "free3": 611,
-    "taken3": 130,
+    "free2": 245,
+    "taken2": 431,
+    "free3": 610,
+    "taken3": 131,
     "unknown": 0,
     "unknowns": []
   },
@@ -118,10 +134,22 @@
       2,
       3
     ],
-    "free2": 427,
-    "taken2": 249,
+    "free2": 426,
+    "taken2": 250,
     "free3": 629,
     "taken3": 112,
+    "unknown": 0,
+    "unknowns": []
+  },
+  "furry.biz": {
+    "lengths": [
+      2,
+      3
+    ],
+    "free2": 635,
+    "taken2": 41,
+    "free3": 720,
+    "taken3": 21,
     "unknown": 0,
     "unknowns": []
   },
@@ -130,10 +158,10 @@
       3,
       4
     ],
-    "free3": 241,
-    "taken3": 500,
-    "free4": 1328,
-    "taken4": 545,
+    "free3": 240,
+    "taken3": 501,
+    "free4": 1329,
+    "taken4": 544,
     "unknown": 0,
     "unknowns": []
   },
@@ -156,8 +184,8 @@
     ],
     "free3": 577,
     "taken3": 164,
-    "free4": 1774,
-    "taken4": 99,
+    "free4": 1775,
+    "taken4": 98,
     "unknown": 0,
     "unknowns": []
   },
@@ -166,35 +194,11 @@
       3,
       4
     ],
-    "free3": 670,
-    "taken3": 71,
+    "free3": 668,
+    "taken3": 73,
     "free4": 1831,
     "taken4": 42,
     "unknown": 0,
     "unknowns": []
-  },
-  "nl0.net": {
-    "lengths": [
-      2,
-      3
-    ],
-    "unknown": 0,
-    "unknowns": [],
-    "free2": 464,
-    "taken2": 212,
-    "free3": 671,
-    "taken3": 70
-  },
-  "furry.biz": {
-    "lengths": [
-      2,
-      3
-    ],
-    "unknown": 0,
-    "unknowns": [],
-    "free2": 640,
-    "taken2": 36,
-    "free3": 720,
-    "taken3": 21
   }
 }
