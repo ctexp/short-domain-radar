@@ -1,16 +1,12 @@
 {
- "scannedAt": "2026-12-31T02:59:01.596Z",
+ "scannedAt": "2026-12-31T03:23:24.070Z",
  "zones": {
   "kz.ci": {
    "lengths": [
     2,
     3
    ],
-   "unknowns": [
-    "fee",
-    "own",
-    "too"
-   ],
+   "unknowns": [],
    "free2": [
     "ab",
     "ac",
@@ -606,7 +602,7 @@
     "zhi",
     "zip"
    ],
-   "taken3Count": 288,
+   "taken3Count": 291,
    "total3": 741,
    "verification": {
     "mode": "dns-only",
@@ -6300,7 +6296,10 @@
     2,
     3
    ],
-   "unknowns": [],
+   "unknowns": [
+    "cy",
+    "ku"
+   ],
    "free2": [
     "aj",
     "aw",
@@ -6548,7 +6547,7 @@
     "zv",
     "zw"
    ],
-   "taken2Count": 431,
+   "taken2Count": 429,
    "total2": 676,
    "free3": [
     "act",
@@ -22605,18 +22604,13 @@
   "kz.ci": {
    "newlyTaken2": [],
    "newlyFreed2": [],
-   "newlyTaken3": [
-    "mod",
-    "nil"
-   ],
+   "newlyTaken3": [],
    "newlyFreed3": [],
    "newlyTaken4": [],
    "newlyFreed4": []
   },
   "pvf.cc": {
-   "newlyTaken2": [
-    "yb"
-   ],
+   "newlyTaken2": [],
    "newlyFreed2": [],
    "newlyTaken3": [],
    "newlyFreed3": [],
@@ -22624,14 +22618,9 @@
    "newlyFreed4": []
   },
   "xyz.ci": {
-   "newlyTaken2": [
-    "vn",
-    "xf"
-   ],
+   "newlyTaken2": [],
    "newlyFreed2": [],
-   "newlyTaken3": [
-    "dim"
-   ],
+   "newlyTaken3": [],
    "newlyFreed3": [],
    "newlyTaken4": [],
    "newlyFreed4": []
@@ -22661,21 +22650,15 @@
    "newlyFreed4": []
   },
   "fj.kg": {
-   "newlyTaken2": [
-    "fd"
-   ],
+   "newlyTaken2": [],
    "newlyFreed2": [],
-   "newlyTaken3": [
-    "joy"
-   ],
+   "newlyTaken3": [],
    "newlyFreed3": [],
    "newlyTaken4": [],
    "newlyFreed4": []
   },
   "xwx.me": {
-   "newlyTaken2": [
-    "jx"
-   ],
+   "newlyTaken2": [],
    "newlyFreed2": [],
    "newlyTaken3": [],
    "newlyFreed3": [],
@@ -22685,14 +22668,10 @@
   "loc.cc": {
    "newlyTaken2": [],
    "newlyFreed2": [],
-   "newlyTaken3": [
-    "gen"
-   ],
+   "newlyTaken3": [],
    "newlyFreed3": [],
    "newlyTaken4": [],
-   "newlyFreed4": [
-    "html"
-   ]
+   "newlyFreed4": []
   },
   "bbroot.com": {
    "newlyTaken2": [],
@@ -22714,26 +22693,17 @@
    "newlyTaken2": [],
    "newlyFreed2": [],
    "newlyTaken3": [],
-   "newlyFreed3": [
-    "kim",
-    "mvp"
-   ],
+   "newlyFreed3": [],
    "newlyTaken4": [],
    "newlyFreed4": []
   },
   "wwxx.uk": {
    "newlyTaken2": [],
    "newlyFreed2": [],
-   "newlyTaken3": [
-    "nft"
-   ],
-   "newlyFreed3": [
-    "nui"
-   ],
+   "newlyTaken3": [],
+   "newlyFreed3": [],
    "newlyTaken4": [],
-   "newlyFreed4": [
-    "fate"
-   ]
+   "newlyFreed4": []
   },
   "gv.uy": {
    "newlyTaken2": [],
@@ -22746,38 +22716,21 @@
   "kk5.uk": {
    "newlyTaken2": [],
    "newlyFreed2": [],
-   "newlyTaken3": [
-    "car",
-    "kan"
-   ],
+   "newlyTaken3": [],
    "newlyFreed3": [],
    "newlyTaken4": [],
    "newlyFreed4": []
   },
   "nl0.net": {
-   "newlyTaken2": [
-    "hg"
-   ],
-   "newlyFreed2": [
-    "he",
-    "qq",
-    "sy"
-   ],
+   "newlyTaken2": [],
+   "newlyFreed2": [],
    "newlyTaken3": [],
-   "newlyFreed3": [
-    "leo"
-   ],
+   "newlyFreed3": [],
    "newlyTaken4": [],
    "newlyFreed4": []
   },
   "furry.biz": {
-   "newlyTaken2": [
-    "cd",
-    "lp",
-    "no",
-    "si",
-    "zc"
-   ],
+   "newlyTaken2": [],
    "newlyFreed2": [],
    "newlyTaken3": [],
    "newlyFreed3": [],

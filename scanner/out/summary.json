@@ -7,13 +7,9 @@
     "free2": 139,
     "taken2": 537,
     "free3": 450,
-    "taken3": 288,
-    "unknown": 3,
-    "unknowns": [
-      "fee",
-      "own",
-      "too"
-    ]
+    "taken3": 291,
+    "unknown": 0,
+    "unknowns": []
   },
   "pvf.cc": {
     "lengths": [
@@ -123,11 +119,14 @@
       3
     ],
     "free2": 245,
-    "taken2": 431,
+    "taken2": 429,
     "free3": 610,
     "taken3": 131,
-    "unknown": 0,
-    "unknowns": []
+    "unknown": 2,
+    "unknowns": [
+      "cy",
+      "ku"
+    ]
   },
   "xwx.me": {
     "lengths": [
